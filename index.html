@@ -1,633 +1,1365 @@
+```html
 <!DOCTYPE html>
-<html lang="id" class="">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UMKM Content & AI Workflow Studio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-  </script>
-  <style>
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 12mm;
-      }
-      html, body {
-        background: #ffffff !important;
-        color: #000000 !important;
-        font-size: 10pt !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-only-block {
-        display: block !important;
-      }
-      .print-card {
-        background: #ffffff !important;
-        color: #000000 !important;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-      }
-      .main-grid {
-        display: block !important;
-      }
-      .main-grid > section {
-        margin-bottom: 12px !important;
-        break-inside: avoid;
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UMKM Growth Studio — Plan • Create • Grow</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+      colors: {
+        studio: {
+          bg: '#F8F7FC',
+          darkBg: '#0E0C1D',
+          drawer: '#141226',
+          cardDark: '#191630',
+          borderDark: '#272347'
+        }
       }
     }
-    .print-only-block {
-      display: none;
-    }
-  </style>
+  }
+};
+</script>
+<style type="text/tailwindcss">
+@layer components {
+  .app-card {
+    @apply bg-white dark:bg-studio-cardDark border border-slate-200/80 dark:border-studio-borderDark rounded-2xl p-4 shadow-[0_2px_12px_rgba(20,18,38,0.04)];
+  }
+  .inp {
+    @apply w-full rounded-xl border border-slate-200 dark:border-studio-borderDark bg-slate-50/70 dark:bg-[#110F22] px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/40 focus:border-violet-500 focus:bg-white dark:focus:bg-[#141226] transition;
+  }
+  .lbl {
+    @apply block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer select-none active:scale-[0.98];
+  }
+  .btn-grad {
+    @apply btn bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-700 hover:to-blue-700 text-white shadow-md shadow-indigo-500/25;
+  }
+  .btn-soft {
+    @apply btn border border-violet-200 dark:border-indigo-800/70 bg-violet-50/80 dark:bg-indigo-950/50 hover:bg-violet-100 dark:hover:bg-indigo-900/60 text-violet-700 dark:text-indigo-300;
+  }
+  .btn-ghost {
+    @apply btn border border-slate-200 dark:border-studio-borderDark bg-white dark:bg-studio-cardDark hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer select-none;
+  }
+  .drawer-item {
+    @apply w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer select-none text-slate-300 hover:text-white hover:bg-white/10;
+  }
+  .drawer-item-active {
+    @apply bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-semibold shadow-md shadow-violet-950/50;
+  }
+}
+</style>
+<style>
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  html, body { background: #fff !important; color: #0f172a !important; font-size: 10pt !important; padding: 0 !important; }
+  .no-print { display: none !important; }
+  .print-only-block { display: block !important; }
+  .print-section { display: block !important; }
+  .app-card { background: #fff !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; break-inside: avoid; }
+}
+.print-only-block { display: none; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.28); border-radius: 9999px; }
+</style>
 </head>
-<body class="min-h-screen bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
-  <div class="max-w-6xl mx-auto px-4 py-5 sm:px-6 sm:py-8">
-    <!-- Header -->
-    <header class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 mb-5 shadow-sm flex items-start justify-between gap-4">
-      <div>
-        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 mb-2 no-print">
-          Jalur 4 • AI Agency &amp; Content Operations
+<body class="min-h-screen bg-studio-bg text-slate-900 dark:bg-studio-darkBg dark:text-slate-100 transition-colors duration-200 antialiased pb-24 lg:pb-8">
+
+<!-- DESKTOP PERSISTENT + MOBILE SLIDE-OVER DARK DRAWER -->
+<div id="drawerBackdrop" class="no-print hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs lg:hidden"></div>
+<aside id="sideDrawer" aria-label="Menu Navigasi Utama" class="no-print fixed inset-y-0 left-0 z-50 w-72 bg-studio-drawer text-white flex flex-col justify-between border-r border-white/10 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
+  <div class="p-5 overflow-y-auto space-y-6">
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-600/30 shrink-0">
+          <!-- Growth Chart SVG Icon -->
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/><path d="M15 9h4v4"/>
+          </svg>
         </div>
-        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">UMKM Content &amp; AI Workflow Studio</h1>
-        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-          Kelola Brand Brief klien UMKM, susun kalender konten bulanan, siapkan Quick Replies CS, hasilkan Prompt Gemini Plus otomatis, dan cetak laporan/proposal PDF.
-        </p>
-        <p id="printTimestamp" class="print-only-block text-xs text-slate-700 mt-2"></p>
+        <div>
+          <div class="font-bold text-base leading-tight tracking-tight">UMKM<br><span class="text-violet-300">Growth Studio</span></div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Plan • Create • Grow</div>
+        </div>
       </div>
-
-      <button
-        id="themeToggle"
-        type="button"
-        aria-label="Ganti Mode Gelap atau Terang"
-        class="no-print shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer"
-      >
-        <span id="themeIcon">🌙</span>
-        <span id="themeLabel" class="hidden sm:inline">Mode Gelap</span>
-      </button>
-    </header>
-
-    <!-- Action Bar -->
-    <div class="no-print flex flex-wrap items-center gap-2.5 mb-5">
-      <button id="btnGeneratePrompt" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
-        Salin Prompt Gemini
-      </button>
-      <button id="btnCopyReport" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-900 dark:bg-slate-200 dark:hover:bg-white text-white dark:text-slate-900 transition cursor-pointer">
-        Salin Paket Klien (WA)
-      </button>
-      <button id="btnPrint" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
-        Cetak / Simpan PDF
-      </button>
-      <button id="btnReset" type="button" class="w-full sm:w-auto sm:ml-auto px-4 py-2.5 rounded-xl text-sm font-medium border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100 transition cursor-pointer">
-        Reset Data
+      <button id="btnCloseDrawer" type="button" class="lg:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="Tutup Menu">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
-    <!-- Status Banner -->
-    <div id="statusBanner" class="no-print hidden mb-5 px-4 py-2.5 rounded-xl text-sm font-medium border bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-200 dark:border-indigo-800"></div>
+    <!-- Drawer Navigation Items -->
+    <nav class="space-y-1">
+      <button type="button" data-nav="home" class="drawer-item drawer-item-active">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" data-nav="brief" class="drawer-item">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Klien &amp; Brand</span>
+      </button>
+      <button type="button" data-nav="generator" class="drawer-item">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span>Strategi &amp; Generator</span>
+      </button>
+      <button type="button" data-nav="calendar" class="drawer-item">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Kalender Konten</span>
+      </button>
+      <button type="button" data-nav="ai" class="drawer-item">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+        <span>AI Assistant</span>
+      </button>
+      <button type="button" data-nav="cs" class="drawer-item">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Customer Service</span>
+      </button>
+      <button type="button" data-nav="analytics" class="drawer-item">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Laporan &amp; Analytics</span>
+      </button>
+    </nav>
 
-    <main class="main-grid grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <!-- Left Column: Brand Brief & Quick Add (5 cols) -->
-      <section class="no-print lg:col-span-5 space-y-5">
-        <!-- Brand Brief Card -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm space-y-3.5">
-          <h2 class="text-base font-bold pb-2 border-b border-slate-200 dark:border-slate-800">
-            1. Brand Brief Klien UMKM
-          </h2>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label for="clientName" class="block text-xs font-medium mb-1">Nama Usaha / Brand</label>
-              <input id="clientName" type="text" placeholder="Contoh: Kopi Senja Surabaya" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div>
-              <label for="businessNiche" class="block text-xs font-medium mb-1">Bidang Usaha</label>
-              <input id="businessNiche" type="text" placeholder="Kuliner / Klinik / Jasa" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label for="retainerFee" class="block text-xs font-medium mb-1">Nilai Paket / Bulan (Rp)</label>
-              <input id="retainerFee" type="text" inputmode="decimal" placeholder="1500000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div>
-              <label for="monthlyTargetPosts" class="block text-xs font-medium mb-1">Target Konten / Bulan</label>
-              <input id="monthlyTargetPosts" type="text" inputmode="numeric" value="20" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-          </div>
-
-          <div>
-            <label for="mainProduct" class="block text-xs font-medium mb-1">Produk / Layanan Unggulan &amp; Harga</label>
-            <input id="mainProduct" type="text" placeholder="Contoh: Paket Catering Harian mulai Rp25.000/porsi" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-
-          <div>
-            <label for="targetAudience" class="block text-xs font-medium mb-1">Target Pelanggan &amp; Gaya Bahasa</label>
-            <input id="targetAudience" type="text" placeholder="Contoh: Karyawan kantoran, gaya ramah & praktis" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-
-          <div>
-            <label for="monthlyGoal" class="block text-xs font-medium mb-1">Fokus Kampanye Bulan Ini</label>
-            <input id="monthlyGoal" type="text" placeholder="Contoh: Naikkan order WhatsApp & langganan mingguan" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-        </div>
-
-        <!-- Add Content Plan Item -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm space-y-3.5">
-          <h2 class="text-base font-bold pb-2 border-b border-slate-200 dark:border-slate-800">
-            2. Tambah Ide / Jadwal Konten
-          </h2>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label for="itemWeek" class="block text-xs font-medium mb-1">Minggu / Hari</label>
-              <input id="itemWeek" type="text" value="Minggu 1" placeholder="Minggu 1 / Senin" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div>
-              <label for="itemPillar" class="block text-xs font-medium mb-1">Pilar Konten</label>
-              <select id="itemPillar" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                <option value="Edukasi">Edukasi / Tips</option>
-                <option value="Bukti & Demo">Bukti &amp; Demo</option>
-                <option value="Promo & CTA">Promo &amp; CTA</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label for="itemHook" class="block text-xs font-medium mb-1">Hook Pembuka (3 Detik Pertama)</label>
-            <input id="itemHook" type="text" placeholder="Contoh: Sering telat makan siang karena antre?" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-
-          <div>
-            <label for="itemNote" class="block text-xs font-medium mb-1">Inti Konten &amp; Ajakan (CTA)</label>
-            <input id="itemNote" type="text" placeholder="Contoh: Tunjukkan paket siap antar jam 11.30 + CTA klik WA" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-
-          <button id="btnAddContent" type="button" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">
-            + Tambahkan ke Kalender Konten
-          </button>
-        </div>
-
-        <!-- Add Quick Reply CS -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm space-y-3.5">
-          <h2 class="text-base font-bold pb-2 border-b border-slate-200 dark:border-slate-800">
-            3. Tambah Bank Balasan Cepat CS
-          </h2>
-
-          <div>
-            <label for="csTrigger" class="block text-xs font-medium mb-1">Situasi / Pertanyaan Pelanggan</label>
-            <input id="csTrigger" type="text" placeholder="Contoh: Tanya daftar harga & ongkir" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-
-          <div>
-            <label for="csReply" class="block text-xs font-medium mb-1">Template Balasan Siap Kirim</label>
-            <textarea id="csReply" rows="3" placeholder="Tulis balasan ramah, jelas, dan langsung mengarahkan ke order..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-          </div>
-
-          <button id="btnAddCs" type="button" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-900 dark:bg-slate-200 dark:hover:bg-white text-white dark:text-slate-900 transition cursor-pointer">
-            + Simpan Template CS
-          </button>
-        </div>
-      </section>
-
-      <!-- Right Column: Client Deliverables & Prompt (7 cols) -->
-      <section class="lg:col-span-7 space-y-5">
-        <!-- Executive Summary & KPI -->
-        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-200 dark:border-slate-800">
-            <div>
-              <h2 id="outClientTitle" class="text-lg font-bold">Ringkasan Paket Kerja Klien UMKM</h2>
-              <p id="outClientSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Lengkapi Brand Brief di panel kiri untuk menyesuaikan dokumen.</p>
-            </div>
-            <span id="outProgressBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300">
-              0 / 20 Konten
-            </span>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Nilai Retainer</div>
-              <div id="kpiFee" class="text-base font-bold mt-1">Rp0</div>
-            </div>
-            <div class="p-3 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70">
-              <div class="text-[11px] text-indigo-800 dark:text-indigo-300">Ide Terjadwal</div>
-              <div id="kpiPlanned" class="text-base font-bold text-indigo-700 dark:text-indigo-300 mt-1">0 item</div>
-            </div>
-            <div class="p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
-              <div class="text-[11px] text-emerald-800 dark:text-emerald-300">Selesai / Siap</div>
-              <div id="kpiDone" class="text-base font-bold text-emerald-700 dark:text-emerald-300 mt-1">0 item</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Template CS</div>
-              <div id="kpiCsCount" class="text-base font-bold mt-1">0 skrip</div>
-            </div>
-          </div>
-
-          <!-- Auto-Generated Gemini Master Prompt -->
-          <div class="no-print p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">Prompt Gemini Plus Otomatis (Sesuai Brand Brief)</span>
-              <button id="btnInlineCopyPrompt" type="button" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
-                Salin Prompt
-              </button>
-            </div>
-            <pre id="livePromptBox" class="text-xs whitespace-pre-wrap font-mono text-slate-700 dark:text-slate-300 leading-relaxed max-h-40 overflow-y-auto"></pre>
-          </div>
-        </div>
-
-        <!-- Content Calendar Table -->
-        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm">
-          <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-200 dark:border-slate-800">
-            <h2 class="text-base font-bold">Kalender &amp; Daftar Produksi Konten</h2>
-            <span class="no-print text-xs text-slate-500">Klik status untuk menandai selesai</span>
-          </div>
-
-          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-            <table class="w-full text-xs sm:text-sm">
-              <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
-                <tr>
-                  <th class="text-left px-3 py-2.5">Jadwal</th>
-                  <th class="text-left px-3 py-2.5">Pilar</th>
-                  <th class="text-left px-3 py-2.5">Hook &amp; Rencana Konten</th>
-                  <th class="text-center px-3 py-2.5">Status</th>
-                  <th class="no-print text-right px-3 py-2.5">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="contentTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- CS Quick Replies -->
-        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm">
-          <h2 class="text-base font-bold mb-3 pb-2 border-b border-slate-200 dark:border-slate-800">
-            SOP &amp; Bank Balasan Cepat Customer Service
-          </h2>
-          <div id="csListContainer" class="space-y-3"></div>
-
-          <!-- Signature Block for PDF Print -->
-          <div class="print-only-block mt-8 pt-4 border-t border-slate-300">
-            <div class="grid grid-cols-2 gap-8 text-xs text-slate-700">
-              <div>
-                <p class="font-semibold mb-12">Disusun Oleh (AI &amp; Content Partner),</p>
-                <p class="border-t border-slate-400 pt-1">( ________________________ )</p>
-              </div>
-              <div>
-                <p class="font-semibold mb-12">Disetujui Oleh (Pemilik Usaha),</p>
-                <p class="border-t border-slate-400 pt-1">( ________________________ )</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+    <!-- Quick Export / Tools inside Drawer -->
+    <div class="pt-3 border-t border-white/10 space-y-1">
+      <div class="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Ekspor &amp; Data</div>
+      <button id="btnDrawerWa" type="button" class="drawer-item text-xs">
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Salin Paket WA Klien</span>
+      </button>
+      <button id="btnDrawerCsv" type="button" class="drawer-item text-xs">
+        <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Unduh CSV Kalender</span>
+      </button>
+      <button id="btnDrawerCsvCs" type="button" class="drawer-item text-xs">
+        <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Unduh CSV Skrip CS</span>
+      </button>
+      <button id="btnDrawerPrint" type="button" class="drawer-item text-xs">
+        <svg class="w-4 h-4 text-violet-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>Cetak / Simpan PDF</span>
+      </button>
+      <button id="btnReset" type="button" class="drawer-item text-xs text-rose-300 hover:text-rose-200 hover:bg-rose-500/15">
+        <svg class="w-4 h-4 text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        <span id="resetLabel">Reset Semua Data</span>
+      </button>
+    </div>
   </div>
 
-  <script>
-    const THEME_KEY = 'umkm_agency_theme_v1';
-    const STATE_KEY = 'umkm_agency_state_v1';
+  <!-- Bottom Pro Plan Status Card (Matches Reference Drawer) -->
+  <div class="p-4">
+    <div class="rounded-2xl bg-gradient-to-br from-[#231F42] to-[#1A1733] border border-violet-500/25 p-3.5 space-y-2.5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M2 19h20v2H2v-2zm1.15-9.85L7 12l5-7 5 7 3.85-2.85L19 17H5l-1.85-7.85z"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-white truncate">Pro Plan Aktif</div>
+          <div class="text-[11px] text-slate-400">Auto-save Lokal Aktif</div>
+        </div>
+      </div>
+      <button type="button" data-nav="brief" class="w-full py-2 px-3 rounded-xl bg-violet-600/30 hover:bg-violet-600/50 border border-violet-400/30 text-xs font-semibold text-violet-200 flex items-center justify-center gap-1.5 transition cursor-pointer">
+        <span>Kelola Brand Klien</span>
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+</aside>
 
-    let state = {
-      clientName: '',
-      businessNiche: '',
-      retainerFee: '',
-      monthlyTargetPosts: '20',
-      mainProduct: '',
-      targetAudience: '',
-      monthlyGoal: '',
-      contentItems: [],
-      csTemplates: []
-    };
+<!-- MAIN CONTENT WRAPPER -->
+<div class="lg:pl-72 min-h-screen flex flex-col">
 
-    function parseDecimal(val) {
-      if (val === null || val === undefined) return 0;
-      const cleaned = String(val).trim().replace(/\s+/g, '').replace(',', '.');
-      if (!cleaned) return 0;
-      const num = Number(cleaned);
-      return Number.isFinite(num) ? num : 0;
-    }
+  <!-- TOP MOBILE-STYLE APP HEADER -->
+  <header class="no-print sticky top-0 z-30 bg-studio-bg/90 dark:bg-studio-darkBg/90 backdrop-blur-md border-b border-slate-200/70 dark:border-studio-borderDark">
+    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <!-- Left: Brand or Back Button -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="btnHeaderBack" type="button" class="hidden p-2 -ml-2 rounded-xl text-violet-600 dark:text-violet-400 hover:bg-violet-50 dark:hover:bg-white/5 cursor-pointer" aria-label="Kembali ke Beranda">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <div id="headerBrandMark" class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/><path d="M15 9h4v4"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 id="headerTitle" class="text-sm sm:text-base font-bold tracking-tight leading-tight truncate">UMKM Growth Studio</h1>
+          <p id="headerClientSub" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Belum ada klien • Pilih preset cepat</p>
+        </div>
+      </div>
 
-    function formatRupiah(val) {
-      const safe = Number.isFinite(val) ? val : 0;
-      return new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        maximumFractionDigits: 0
-      }).format(safe);
-    }
+      <!-- Right: Notification Bell, Theme Toggle & Avatar Drawer Trigger -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="relative">
+          <button id="btnNotif" type="button" aria-haspopup="true" aria-expanded="false" title="Notifikasi & Pengingat" class="relative p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-white/10 transition cursor-pointer" aria-label="Notifikasi">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="notifBadge" class="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-studio-bg dark:ring-studio-darkBg">0</span>
+          </button>
 
-    function applyTheme(mode) {
-      const isDark = mode === 'dark';
-      document.documentElement.classList.toggle('dark', isDark);
-      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
-      document.getElementById('themeLabel').textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
-      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
-    }
+          <!-- Interactive Notification Popover -->
+          <div id="notifPopover" role="dialog" aria-label="Daftar Notifikasi" class="hidden fixed sm:absolute inset-x-4 sm:inset-x-auto sm:right-0 top-16 sm:top-12 sm:w-80 rounded-2xl bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark shadow-2xl z-50 overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-100 dark:border-studio-borderDark flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-white/[0.02]">
+              <div class="flex items-center gap-2">
+                <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Notifikasi</span>
+                <span id="notifHeaderCount" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-300">0</span>
+              </div>
+              <button id="btnMarkAllRead" type="button" class="text-[11px] font-semibold text-violet-600 dark:text-violet-400 hover:underline cursor-pointer">Tandai Dibaca</button>
+            </div>
+            <div id="notifList" class="max-h-72 overflow-y-auto divide-y divide-slate-100 dark:divide-studio-borderDark"></div>
+            <div class="px-4 py-2.5 border-t border-slate-100 dark:border-studio-borderDark bg-slate-50/60 dark:bg-white/[0.02] flex items-center justify-between">
+              <button id="btnNotifOpenPrompt" type="button" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-600 cursor-pointer">✨ Master Prompt AI</button>
+              <button id="btnNotifGoCal" type="button" class="text-[11px] font-bold text-violet-600 dark:text-violet-400 hover:underline cursor-pointer">Buka Kalender →</button>
+            </div>
+          </div>
+        </div>
 
-    function showBanner(msg) {
-      const el = document.getElementById('statusBanner');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window.__bannerTimer);
-      window.__bannerTimer = setTimeout(() => el.classList.add('hidden'), 3000);
-    }
+        <button id="themeToggle" type="button" aria-label="Ganti Tema" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-white/10 transition cursor-pointer">
+          <svg id="iconMoon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="iconSun" class="w-5 h-5 hidden text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
 
-    function saveState() {
-      try {
-        localStorage.setItem(STATE_KEY, JSON.stringify(state));
-      } catch (e) {}
-    }
+        <button id="btnOpenDrawer" type="button" aria-label="Buka Menu" class="flex items-center gap-1.5 pl-1 pr-2 py-1 rounded-full bg-white dark:bg-studio-cardDark border border-slate-200/90 dark:border-studio-borderDark shadow-xs cursor-pointer hover:border-violet-400 transition">
+          <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-violet-600 to-fuchsia-500 text-white text-xs font-bold flex items-center justify-center">
+            UK
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STATE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') {
-          state = {
-            ...state,
-            ...parsed,
-            contentItems: Array.isArray(parsed.contentItems) ? parsed.contentItems : [],
-            csTemplates: Array.isArray(parsed.csTemplates) ? parsed.csTemplates : []
-          };
-        }
-      } catch (e) {}
-    }
+  <!-- Print Header -->
+  <div class="print-only-block max-w-4xl mx-auto px-6 pt-4 pb-2 border-b border-slate-300">
+    <h1 id="printTitle" class="text-xl font-bold">Paket Kerja Bulanan UMKM Growth Studio</h1>
+    <p id="printSub" class="text-xs text-slate-600 mt-0.5"></p>
+    <p id="printTimestamp" class="text-[11px] text-slate-500 mt-1"></p>
+  </div>
 
-    function syncInputsFromState() {
-      document.getElementById('clientName').value = state.clientName || '';
-      document.getElementById('businessNiche').value = state.businessNiche || '';
-      document.getElementById('retainerFee').value = state.retainerFee || '';
-      document.getElementById('monthlyTargetPosts').value = state.monthlyTargetPosts || '20';
-      document.getElementById('mainProduct').value = state.mainProduct || '';
-      document.getElementById('targetAudience').value = state.targetAudience || '';
-      document.getElementById('monthlyGoal').value = state.monthlyGoal || '';
-    }
+  <!-- Floating Toast Banner -->
+  <div id="statusBanner" role="status" aria-live="polite" class="no-print fixed bottom-24 lg:bottom-6 right-4 left-4 sm:left-auto sm:max-w-sm z-50 hidden px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium shadow-xl border bg-studio-drawer text-white border-violet-500/40"></div>
 
-    function buildGeminiPrompt() {
-      const name = state.clientName.trim() || '[Nama Usaha UMKM]';
-      const niche = state.businessNiche.trim() || '[Bidang Usaha]';
-      const product = state.mainProduct.trim() || '[Produk/Layanan Utama & Harga]';
-      const audience = state.targetAudience.trim() || '[Target Pelanggan & Gaya Bahasa]';
-      const goal = state.monthlyGoal.trim() || '[Fokus Kampanye Bulan Ini]';
-      const target = Math.max(1, Math.round(parseDecimal(state.monthlyTargetPosts) || 20));
+  <!-- MAIN APP VIEWPORT CONTAINER (Mobile-first centered max-w-3xl) -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 pt-4 space-y-5">
 
-      return [
-        `Bertindaklah sebagai Content Strategist & AI Workflow Specialist untuk UMKM Indonesia.`,
-        `Susun paket konten & balasan CS untuk klien berikut:`,
-        `- Nama Usaha: ${name} (${niche})`,
-        `- Produk Unggulan: ${product}`,
-        `- Target Pelanggan & Gaya Bahasa: ${audience}`,
-        `- Fokus Bulan Ini: ${goal}`,
-        `- Target Jumlah Konten: ${target} konten`,
-        ``,
-        `Buatkan:`,
-        `1. Kalender ${target} ide konten (bagi ke 3 pilar: Edukasi, Bukti & Demo, Promo & CTA) lengkap dengan Hook 3 detik pertama, garis besar isi, dan CTA.`,
-        `2. 6 Template Balasan Cepat CS WhatsApp (tanya harga, lokasi/ongkir, cara pesan, ketersediaan, dan follow-up).`,
-        `3. Format ringkas siap salin untuk direkam menggunakan HP.`
-      ].join('\n');
-    }
+    <!-- =========================================================
+         VIEW 1: BERANDA (HOME DASHBOARD)
+         ========================================================= -->
+    <section id="view-home" class="app-view space-y-5">
+      <!-- Greeting + Quick Niche Presets -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Halo, Kreator!</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Saatnya wujudkan strategi konten terbaik untuk bisnismu ✨</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-preset="fnb" class="chip bg-amber-100/80 hover:bg-amber-200/80 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200 border border-amber-200 dark:border-amber-800">🍜 Kuliner</button>
+          <button type="button" data-preset="clinic" class="chip bg-teal-100/80 hover:bg-teal-200/80 text-teal-900 dark:bg-teal-950/70 dark:text-teal-200 border border-teal-200 dark:border-teal-800">✨ Klinik</button>
+          <button type="button" data-preset="service" class="chip bg-sky-100/80 hover:bg-sky-200/80 text-sky-900 dark:bg-sky-950/70 dark:text-sky-200 border border-sky-200 dark:border-sky-800">🛠️ Jasa</button>
+        </div>
+      </div>
 
-    function renderAll() {
-      const clientTitle = state.clientName.trim()
-        ? `Paket Kerja Bulanan: ${state.clientName.trim()}`
-        : 'Ringkasan Paket Kerja Klien UMKM';
-      const subParts = [state.businessNiche.trim(), state.mainProduct.trim(), state.monthlyGoal.trim()].filter(Boolean);
-      document.getElementById('outClientTitle').textContent = clientTitle;
-      document.getElementById('outClientSubtitle').textContent = subParts.length
-        ? subParts.join(' • ')
-        : 'Lengkapi Brand Brief di panel kiri untuk menyesuaikan dokumen.';
-
-      const targetPosts = Math.max(1, Math.round(parseDecimal(state.monthlyTargetPosts) || 20));
-      const doneCount = state.contentItems.filter(i => i.done).length;
-      const feeVal = Math.max(0, parseDecimal(state.retainerFee));
-
-      document.getElementById('outProgressBadge').textContent = `${doneCount} / ${targetPosts} Selesai`;
-      document.getElementById('kpiFee').textContent = formatRupiah(feeVal);
-      document.getElementById('kpiPlanned').textContent = `${state.contentItems.length} item`;
-      document.getElementById('kpiDone').textContent = `${doneCount} item`;
-      document.getElementById('kpiCsCount').textContent = `${state.csTemplates.length} skrip`;
-
-      document.getElementById('livePromptBox').textContent = buildGeminiPrompt();
-
-      // Render Content Table
-      const tbody = document.getElementById('contentTableBody');
-      tbody.innerHTML = '';
-      if (state.contentItems.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="px-3 py-4 text-center text-xs text-slate-500">Belum ada jadwal konten. Tambahkan ide konten dari form di sebelah kiri.</td></tr>`;
-      } else {
-        state.contentItems.forEach((item, idx) => {
-          const tr = document.createElement('tr');
-          const pillarBadge = item.pillar === 'Edukasi'
-            ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
-            : item.pillar === 'Bukti & Demo'
-              ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-              : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
-
-          tr.innerHTML = `
-            <td class="px-3 py-2.5 font-medium whitespace-nowrap">${item.week}</td>
-            <td class="px-3 py-2.5 whitespace-nowrap">
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${pillarBadge}">${item.pillar}</span>
-            </td>
-            <td class="px-3 py-2.5">
-              <div class="font-semibold">${item.hook}</div>
-              ${item.note ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item.note}</div>` : ''}
-            </td>
-            <td class="px-3 py-2.5 text-center whitespace-nowrap">
-              <button type="button" data-toggle-idx="${idx}" class="text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer ${item.done ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}">
-                ${item.done ? '✓ Siap' : 'Draf'}
-              </button>
-            </td>
-            <td class="no-print px-3 py-2.5 text-right whitespace-nowrap">
-              <button type="button" data-del-content="${idx}" class="text-xs text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">Hapus</button>
-            </td>
-          `;
-          tbody.appendChild(tr);
-        });
-      }
-
-      // Render CS Quick Replies
-      const csContainer = document.getElementById('csListContainer');
-      csContainer.innerHTML = '';
-      if (state.csTemplates.length === 0) {
-        csContainer.innerHTML = `<p class="text-xs text-slate-500">Belum ada template balasan cepat CS. Tambahkan dari panel kiri agar siap disalin tim klien.</p>`;
-      } else {
-        state.csTemplates.forEach((cs, idx) => {
-          const card = document.createElement('div');
-          card.className = 'p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700';
-          card.innerHTML = `
-            <div class="flex items-start justify-between gap-2 mb-1.5">
-              <div class="text-xs sm:text-sm font-bold">${cs.trigger}</div>
-              <div class="no-print flex items-center gap-2 shrink-0">
-                <button type="button" data-copy-cs="${idx}" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">Salin</button>
-                <button type="button" data-del-cs="${idx}" class="text-xs text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">Hapus</button>
+      <!-- Vibrant Gradient Hero Progress Card (Matches Top-Left Reference Screen) -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#5B3DF5] via-[#6546F7] to-[#4C6EF5] p-5 sm:p-6 text-white shadow-lg shadow-indigo-500/25">
+        <div class="relative z-10 flex items-center justify-between gap-4">
+          <div class="flex-1 space-y-3">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold backdrop-blur-xs">
+              <span>Progress Bulan Ini</span>
+            </div>
+            <div class="flex items-baseline gap-2.5">
+              <span id="heroPct" class="text-4xl sm:text-5xl font-extrabold tracking-tight">0%</span>
+              <span id="heroClientBadge" class="text-xs text-indigo-100 font-medium truncate max-w-[160px]"></span>
+            </div>
+            <div class="space-y-1.5 max-w-xs">
+              <div class="w-full h-2.5 rounded-full bg-white/25 overflow-hidden">
+                <div id="heroProgressBar" class="h-full rounded-full bg-white transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs font-medium text-indigo-100">
+                <span id="heroCountText">0 / 20 Konten</span>
+                <button type="button" data-nav="calendar" class="underline hover:text-white cursor-pointer">Lihat Jadwal →</button>
               </div>
             </div>
-            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 whitespace-pre-line">${cs.reply}</p>
-          `;
-          csContainer.appendChild(card);
-        });
-      }
+          </div>
 
-      saveState();
-    }
+          <!-- Custom Inline SVG Target Dartboard Illustration -->
+          <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md" fill="none">
+              <circle cx="62" cy="64" r="44" fill="#3B28CC" fill-opacity="0.45"/>
+              <circle cx="58" cy="60" r="42" fill="#FFFFFF"/>
+              <circle cx="58" cy="60" r="31" fill="#F43F5E"/>
+              <circle cx="58" cy="60" r="20" fill="#FFFFFF"/>
+              <circle cx="58" cy="60" r="10" fill="#F43F5E"/>
+              <!-- Sparkles -->
+              <path d="M98 18L100 24L106 26L100 28L98 34L96 28L90 26L96 24L98 18Z" fill="#FBBF24"/>
+              <circle cx="20" cy="24" r="3" fill="#A5B4FC"/>
+              <!-- Dart Arrow -->
+              <line x1="94" y1="24" x2="60" y2="58" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round"/>
+              <polygon points="58,60 68,57 61,50" fill="#FBBF24"/>
+              <path d="M86 32L96 32L102 26L92 26Z" fill="#38BDF8"/>
+              <path d="M86 32L86 22L92 16L92 26Z" fill="#FBBF24"/>
+            </svg>
+          </div>
+        </div>
+        <!-- Decorative Ambient Circles -->
+        <div class="absolute -right-8 -bottom-10 w-40 h-40 rounded-full bg-white/10 pointer-events-none"></div>
+        <div class="absolute left-1/3 -top-12 w-32 h-32 rounded-full bg-indigo-400/20 pointer-events-none"></div>
+      </div>
 
-    document.addEventListener('DOMContentLoaded', () => {
-      let savedTheme = 'light';
-      try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
-      applyTheme(savedTheme);
+      <!-- 4-Column KPI Metric Grid (Matches Reference Icon Cards) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <!-- Total Konten -->
+        <div class="app-card !p-3.5 text-center flex flex-col items-center justify-between">
+          <div class="w-9 h-9 rounded-full bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Total Konten</div>
+          <div id="kpiPlanned" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">0</div>
+          <div id="kpiTargetNote" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">Target 20</div>
+        </div>
 
-      document.getElementById('themeToggle').addEventListener('click', () => {
-        applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
-      });
+        <!-- Selesai / Siap -->
+        <div class="app-card !p-3.5 text-center flex flex-col items-center justify-between">
+          <div class="w-9 h-9 rounded-full bg-teal-50 dark:bg-teal-950/80 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Konten Siap</div>
+          <div id="kpiDone" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">0</div>
+          <div id="kpiDonePct" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">↑ 0%</div>
+        </div>
 
-      loadState();
-      syncInputsFromState();
-      renderAll();
+        <!-- Skrip CS -->
+        <div class="app-card !p-3.5 text-center flex flex-col items-center justify-between">
+          <div class="w-9 h-9 rounded-full bg-amber-50 dark:bg-amber-950/80 text-amber-500 flex items-center justify-center mb-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Skrip CS</div>
+          <div id="kpiCsCount" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">0</div>
+          <div class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">Siap WA/DM</div>
+        </div>
 
-      const briefFields = ['clientName', 'businessNiche', 'retainerFee', 'monthlyTargetPosts', 'mainProduct', 'targetAudience', 'monthlyGoal'];
-      briefFields.forEach(id => {
-        document.getElementById(id).addEventListener('input', (e) => {
-          state[id] = e.target.value;
-          renderAll();
-        });
-      });
+        <!-- Revenue / Retainer -->
+        <div class="app-card !p-3.5 text-center flex flex-col items-center justify-between">
+          <div class="w-9 h-9 rounded-full bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-2 font-extrabold text-xs">
+            Rp
+          </div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Retainer</div>
+          <div id="kpiFee" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-0.5 truncate max-w-full">Rp0</div>
+          <div class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">↑ Aktif</div>
+        </div>
+      </div>
 
-      document.getElementById('btnAddContent').addEventListener('click', () => {
-        const week = document.getElementById('itemWeek').value.trim() || 'Jadwal';
-        const pillar = document.getElementById('itemPillar').value;
-        const hook = document.getElementById('itemHook').value.trim();
-        const note = document.getElementById('itemNote').value.trim();
-        if (!hook) {
-          showBanner('Isi hook pembuka konten terlebih dahulu.');
-          return;
-        }
-        state.contentItems.push({ week, pillar, hook, note, done: false });
-        document.getElementById('itemHook').value = '';
-        document.getElementById('itemNote').value = '';
-        renderAll();
-        showBanner('Ide konten ditambahkan ke kalender.');
-      });
+      <!-- Interactive Horizontal Stepper: "Workflow Anda" -->
+      <div class="app-card space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold">Workflow Anda</h3>
+          <button id="btnNextWorkflow" type="button" class="text-xs font-semibold text-violet-600 dark:text-violet-400 hover:underline flex items-center gap-1 cursor-pointer">
+            <span>Lanjutkan ke tahap berikutnya</span>
+            <span>→</span>
+          </button>
+        </div>
 
-      document.getElementById('btnAddCs').addEventListener('click', () => {
-        const trigger = document.getElementById('csTrigger').value.trim();
-        const reply = document.getElementById('csReply').value.trim();
-        if (!trigger || !reply) {
-          showBanner('Lengkapi pertanyaan pelanggan dan template balasan CS.');
-          return;
-        }
-        state.csTemplates.push({ trigger, reply });
-        document.getElementById('csTrigger').value = '';
-        document.getElementById('csReply').value = '';
-        renderAll();
-        showBanner('Template balasan cepat CS tersimpan.');
-      });
+        <div class="relative grid grid-cols-4 gap-1 pt-1">
+          <!-- Connector Line -->
+          <div class="absolute top-5 left-[12.5%] right-[12.5%] h-0.5 bg-slate-200 dark:bg-slate-700 z-0">
+            <div id="workflowLineFill" class="h-full bg-violet-600 transition-all duration-300" style="width: 66%"></div>
+          </div>
 
-      document.getElementById('contentTableBody').addEventListener('click', (e) => {
-        const toggleIdx = e.target.getAttribute('data-toggle-idx');
-        if (toggleIdx !== null) {
-          const i = Number(toggleIdx);
-          if (state.contentItems[i]) {
-            state.contentItems[i].done = !state.contentItems[i].done;
-            renderAll();
-          }
-          return;
-        }
-        const delIdx = e.target.getAttribute('data-del-content');
-        if (delIdx !== null) {
-          state.contentItems.splice(Number(delIdx), 1);
-          renderAll();
-          showBanner('Item konten dihapus.');
-        }
-      });
+          <button type="button" data-nav="brief" class="relative z-10 flex flex-col items-center text-center group cursor-pointer">
+            <div id="wfStep1" class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-sm ring-4 ring-white dark:ring-studio-cardDark">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span class="text-[11px] font-semibold mt-2 text-slate-700 dark:text-slate-200 leading-tight">Brand<br>Brief</span>
+          </button>
 
-      document.getElementById('csListContainer').addEventListener('click', async (e) => {
-        const copyIdx = e.target.getAttribute('data-copy-cs');
-        if (copyIdx !== null) {
-          const item = state.csTemplates[Number(copyIdx)];
-          if (item) {
-            try {
-              await navigator.clipboard.writeText(item.reply);
-              showBanner('Template balasan CS disalin.');
-            } catch (err) {
-              showBanner('Gagal menyalin otomatis.');
-            }
-          }
-          return;
-        }
-        const delIdx = e.target.getAttribute('data-del-cs');
-        if (delIdx !== null) {
-          state.csTemplates.splice(Number(delIdx), 1);
-          renderAll();
-          showBanner('Template CS dihapus.');
-        }
-      });
+          <button type="button" data-nav="ai" class="relative z-10 flex flex-col items-center text-center group cursor-pointer">
+            <div id="wfStep2" class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-sm ring-4 ring-white dark:ring-studio-cardDark">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="text-[11px] font-semibold mt-2 text-slate-700 dark:text-slate-200 leading-tight">Strategi<br>Konten</span>
+          </button>
 
-      async function copyPromptHandler() {
-        try {
-          await navigator.clipboard.writeText(buildGeminiPrompt());
-          showBanner('Prompt Gemini Plus disalin! Siap ditempel ke Gemini.');
-        } catch (e) {
-          showBanner('Gagal menyalin prompt otomatis.');
-        }
-      }
+          <button type="button" data-nav="calendar" class="relative z-10 flex flex-col items-center text-center group cursor-pointer">
+            <div id="wfStep3" class="w-9 h-9 rounded-full bg-violet-600 text-white flex items-center justify-center shadow-md shadow-violet-500/30 ring-4 ring-violet-100 dark:ring-violet-950">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <span id="wfProdLabel" class="text-[11px] font-bold mt-2 text-violet-700 dark:text-violet-300 leading-tight">Produksi<br>Konten (0)</span>
+          </button>
 
-      document.getElementById('btnGeneratePrompt').addEventListener('click', copyPromptHandler);
-      document.getElementById('btnInlineCopyPrompt').addEventListener('click', copyPromptHandler);
+          <button type="button" data-nav="analytics" class="relative z-10 flex flex-col items-center text-center group cursor-pointer">
+            <div id="wfStep4" class="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-400 flex items-center justify-center ring-4 ring-white dark:ring-studio-cardDark">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="text-[11px] font-medium mt-2 text-slate-400 leading-tight">Review</span>
+          </button>
+        </div>
+      </div>
 
-      document.getElementById('btnCopyReport').addEventListener('click', async () => {
-        const name = state.clientName.trim() || 'Klien UMKM';
-        const contentLines = state.contentItems.map((c, idx) => `${idx + 1}. [${c.week} - ${c.pillar}] ${c.hook}${c.note ? ` (${c.note})` : ''}`);
-        const csLines = state.csTemplates.map((cs, idx) => `${idx + 1}. *${cs.trigger}*: ${cs.reply}`);
-        const text = [
-          `*PAKET KONTEN & AI WORKFLOW — ${name.toUpperCase()}*`,
-          `Produk Utama: ${state.mainProduct || '-'}`,
-          `Fokus Bulan Ini: ${state.monthlyGoal || '-'}`,
-          ``,
-          `*Kalender Konten (${state.contentItems.length} item):*`,
-          ...(contentLines.length ? contentLines : ['-']),
-          ``,
-          `*Bank Balasan Cepat CS (${state.csTemplates.length} skrip):*`,
-          ...(csLines.length ? csLines : ['-'])
-        ].join('\n');
+      <!-- Funnel Distribution Card -->
+      <div class="app-card space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold">Distribusi Funnel Konten</h3>
+            <p class="text-[11px] text-slate-500">Target ideal: TOFU 40% • MOFU 35% • BOFU 25%</p>
+          </div>
+          <div id="funnelLegend" class="text-xs font-medium text-slate-600 dark:text-slate-300"></div>
+        </div>
+        <div id="funnelBar" class="flex h-3 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800"></div>
+        <div id="funnelWarn" class="hidden text-xs px-3 py-2 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800"></div>
+      </div>
 
-        try {
-          await navigator.clipboard.writeText(text);
-          showBanner('Ringkasan paket klien disalin untuk WhatsApp.');
-        } catch (e) {
-          showBanner('Gagal menyalin ringkasan.');
-        }
-      });
+      <!-- Upcoming Content Preview on Home -->
+      <div class="app-card space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-bold">Konten Mendatang</h3>
+          <button type="button" data-nav="calendar" class="text-xs font-semibold text-violet-600 dark:text-violet-400 hover:underline cursor-pointer">Lihat Semua →</button>
+        </div>
+        <div id="homeUpcomingList" class="space-y-2.5"></div>
+      </div>
+    </section>
 
-      document.getElementById('btnPrint').addEventListener('click', () => {
-        const formattedDate = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full', timeStyle: 'short' }).format(new Date());
-        document.getElementById('printTimestamp').textContent = `Dicetak pada: ${formattedDate}`;
-        window.print();
-      });
+    <!-- =========================================================
+         VIEW 2: KALENDER KONTEN (MONTHLY GRID + LIST)
+         ========================================================= -->
+    <section id="view-calendar" class="app-view hidden space-y-4">
+      <!-- Segmented Tabs: Bulanan | Mingguan | Daftar -->
+      <div class="flex items-center justify-between gap-2 bg-white dark:bg-studio-cardDark p-1.5 rounded-full border border-slate-200/80 dark:border-studio-borderDark shadow-xs">
+        <button type="button" data-cal-mode="month" class="cal-mode-btn flex-1 py-2 px-3 rounded-full text-xs font-bold bg-violet-600 text-white shadow-xs transition cursor-pointer">Bulanan</button>
+        <button type="button" data-cal-mode="week" class="cal-mode-btn flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 transition cursor-pointer">Mingguan</button>
+        <button type="button" data-cal-mode="list" class="cal-mode-btn flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 transition cursor-pointer">Daftar</button>
+      </div>
 
-      document.getElementById('btnReset').addEventListener('click', () => {
-        if (!window.confirm('Hapus semua data klien, kalender konten, dan template CS?')) return;
-        try { localStorage.removeItem(STATE_KEY); } catch (e) {}
-        state = {
-          clientName: '',
-          businessNiche: '',
-          retainerFee: '',
-          monthlyTargetPosts: '20',
-          mainProduct: '',
-          targetAudience: '',
-          monthlyGoal: '',
-          contentItems: [],
-          csTemplates: []
-        };
-        syncInputsFromState();
-        renderAll();
-        showBanner('Semua data telah direset.');
-      });
+      <!-- Interactive Monthly Calendar Card -->
+      <div id="monthlyCalendarCard" class="app-card space-y-4">
+        <div class="flex items-center justify-between px-1">
+          <button id="btnPrevMonth" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 cursor-pointer" aria-label="Bulan Sebelumnya">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="flex items-center gap-2">
+            <span id="calMonthLabel" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Desember 2026</span>
+            <button id="btnClearDateFilter" type="button" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300 cursor-pointer">Semua Tgl ✕</button>
+          </div>
+          <button id="btnNextMonth" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 cursor-pointer" aria-label="Bulan Berikutnya">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <!-- Days of Week Header -->
+        <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-slate-400">
+          <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div>Min</div>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="calendarDaysGrid" class="grid grid-cols-7 gap-y-1.5 text-center"></div>
+      </div>
+
+      <!-- Search & Funnel Filter Strip -->
+      <div class="space-y-2.5">
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <input id="contentSearch" type="search" class="inp !py-2 !pl-9 !text-xs !rounded-full" placeholder="Cari judul hook, angle, atau format...">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <button id="btnOpenNewContent" type="button" class="btn-grad !py-2 !px-3.5 !text-xs !rounded-full shrink-0">
+            <span>＋ Konten</span>
+          </button>
+        </div>
+
+        <div id="funnelFilters" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <button type="button" data-filter="ALL" class="chip bg-violet-600 text-white">Semua</button>
+          <button type="button" data-filter="TOFU" class="chip bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark text-slate-600 dark:text-slate-300">TOFU</button>
+          <button type="button" data-filter="MOFU" class="chip bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark text-slate-600 dark:text-slate-300">MOFU</button>
+          <button type="button" data-filter="BOFU" class="chip bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark text-slate-600 dark:text-slate-300">BOFU</button>
+          <button type="button" data-filter="READY" class="chip bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark text-slate-600 dark:text-slate-300">✓ Terjadwal</button>
+          <button type="button" data-filter="DRAFT" class="chip bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark text-slate-600 dark:text-slate-300">Draft</button>
+        </div>
+      </div>
+
+      <!-- Konten Mendatang List -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h3 id="calendarListHeading" class="text-sm sm:text-base font-bold">Konten Mendatang</h3>
+          <span id="calendarCountBadge" class="text-xs font-semibold text-violet-600 dark:text-violet-400">0 item</span>
+        </div>
+        <div id="contentCardList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3A: AI CONTENT ASSISTANT (HERO + 2x3 TOOL GRID)
+         ========================================================= -->
+    <section id="view-ai" class="app-view hidden space-y-5">
+      <!-- Supercharge AI Banner with Robot Mascot SVG -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#5B3DF5] via-[#6842F5] to-[#3B82F6] p-5 sm:p-6 text-white shadow-lg shadow-indigo-500/25">
+        <div class="relative z-10 flex items-center justify-between gap-3">
+          <div class="space-y-2 max-w-[65%]">
+            <h2 class="text-lg sm:text-xl font-extrabold leading-snug">Supercharge Kontenmu dengan AI!</h2>
+            <p class="text-xs text-indigo-100 leading-relaxed">Dapatkan ide, hook, caption, dan strategi konten dalam hitungan detik sesuai Brand Brief kamu.</p>
+          </div>
+          <!-- Friendly AI Robot Mascot SVG -->
+          <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0">
+            <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md" fill="none">
+              <!-- Antenna -->
+              <line x1="60" y1="12" x2="60" y2="24" stroke="#C7D2FE" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="60" cy="10" r="5" fill="#38BDF8"/>
+              <!-- Head -->
+              <rect x="30" y="24" width="60" height="44" rx="18" fill="#FFFFFF"/>
+              <rect x="38" y="33" width="44" height="24" rx="10" fill="#1E1B4B"/>
+              <!-- Happy Eyes -->
+              <path d="M47 45C47 42 52 42 52 45" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M68 45C68 42 73 42 73 45" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Smile -->
+              <path d="M56 51C58 53 62 53 64 51" stroke="#A5B4FC" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Body -->
+              <rect x="36" y="72" width="48" height="34" rx="14" fill="#E0E7FF"/>
+              <!-- Floating AI Badge -->
+              <rect x="16" y="54" width="32" height="24" rx="7" fill="#6366F1" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="32" y="70" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">AI</text>
+              <!-- Sparkles -->
+              <path d="M98 28L100 33L105 35L100 37L98 42L96 37L91 35L96 33L98 28Z" fill="#FDE047"/>
+            </svg>
+          </div>
+        </div>
+        <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none"></div>
+      </div>
+
+      <!-- 2x3 AI Tool Cards Grid -->
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" data-gen-tab="Ide Konten" class="app-card !p-4 text-center flex flex-col items-center hover:border-violet-400 transition cursor-pointer group">
+          <div class="w-11 h-11 rounded-2xl bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          </div>
+          <div class="text-sm font-bold text-slate-900 dark:text-white">Ide Konten</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Ide segar &amp; relevan</div>
+        </button>
+
+        <button type="button" data-gen-tab="Hook" class="app-card !p-4 text-center flex flex-col items-center hover:border-rose-400 transition cursor-pointer group">
+          <div class="w-11 h-11 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-500 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2s.5 3.5-2 5.5c-2.5 2-3.5 4.5-2.5 7.5 1 2.5 3.5 4 6 4 3.5 0 6-2.5 6-6 0-3.5-2.5-6.5-7.5-11z"/></svg>
+          </div>
+          <div class="text-sm font-bold text-slate-900 dark:text-white">Hook Generator</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Pembuka yang menarik</div>
+        </button>
+
+        <button type="button" data-gen-tab="Caption" class="app-card !p-4 text-center flex flex-col items-center hover:border-emerald-400 transition cursor-pointer group">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div class="text-sm font-bold text-slate-900 dark:text-white">Caption Writer</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Caption siap pakai</div>
+        </button>
+
+        <button type="button" data-gen-tab="Script" class="app-card !p-4 text-center flex flex-col items-center hover:border-blue-400 transition cursor-pointer group">
+          <div class="w-11 h-11 rounded-2xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>
+          </div>
+          <div class="text-sm font-bold text-slate-900 dark:text-white">Script Video</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Naskah video profesional</div>
+        </button>
+
+        <button type="button" data-gen-tab="Storyboard" class="app-card !p-4 text-center flex flex-col items-center hover:border-amber-400 transition cursor-pointer group">
+          <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-500 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </div>
+          <div class="text-sm font-bold text-slate-900 dark:text-white">Storyboard</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Rencana visual konten</div>
+        </button>
+
+        <button type="button" data-gen-tab="Hashtag" class="app-card !p-4 text-center flex flex-col items-center hover:border-indigo-400 transition cursor-pointer group">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+          </div>
+          <div class="text-sm font-bold text-slate-900 dark:text-white">Hashtag Ideas</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Hashtag jangkauan luas</div>
+        </button>
+      </div>
+
+      <!-- Primary CTA & Full Prompt Drawer Trigger -->
+      <div class="space-y-2.5">
+        <button type="button" data-gen-tab="Hook" class="btn-grad w-full !py-3.5 !rounded-2xl text-sm font-bold">
+          <span>Mulai Sekarang</span>
+          <span>→</span>
+        </button>
+        <button id="btnOpenMasterPrompt" type="button" class="btn-soft w-full !py-2.5 !rounded-2xl text-xs">
+          <span>✨ Buka Master Prompt Lengkap untuk Gemini / ChatGPT</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3B: GENERATOR KONTEN (HOOK / CAPTION / SCRIPT / STORYBOARD)
+         ========================================================= -->
+    <section id="view-generator" class="app-view hidden space-y-4">
+      <!-- Pill Tabs -->
+      <div class="flex items-center gap-1.5 overflow-x-auto bg-white dark:bg-studio-cardDark p-1.5 rounded-full border border-slate-200/80 dark:border-studio-borderDark">
+        <button type="button" data-gen-pill="Hook" class="gen-pill flex-1 py-2 px-3 rounded-full text-xs font-bold bg-violet-600 text-white whitespace-nowrap cursor-pointer">Hook</button>
+        <button type="button" data-gen-pill="Caption" class="gen-pill flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap cursor-pointer">Caption</button>
+        <button type="button" data-gen-pill="Script" class="gen-pill flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap cursor-pointer">Script</button>
+        <button type="button" data-gen-pill="Storyboard" class="gen-pill flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap cursor-pointer">Storyboard</button>
+        <button type="button" data-gen-pill="Hashtag" class="gen-pill flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap cursor-pointer">Hashtag</button>
+      </div>
+
+      <!-- Brand Context Heading -->
+      <div class="px-1">
+        <h3 id="generatorHeading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">✨ Hook Ideas untuk “Brand UMKM”</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Otomatis disesuaikan dengan niche, produk &amp; audiens di Brand Brief.</p>
+      </div>
+
+      <!-- Generated Output Cards -->
+      <div id="generatorResults" class="space-y-3"></div>
+
+      <!-- Bottom Dual Action Buttons (Regenerate & Salin Semua) -->
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button id="btnRegenerate" type="button" class="btn-soft !py-3 !rounded-2xl">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>Regenerate</span>
+        </button>
+        <button id="btnCopyAllGenerated" type="button" class="btn-grad !py-3 !rounded-2xl">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Salin Semua</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: ANALYTICS & PERFORMA KONTEN
+         ========================================================= -->
+    <section id="view-analytics" class="app-view hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <h2 class="text-lg font-extrabold">Analytics &amp; Proyeksi</h2>
+        </div>
+        <select id="analyticsRange" class="inp !w-auto !py-1.5 !px-3 !text-xs !rounded-full font-semibold">
+          <option value="30">30 Hari ▾</option>
+          <option value="7">7 Hari ▾</option>
+        </select>
+      </div>
+
+      <!-- 3 Analytics KPI Cards -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+        <div class="app-card !p-3.5">
+          <div class="w-7 h-7 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-600 flex items-center justify-center mb-2">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div class="text-[11px] text-slate-500">Reach</div>
+          <div id="anReach" class="text-lg sm:text-xl font-extrabold mt-0.5">125K</div>
+          <div class="text-[11px] font-bold text-emerald-600 mt-0.5">↑ 32%</div>
+        </div>
+
+        <div class="app-card !p-3.5">
+          <div class="w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center mb-2">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <div class="text-[11px] text-slate-500">Engagement</div>
+          <div id="anEng" class="text-lg sm:text-xl font-extrabold mt-0.5">7.8%</div>
+          <div class="text-[11px] font-bold text-emerald-600 mt-0.5">↑ 21%</div>
+        </div>
+
+        <div class="app-card !p-3.5">
+          <div class="w-7 h-7 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-500 flex items-center justify-center mb-2">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <div class="text-[11px] text-slate-500">Leads WA</div>
+          <div id="anLeads" class="text-lg sm:text-xl font-extrabold mt-0.5">1.2K</div>
+          <div class="text-[11px] font-bold text-emerald-600 mt-0.5">↑ 45%</div>
+        </div>
+      </div>
+
+      <!-- Smooth SVG Line/Area Chart Card -->
+      <div class="app-card space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Tren Jangkauan &amp; Interaksi</span>
+          <span class="text-[11px] font-semibold text-violet-600 dark:text-violet-400">Puncak: 12.5K</span>
+        </div>
+        <div id="analyticsChartContainer" class="w-full pt-2"></div>
+      </div>
+
+      <!-- Top Performing Content List -->
+      <div class="app-card space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-bold">Performa Konten</h3>
+          <button type="button" data-nav="calendar" class="text-xs font-semibold text-violet-600 dark:text-violet-400 hover:underline cursor-pointer">Lihat Semua →</button>
+        </div>
+        <div id="analyticsTopContent" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 5: KLIEN & BRAND (BRAND BRIEF FORM)
+         ========================================================= -->
+    <section id="view-brief" class="app-view hidden space-y-4">
+      <div class="app-card space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-studio-borderDark pb-3">
+          <div>
+            <h2 class="text-base font-bold">Brand Brief Klien</h2>
+            <p class="text-xs text-slate-500">Tersimpan otomatis &amp; mengisi seluruh AI Generator</p>
+          </div>
+          <span class="chip bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Auto-save</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" for="clientName">Nama Usaha / Brand</label>
+            <input id="clientName" class="inp" placeholder="Kopi Senja Surabaya">
+          </div>
+          <div>
+            <label class="lbl" for="businessNiche">Bidang Usaha</label>
+            <input id="businessNiche" class="inp" placeholder="Kuliner / Klinik / Jasa">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" for="retainerFee">Retainer / Bulan</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+              <input id="retainerFee" inputmode="numeric" class="inp !pl-8" placeholder="1.500.000">
+            </div>
+          </div>
+          <div>
+            <label class="lbl" for="monthlyTargetPosts">Target Konten</label>
+            <input id="monthlyTargetPosts" inputmode="numeric" class="inp" value="20">
+          </div>
+        </div>
+
+        <div>
+          <label class="lbl" for="mainProduct">Produk Unggulan &amp; Harga</label>
+          <input id="mainProduct" class="inp" placeholder="Paket Catering mulai Rp25.000/porsi">
+        </div>
+
+        <div>
+          <label class="lbl" for="targetAudience">Target Pelanggan, Pain Point &amp; Tone</label>
+          <input id="targetAudience" class="inp" placeholder="Karyawan kantoran, takut telat/mahal, santai">
+        </div>
+
+        <div>
+          <label class="lbl" for="conversionChannel">Kanal Utama &amp; Alur Konversi</label>
+          <input id="conversionChannel" class="inp" placeholder="TikTok &amp; IG -&gt; WA -&gt; Order">
+        </div>
+
+        <div>
+          <label class="lbl" for="monthlyGoal">Fokus Kampanye &amp; Angle Tren</label>
+          <input id="monthlyGoal" class="inp" placeholder="Naikkan order WA + POV &amp; BTS">
+        </div>
+
+        <div>
+          <label class="lbl" for="swipeFile">Swipe File / Link Referensi Kompetitor</label>
+          <textarea id="swipeFile" rows="3" class="inp text-xs" placeholder="Tempel link konten viral kompetitor (satu link per baris)"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 6: CUSTOMER SERVICE & LIVE SELLING
+         ========================================================= -->
+    <section id="view-cs" class="app-view print-section hidden space-y-5">
+      <div class="app-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-studio-borderDark pb-3">
+          <div>
+            <h2 class="text-base font-bold">SOP &amp; Bank Balasan Cepat CS</h2>
+            <p class="text-xs text-slate-500">Satu ketuk salin untuk WhatsApp &amp; DM.</p>
+          </div>
+          <button id="btnOpenNewCs" type="button" class="no-print btn-grad !py-2 !px-3.5 !text-xs">＋ Skrip CS</button>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnPresetObj" type="button" class="chip bg-violet-50 hover:bg-violet-100 text-violet-700 dark:bg-violet-950/70 dark:text-violet-300 border border-violet-200 dark:border-violet-800">+ 6 Objection</button>
+            <button id="btnPresetFu" type="button" class="chip bg-violet-50 hover:bg-violet-100 text-violet-700 dark:bg-violet-950/70 dark:text-violet-300 border border-violet-200 dark:border-violet-800">+ Follow-up H+0..7</button>
+          </div>
+          <input id="csSearch" type="search" class="inp !py-1.5 !text-xs sm:w-48 !rounded-full" placeholder="Cari skrip CS...">
+        </div>
+
+        <div id="csListContainer" class="space-y-4"></div>
+      </div>
+
+      <!-- Live Selling & Urgency Triggers -->
+      <div class="no-print grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="app-card space-y-3">
+          <h3 class="text-sm font-bold flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+            <span>Live Selling Script Generator</span>
+          </h3>
+          <div>
+            <label class="lbl" for="liveProduct">Produk Utama Live</label>
+            <input id="liveProduct" class="inp" placeholder="Rice Bowl Ayam Teriyaki">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="lbl" for="livePromo">Promo Live</label>
+              <input id="livePromo" class="inp" placeholder="Beli 2 gratis ongkir">
+            </div>
+            <div>
+              <label class="lbl" for="liveDuration">Durasi</label>
+              <input id="liveDuration" class="inp" value="60 min">
+            </div>
+          </div>
+          <button id="btnLive" type="button" class="btn w-full bg-rose-600 hover:bg-rose-700 text-white !text-xs">Buat Prompt Live Script</button>
+        </div>
+
+        <div class="app-card space-y-2.5">
+          <h3 class="text-sm font-bold">⚡ Urgency Triggers Jujur</h3>
+          <div id="urgencyList" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- =========================================================
+     BOTTOM NAVIGATION BAR (5 SLOTS + ELEVATED CENTER '+' FAB)
+     ========================================================= -->
+<nav aria-label="Navigasi Bawah" class="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-studio-cardDark/95 backdrop-blur-md border-t border-slate-200/80 dark:border-studio-borderDark px-2 pt-1.5 pb-2 shadow-[0_-4px_20px_rgba(20,18,38,0.06)]">
+  <div class="grid grid-cols-5 items-end max-w-md mx-auto">
+    <button type="button" data-nav="home" class="bot-nav flex flex-col items-center justify-center py-1 text-violet-600 dark:text-violet-400 font-bold cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span class="text-[10px] mt-1">Beranda</span>
+    </button>
+
+    <button type="button" data-nav="calendar" class="bot-nav flex flex-col items-center justify-center py-1 text-slate-400 font-medium cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span class="text-[10px] mt-1">Kalender</span>
+    </button>
+
+    <!-- Elevated Center '+' FAB Button -->
+    <div class="flex flex-col items-center justify-center">
+      <button id="btnCenterFab" type="button" aria-label="Tambah Konten Baru" class="w-13 h-13 -mt-6 rounded-full bg-gradient-to-tr from-violet-600 to-indigo-500 text-white flex items-center justify-center shadow-lg shadow-violet-600/40 ring-4 ring-studio-bg dark:ring-studio-darkBg active:scale-95 transition cursor-pointer">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+
+    <button type="button" data-nav="analytics" class="bot-nav flex flex-col items-center justify-center py-1 text-slate-400 font-medium cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span class="text-[10px] mt-1">Analytics</span>
+    </button>
+
+    <button id="btnBotMore" type="button" class="flex flex-col items-center justify-center py-1 text-slate-400 font-medium cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+      <span class="text-[10px] mt-1">Lainnya</span>
+    </button>
+  </div>
+</nav>
+
+<!-- =========================================================
+     MODAL 1: ADD / EDIT CONTENT ITEM
+     ========================================================= -->
+<div id="contentModal" role="dialog" aria-modal="true" aria-labelledby="contentModalTitle" class="no-print hidden fixed inset-0 z-50 items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-xs">
+  <div class="w-full max-w-xl max-h-[92vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-studio-borderDark shrink-0">
+      <h3 id="contentModalTitle" class="text-base font-bold">Tambah Ide Konten</h3>
+      <button type="button" data-close-modal="contentModal" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 cursor-pointer" aria-label="Tutup">✕</button>
+    </div>
+
+    <div class="p-5 overflow-y-auto space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="lbl" for="itemDate">Tanggal Kalender</label>
+          <input id="itemDate" type="date" class="inp">
+        </div>
+        <div>
+          <label class="lbl" for="itemWeek">Label Jadwal</label>
+          <input id="itemWeek" class="inp" value="Minggu 1">
+        </div>
+        <div>
+          <label class="lbl" for="itemPillar">Pilar Konten</label>
+          <select id="itemPillar" class="inp">
+            <option>Hook &amp; Masalah</option>
+            <option>Proses &amp; BTS</option>
+            <option>Bukti &amp; UGC</option>
+            <option>Promo &amp; CTA</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="lbl" for="itemFunnel">Tahap Funnel</label>
+          <select id="itemFunnel" class="inp">
+            <option>TOFU - Awareness</option>
+            <option>MOFU - Consideration</option>
+            <option>BOFU - Conversion</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="itemFormat">Format Utama</label>
+          <select id="itemFormat" class="inp">
+            <option>Short Video (TikTok/Reels)</option>
+            <option>Carousel / Foto</option>
+            <option>WA Status / Story</option>
+            <option>Live / Katalog</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="itemAngle">Angle Tren</label>
+          <select id="itemAngle" class="inp"></select>
+        </div>
+      </div>
+
+      <!-- Hook A + Hook Generator -->
+      <div class="p-3.5 rounded-2xl bg-violet-50/60 dark:bg-white/5 border border-violet-200/70 dark:border-studio-borderDark space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <label class="lbl !mb-0" for="itemHook">Judul / Hook A (3 Detik Pertama) *</label>
+          <button id="btnHookIdeas" type="button" class="text-xs font-bold text-violet-600 dark:text-violet-400 hover:underline cursor-pointer">✨ Pilih Ide Hook</button>
+        </div>
+        <input id="itemHook" class="inp" placeholder="Tips Bikin Konten Viral untuk UMKM...">
+        <div id="hookPanel" class="hidden max-h-44 overflow-y-auto rounded-xl bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark divide-y divide-slate-100 dark:divide-studio-borderDark"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="lbl text-[11px]" for="itemHookAltB">Hook B (Alternatif)</label>
+            <input id="itemHookAltB" class="inp !text-xs" placeholder="Opsional A/B test">
+          </div>
+          <div>
+            <label class="lbl text-[11px]" for="itemHookAltC">Hook C (Alternatif)</label>
+            <input id="itemHookAltC" class="inp !text-xs" placeholder="Opsional A/B test">
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label class="lbl" for="itemNote">Shot List HP, Teks Layar &amp; CTA</label>
+        <textarea id="itemNote" rows="2" class="inp" placeholder="Shot packing + teks layar + CTA DM/WA"></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="lbl" for="itemAudio">Tipe Audio / Sound</label>
+          <select id="itemAudio" class="inp">
+            <option>Trending Sound (naik chart)</option>
+            <option>Original Audio / Voiceover</option>
+            <option>Trending Comedic / Meme Audio</option>
+            <option>Aesthetic / ASMR / Calm</option>
+            <option>No Sound (text overlay only)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="itemTargetKPI">Target KPI</label>
+          <input id="itemTargetKPI" class="inp" placeholder="10k views / 30 DM">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="lbl" for="itemPostTime">Jam Posting</label>
+          <select id="itemPostTime" class="inp">
+            <option>07:00–09:00 (Morning)</option>
+            <option>11:30–13:00 (Lunch)</option>
+            <option>16:00–18:00 (Commute)</option>
+            <option>19:00–22:00 (Prime Time)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="itemMoment">Seasonal Moment</label>
+          <select id="itemMoment" class="inp">
+            <option>Tidak ada</option>
+            <option>Ramadan / Lebaran</option>
+            <option>Harbolnas (11.11 / 12.12)</option>
+            <option>Payday (tgl 25-akhir bulan)</option>
+            <option>Weekend Family</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <span class="lbl !mb-1">Platform Distribusi</span>
+        <div id="itemChannels" class="flex flex-wrap gap-2">
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-studio-borderDark text-xs font-medium cursor-pointer"><input type="checkbox" value="TikTok" checked class="rounded text-violet-600"> TikTok</label>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-studio-borderDark text-xs font-medium cursor-pointer"><input type="checkbox" value="IG Reels" checked class="rounded text-violet-600"> Instagram</label>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-studio-borderDark text-xs font-medium cursor-pointer"><input type="checkbox" value="YT Shorts" checked class="rounded text-violet-600"> YouTube</label>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-studio-borderDark text-xs font-medium cursor-pointer"><input type="checkbox" value="WA Status" checked class="rounded text-violet-600"> WhatsApp</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-5 py-3.5 border-t border-slate-100 dark:border-studio-borderDark flex items-center justify-end gap-2.5 shrink-0">
+      <button type="button" data-close-modal="contentModal" class="btn-ghost">Batal</button>
+      <button id="btnSaveContent" type="button" class="btn-grad">Simpan Konten</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL 2: ADD / EDIT CS TEMPLATE
+     ========================================================= -->
+<div id="csModal" role="dialog" aria-modal="true" aria-labelledby="csModalTitle" class="no-print hidden fixed inset-0 z-50 items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-xs">
+  <div class="w-full max-w-lg rounded-t-3xl sm:rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-studio-borderDark">
+      <h3 id="csModalTitle" class="text-base font-bold">Tambah Template CS</h3>
+      <button type="button" data-close-modal="csModal" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 cursor-pointer" aria-label="Tutup">✕</button>
+    </div>
+    <div class="p-5 space-y-4">
+      <div>
+        <label class="lbl" for="csType">Kategori Balasan</label>
+        <select id="csType" class="inp"></select>
+      </div>
+      <div>
+        <label class="lbl" for="csTrigger">Situasi / Keberatan Pelanggan *</label>
+        <input id="csTrigger" class="inp" placeholder="Bilang harga kemahalan / tanya ongkir">
+      </div>
+      <div>
+        <label class="lbl" for="csReply">Template Balasan &amp; Arah Closing *</label>
+        <textarea id="csReply" rows="4" class="inp" placeholder="Jawaban empatik + 1 langkah mudah untuk order..."></textarea>
+      </div>
+    </div>
+    <div class="px-5 py-3.5 border-t border-slate-100 dark:border-studio-borderDark flex items-center justify-end gap-2.5">
+      <button type="button" data-close-modal="csModal" class="btn-ghost">Batal</button>
+      <button id="btnSaveCs" type="button" class="btn-grad">Simpan Template</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL 3: MASTER PROMPT PREVIEW MODAL
+     ========================================================= -->
+<div id="promptModal" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle" class="no-print hidden fixed inset-0 z-50 items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-xs">
+  <div class="w-full max-w-xl max-h-[88vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-studio-borderDark shrink-0">
+      <div>
+        <h3 id="promptModalTitle" class="text-base font-bold">✨ Master Prompt AI</h3>
+        <p class="text-xs text-slate-500">Siap ditempel ke Gemini / ChatGPT</p>
+      </div>
+      <button type="button" data-close-modal="promptModal" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 cursor-pointer" aria-label="Tutup">✕</button>
+    </div>
+    <div class="px-5 pt-3 flex items-center gap-2 shrink-0">
+      <button type="button" id="tabPromptStrategy" class="chip bg-violet-600 text-white">Strategi &amp; Kalender</button>
+      <button type="button" id="tabPromptLive" class="chip bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">Skrip Live Selling</button>
+    </div>
+    <div class="p-5 overflow-y-auto">
+      <pre id="promptModalBody" class="p-4 rounded-2xl bg-slate-50 dark:bg-[#110F22] border border-slate-200 dark:border-studio-borderDark text-xs font-mono whitespace-pre-wrap text-slate-700 dark:text-slate-300 leading-relaxed"></pre>
+    </div>
+    <div class="px-5 py-3.5 border-t border-slate-100 dark:border-studio-borderDark flex items-center justify-end gap-2 shrink-0">
+      <button type="button" data-close-modal="promptModal" class="btn-ghost">Tutup</button>
+      <button type="button" id="btnCopyModalPrompt" class="btn-grad">Salin Prompt</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL 4: PRESET CONFIRMATION
+     ========================================================= -->
+<div id="presetModal" role="dialog" aria-modal="true" aria-labelledby="presetModalTitle" class="no-print hidden fixed inset-0 z-50 items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs">
+  <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark p-5 shadow-2xl">
+    <h3 id="presetModalTitle" class="text-base font-bold mb-1"></h3>
+    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4">Data klien kamu sudah terisi. Pilih cara menerapkan preset ini:</p>
+    <div class="space-y-2">
+      <button type="button" data-pm="append" class="btn w-full bg-emerald-600 hover:bg-emerald-700 text-white">Tambah ke Data Sekarang</button>
+      <button type="button" data-pm="replace" class="btn w-full bg-rose-600 hover:bg-rose-700 text-white">Ganti Semua Data</button>
+      <button type="button" data-pm="cancel" class="btn-ghost w-full">Batal</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const THEME_KEY = 'umkm_agency_theme_v1';
+const STATE_KEY = 'umkm_agency_state_v4';
+const LEGACY_KEYS = ['umkm_agency_state_v3', 'umkm_agency_state_v2'];
+
+const MONTHS_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+const ANGLES = [
+  'POV / Relatable', 'Before - After', 'Salah Kaprah / Mitos', 'Aksi Cepat / List',
+  'GRWM / Day in the Life', 'Storytime / Narrative Hook', 'Things I Wish I Knew',
+  'Red Flags / Green Flags', 'Expectation vs Reality', 'Silent Vlog / ASMR',
+  'Text Overlay Storytelling', 'Founder / Origin Story', 'Customer Reaction / UGC',
+  'Meme-jacking', 'Tier List / Ranking', 'Photo Dump Carousel'
+];
+const CS_TYPES = ['Objection Handling', 'Follow-up Sequence', 'Closing / Urgency', 'Info Dasar (ongkir/jam/lokasi)'];
+const CHANNELS = ['TikTok', 'IG Reels', 'YT Shorts', 'WA Status'];
+const FUNNELS = [
+  ['TOFU', 'TOFU - Awareness', 40, 'bg-sky-500', 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-800'],
+  ['MOFU', 'MOFU - Consideration', 35, 'bg-amber-500', 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800'],
+  ['BOFU', 'BOFU - Conversion', 25, 'bg-emerald-500', 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800']
+];
+const BRIEF = ['clientName', 'businessNiche', 'retainerFee', 'monthlyTargetPosts', 'mainProduct', 'targetAudience', 'conversionChannel', 'monthlyGoal', 'swipeFile', 'liveProduct', 'livePromo', 'liveDuration'];
+
+const OBJ = [
+  ['"Nanti dulu ya kak"', 'Siap kak, boleh tau kira-kira ditunda karena apa? Biar aku bantu carikan solusi/paket yang paling pas buat kakak 🙏'],
+  ['"Mahal ya"', 'Aku paham kak. Sebenarnya kalau dihitung per porsi/sekali pakai cuma Rp X, dan ini udah include [value]. Mau aku bantu pilihkan paket yang paling hemat buat kakak?'],
+  ['"Pikir-pikir dulu"', 'Boleh kak, santai. Sambil dipikir, aku info dulu ya: slot untuk [tanggal] tersisa 3. Kalau kakak mau amankan slot dulu, DP-nya cuma Rp X dan bisa refund.'],
+  ['"Tanya-tanya aja dulu"', 'Boleh banget kak! Nanya dulu itu bagus supaya nggak nyesel. Kakak paling butuh info bagian apa? Aku jelasin pelan-pelan.'],
+  ['"Ongkir mahal"', 'Iya kak, aku ngerti. 2 tips: (1) kalau order di atas Rp X ongkir kita subsidi, (2) area kakak masuk jadwal kirim hari [X] jadi bisa gabung. Mau aku cek alamatnya?'],
+  ['"Aku cari yang lain dulu"', 'Siap kak! Kalau nanti ketemu yang lebih cocok, kabarin ya. Kalau ternyata balik ke kita, aku bantu prioritas slotnya 🤝']
+].map(([trigger, reply]) => ({ type: CS_TYPES[0], trigger, reply }));
+
+const FU = [
+  ['H+0 — Setelah chat pertama', 'Terima kasih sudah chat kak 🙏 Ini ringkasan info & harga yang tadi kita bahas: [ringkasan]. Kalau ada yang mau ditanya, aku siap bantu ya.'],
+  ['H+1 — Cek ringan', 'Halo kak, aku cuma mau pastiin infonya kemarin sudah jelas ya. Ada bagian yang masih bikin ragu? Aku bantu jelasin 😊'],
+  ['H+3 — Bukti sosial', 'Kak, kemarin ada pelanggan yang baru order [produk] dan hasilnya [testimoni singkat]. Mau aku kirim contoh lengkapnya?'],
+  ['H+7 — Penawaran terakhir', 'Kak, slot/promo minggu ini ditutup [tanggal]. Kalau masih berminat, aku amankan dulu ya. Kalau belum cocok, tidak apa-apa, kabari kapan pun 🙏']
+].map(([trigger, reply]) => ({ type: CS_TYPES[1], trigger, reply }));
+
+const todayISO = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const addDaysISO = (days) => {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+const mk = (date, week, pillar, format, angle, funnel, hook, note, done, extra) => ({ date, week, pillar, format, angle, funnel, hook, note, done, ...(extra || {}) });
+const P = (clientName, businessNiche, retainerFee, mainProduct, targetAudience, conversionChannel, monthlyGoal, contentItems, csTemplates) => ({
+  clientName, businessNiche, retainerFee, monthlyTargetPosts: '20', mainProduct, targetAudience, conversionChannel, monthlyGoal, swipeFile: '', contentItems, csTemplates
+});
+
+const NICHE_PRESETS = {
+  fnb: {
+    label: 'Kuliner / F&B',
+    ...P('Kopi Senja & Dapur Nusantara', 'Kuliner & Rice Bowl Harian', '1750000', 'Kopi Susu Gula Aren & Rice Bowl mulai Rp22.000', 'Pekerja kantoran & mahasiswa, kehabisan waktu makan siang, gaya santai', 'TikTok & IG Reels -> WhatsApp Order -> Delivery & Langganan', 'Dorong repeat order lewat POV makan siang & proses seduh segar', [
+      mk(todayISO(), 'Minggu 1 • Hari Ini', 'Hook & Masalah', 'Short Video (TikTok/Reels)', 'POV / Relatable', 'TOFU - Awareness', 'POV: Jam 12.15 baru keluar kantor, antre panjang, saldo menipis.', 'Ekspresi lelah → bowl & es kopi siap antar + teks "Ready 11.30" + CTA WA di bio.', false, { audio: 'Trending Comedic / Meme Audio', channels: ['TikTok'], targetKPI: '12k views / 35 DM', postTime: '11:30–13:00 (Lunch)' }),
+      mk(addDaysISO(2), 'Minggu 2 • Jumat', 'Bukti & UGC', 'Carousel / Foto', 'Customer Reaction / UGC', 'MOFU - Consideration', 'Kenapa 1 tim kantor langganan 4 minggu berturut-turut?', 'Slide chat order rutin + promo paket tim + CTA DM "LANGGANAN".', true, { channels: ['IG Reels'], postTime: '16:00–18:00 (Commute)' }),
+      mk(addDaysISO(5), 'Minggu 3 • Selasa', 'Promo & CTA', 'Short Video (TikTok/Reels)', 'Aksi Cepat / List', 'BOFU - Conversion', 'Review Menu Baru & Slot Antar Siang Tersisa 12 Porsi.', 'Close-up menu baru + balas WA untuk lock slot sebelum jam 11.', true, { channels: ['YT Shorts', 'WA Status'] })
+    ], [
+      { type: CS_TYPES[3], trigger: 'Tanya menu, harga & ongkir', reply: 'Halo Kak! Menu mulai Rp22.000/porsi (lauk utama + sayur). Ongkir menyesuaikan jarak.\n\nBoleh share kecamatan antarnya Kak?' },
+      { type: CS_TYPES[0], trigger: 'Harga agak mahal', reply: 'Wajar Kak kalau dihitung dulu. Bahan segar harian & porsi bikin kenyang sampai sore. Mau coba 1 porsi dulu?' }
+    ])
+  },
+  clinic: {
+    label: 'Klinik / Kecantikan',
+    ...P('Klinik Glow & Sehat', 'Klinik Estetika & Perawatan Kulit', '2500000', 'Facial, Skin Booster & Konsultasi Dokter mulai Rp149.000', 'Dewasa muda, khawatir kulit kusam/jerawat atau takut sakit, ramah & edukatif', 'IG Reels & TikTok -> DM/WA Reservasi -> Kunjungan', 'Bangun kepercayaan lewat edukasi mitos & before-after realistis', [
+      mk(todayISO(), 'Minggu 1 • Hari Ini', 'Hook & Masalah', 'Short Video (TikTok/Reels)', 'Salah Kaprah / Mitos', 'TOFU - Awareness', 'Sering gonta-ganti skincare justru bikin skin barrier rewel?', 'Bicara ke kamera + teks "Stop coba-coba sendiri" + CTA DM "KONSUL".', true, { channels: ['IG Reels'], targetKPI: '8k views / 20 DM' }),
+      mk(addDaysISO(3), 'Minggu 1 • Kamis', 'Proses & BTS', 'Short Video (TikTok/Reels)', 'Silent Vlog / ASMR', 'MOFU - Consideration', 'Pertama kali facial tapi parno sakit—ternyata setenang ini.', 'Ruang bersih, alat steril, langkah lembut + CTA booking.', false, { channels: ['TikTok'] }),
+      mk(addDaysISO(6), 'Minggu 3 • Rabu', 'Promo & CTA', 'WA Status / Story', 'Aksi Cepat / List', 'BOFU - Conversion', 'Kuota promo minggu ini sisa 5 slot sore.', 'Highlight manfaat + balas WA "BOOKING".', true, { channels: ['WA Status'] })
+    ], [
+      { type: CS_TYPES[3], trigger: 'Tanya harga & kulit sensitif', reply: 'Halo Kak! Treatment dasar mulai Rp149.000, kulit dicek dulu supaya aman termasuk kulit sensitif.\n\nKeluhan utama Kakak apa (jerawat, kusam, bekas)?' },
+      { type: CS_TYPES[0], trigger: 'Takut sakit / hasil tidak sesuai', reply: 'Tenang Kak, wajar. Kami jelaskan estimasi hasil realistis sejak awal. Mau konsultasi ringan dulu? Hari apa yang luang?' }
+    ])
+  },
+  service: {
+    label: 'Jasa / Retail',
+    ...P('Ruang Rapi Home & Tech', 'Jasa Perawatan Rumah / Servis', '1500000', 'Paket Layanan mulai Rp95.000 (garansi & respon cepat)', 'Keluarga muda & pemilik rumah/toko, tak mau biaya tersembunyi, jelas & solutif', 'TikTok, IG & Google Maps -> WhatsApp -> Jadwal Kunjungan', 'Tingkatkan kepercayaan lewat bukti kerja & transparansi biaya', [
+      mk(todayISO(), 'Minggu 1 • Hari Ini', 'Hook & Masalah', 'Short Video (TikTok/Reels)', 'Red Flags / Green Flags', 'TOFU - Awareness', 'Tanda kecil yang sering diabaikan lalu bikin biaya jauh lebih besar.', 'Close-up masalah + penjelasan 15 detik + CTA kirim foto via WA.', true, { channels: ['TikTok'], targetKPI: '10k views / 15 DM' }),
+      mk(addDaysISO(2), 'Minggu 1 • Kamis', 'Proses & BTS', 'Short Video (TikTok/Reels)', 'Before - After', 'MOFU - Consideration', 'Sebelum vs sesudah ditangani: rapi, terukur, dicek ulang.', 'Transisi sebelum-sesudah + poin garansi + CTA tanya estimasi.', false, { channels: ['IG Reels'] }),
+      mk(addDaysISO(5), 'Minggu 3 • Selasa', 'Promo & CTA', 'WA Status / Story', 'Aksi Cepat / List', 'BOFU - Conversion', 'Jadwal minggu ini mulai penuh—amankan slot sebelum akhir pekan.', 'Info paket hemat + balas WA "SLOT" + area.', true, { channels: ['YT Shorts'] })
+    ], [
+      { type: CS_TYPES[0], trigger: 'Tanya estimasi sebelum lihat kondisi', reply: 'Halo Kak! Layanan mulai Rp95.000, estimasi pastinya menyesuaikan kondisi supaya tak ada biaya membengkak.\n\nBoleh kirim foto/video singkatnya?' },
+      { type: CS_TYPES[2], trigger: 'Minta jadwal kunjungan cepat', reply: 'Bisa Kak. Kirim nama, area, dan jadwal yang diinginkan—admin cek tim tercepat. Slot minggu ini terbatas ya.' }
+    ])
+  }
+};
+
+const HOOKS = [
+  ['Curiosity gap', 'Ada 1 kesalahan di {niche} yang bikin 90% orang rugi—dan kamu mungkin salah satunya.'],
+  ['Angka spesifik', '3 alasan kenapa pelanggan {brand} balik lagi minggu depan.'],
+  ['Kontroversi halus', 'Unpopular opinion: {produk} yang murah belum tentu hemat.'],
+  ['Relatable pain', 'Capek {pain}? Kamu nggak sendirian.'],
+  ['POV', 'POV: kamu akhirnya nemu {niche} yang nggak bikin kantong bolong.'],
+  ['Salah kaprah', 'Katanya {niche} itu ribet. Coba lihat ini dulu.'],
+  ['Before - After', 'Sebelum pakai {brand} vs sesudah—bedanya kerasa banget.'],
+  ['Social proof', '{angka} orang sudah coba. Ini yang mereka bilang.']
+];
+
+const URGENCY = [
+  'Sisa 3 slot untuk minggu ini, setelah itu buka lagi tanggal [X].',
+  'Harga naik besok jam 00.00, hari ini masih Rp X.',
+  'Promo ini berlaku sampai [tanggal] atau selama stok [X] porsi masih ada.',
+  'Pre-order ditutup Jumat jam 15.00, kirim Sabtu.',
+  'Bonus [item] hanya untuk 10 order pertama hari ini.',
+  'Slot jam sore tinggal 2, jam pagi sudah penuh.'
+];
+
+const blank = () => ({
+  clientName: '', businessNiche: '', retainerFee: '', monthlyTargetPosts: '20',
+  mainProduct: '', targetAudience: '', conversionChannel: '', monthlyGoal: '',
+  swipeFile: '', liveProduct: '', livePromo: '', liveDuration: '60 min',
+  contentItems: [], csTemplates: []
+});
+
+let state = blank();
+let currentView = 'home';
+let calViewMode = 'month';
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let selectedDateFilter = null;
+let activeFunnelFilter = 'ALL';
+let searchQuery = '';
+let csSearchQuery = '';
+let activeGenTab = 'Hook';
+let genSeed = 0;
+let editingContentIdx = null;
+let editingCsIdx = null;
+let pendingPreset = null;
+let activePromptMode = 'strategy';
+let resetArmed = false;
+let resetTimer = null;
+let notifDismissedSig = '';
+
+const $ = id => document.getElementById(id);
+// ... existing code ... -->
+function closeModal(id) {
+  const m = $(id);
+  if (!m) return;
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+function buildNotifications() {
+  const list = [];
+  const drafts = state.contentItems
+    .map((it, idx) => ({ it, idx }))
+    .filter(({ it }) => !it.done);
+
+  if (!state.clientName.trim() && !state.mainProduct.trim()) {
+    list.push({
+      id: 'brief-empty',
+      tone: 'amber',
+      title: 'Lengkapi Brand Brief Klien',
+      desc: 'Isi nama usaha & produk agar AI Generator dan kalender lebih akurat.',
+      actionLabel: 'Isi Brief →',
+      actionType: 'nav',
+      target: 'brief'
     });
-  </script>
-</body>
-</html>
+  }
+
+  drafts.forEach(({ it, idx }) => {
+    list.push({
+      id: `draft-${idx}-${it.hook}`,
+      tone: 'violet',
+      title: `Konten Draft: ${it.hook}`,
+      desc: `${formatReadableDate(it.date)} • ${it.funnel.split(' ')[0]} • Siap dijadwalkan`,
+      actionLabel: '✓ Terjadwal',
+      actionType: 'schedule',
+      idx
+    });
+  });
+
+  if (state.contentItems.length > 0 && drafts.length === 0) {
+    list.push({
+      id: 'all-scheduled',
+      tone: 'emerald',
+      title: 'Semua konten sudah Terjadwal!',
+      desc: `${state.contentItems.length} ide konten siap diproduksi & dipantau di Analytics.`,
+      actionLabel: 'Lihat Analytics →',
+      actionType: 'nav',
+      target: 'analytics'
+    });
+  }
+
+  return list;
+}
+
+function renderNotifications() {
+  const items = buildNotifications();
+  const sig = items.map(x => x.id).join('|');
+  const isDismissed = notifDismissedSig === sig;
+  const unreadCount = isDismissed ? 0 : items.length;
+
+  const badge = $('notifBadge');
+  badge.textContent = unreadCount;
+  badge.classList.toggle('hidden', unreadCount === 0);
+  $('notifHeaderCount').textContent = `${unreadCount} baru`;
+
+  const container = $('notifList');
+  if (!items.length) {
+    container.innerHTML = `<div class="p-5 text-center text-xs text-slate-500">Tidak ada notifikasi baru saat ini.</div>`;
+    return;
+  }
+
+  container.innerHTML = items.map(n => {
+    const dotColor = n.tone === 'amber' ? 'bg-amber-500' : n.tone === 'emerald' ? 'bg-emerald-500' : 'bg-violet-600';
+    const actAttr = n.actionType === 'schedule'
+      ? `data-notif-schedule="${n.idx}"`
+      : `data-notif-nav="${esc(n.target)}"`;
+    return `
+      <div class="p-3.5 hover:bg-slate-50/80 dark:hover:bg-white/[0.03] transition flex items-start gap-2.5">
+        <span class="w-2 h-2 rounded-full ${dotColor} mt-1.5 shrink-0"></span>
+        <div class="min-w-0 flex-1 space-y-1">
+          <div class="text-xs font-bold text-slate-900 dark:text-white leading-snug line-clamp-1">${esc(n.title)}</div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">${esc(n.desc)}</p>
+          <button type="button" ${actAttr} class="inline-flex items-center text-[11px] font-bold text-violet-600 dark:text-violet-400 hover:underline pt-0.5 cursor-pointer">${esc(n.actionLabel)}</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleNotifPopover(forceState) {
+  const pop = $('notifPopover');
+  const btn = $('btnNotif');
+  const willOpen = typeof forceState === 'boolean' ? forceState : pop.classList.contains('hidden');
+  pop.classList.toggle('hidden', !willOpen);
+  btn.setAttribute('aria-expanded', String(willOpen));
+}
+
+function platformBadgeSvg(channels) {
+// ... existing code ... -->
+  // Home KPI Cards
+  $('kpiPlanned').textContent = total;
+  $('kpiTargetNote').textContent = `Target ${T}`;
+  $('kpiDone').textContent = done;
+  $('kpiDonePct').textContent = `↑ ${pct}%`;
+  $('kpiCsCount').textContent = s.csTemplates.length;
+  $('kpiFee').textContent = rpShort(Math.max(0, num(s.retainerFee)));
+  renderNotifications();
+
+  // Workflow Stepper
+// ... existing code ... -->
+  // Master Prompt Modal & Exports
+  $('btnNotif').addEventListener('click', e => {
+    e.stopPropagation();
+    toggleNotifPopover();
+  });
+  $('notifPopover').addEventListener('click', e => {
+    e.stopPropagation();
+    const schedBtn = e.target.closest('[data-notif-schedule]');
+    if (schedBtn) {
+      const idx = Number(schedBtn.dataset.notifSchedule);
+      if (state.contentItems[idx]) {
+        state.contentItems[idx].done = true;
+        renderAll();
+        showBanner('Konten ditandai Terjadwal ✓');
+      }
+      return;
+    }
+    const navBtn = e.target.closest('[data-notif-nav]');
+    if (navBtn) {
+      toggleNotifPopover(false);
+      navigateTo(navBtn.dataset.notifNav);
+    }
+  });
+  $('btnMarkAllRead').addEventListener('click', () => {
+    notifDismissedSig = buildNotifications().map(x => x.id).join('|');
+    renderNotifications();
+    showBanner('Semua notifikasi ditandai sudah dibaca.');
+  });
+  $('btnNotifOpenPrompt').addEventListener('click', () => {
+    toggleNotifPopover(false);
+    openPromptDrawer('strategy');
+  });
+  $('btnNotifGoCal').addEventListener('click', () => {
+    toggleNotifPopover(false);
+    navigateTo('calendar');
+  });
+  document.addEventListener('click', () => {
+    if (!$('notifPopover').classList.contains('hidden')) {
+      toggleNotifPopover(false);
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !$('notifPopover').classList.contains('hidden')) {
+      toggleNotifPopover(false);
+    }
+  });
+
+  $('btnOpenMasterPrompt').addEventListener('click', () => openPromptDrawer('strategy'));
+// ... existing code ... -->
+```
