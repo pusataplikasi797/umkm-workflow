@@ -1,0 +1,3300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>UMKM Growth Studio — Plan • Create • Grow</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+      colors: {
+        studio: {
+          bgLight: '#F4F5FA',
+          bgDark: '#0B0D18',
+          cardDark: '#141829',
+          borderDark: '#232842',
+          drawer: '#12132A',
+          primary: '#5B46F6',
+          primaryDark: '#4834D4'
+        }
+      }
+    }
+  }
+};
+</script>
+<style type="text/tailwindcss">
+@layer components {
+  .app-card { @apply bg-white dark:bg-studio-cardDark border border-slate-200/80 dark:border-studio-borderDark rounded-3xl p-4 sm:p-5 shadow-[0_4px_20px_-4px_rgba(15,23,42,0.05)]; }
+  .inp { @apply w-full rounded-2xl border border-slate-200 dark:border-studio-borderDark bg-slate-50/70 dark:bg-studio-bgDark px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/40 focus:border-violet-500 focus:bg-white dark:focus:bg-studio-cardDark transition; }
+  .lbl { @apply block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-bold transition cursor-pointer select-none active:scale-[0.98]; }
+  .btn-grad { @apply btn bg-gradient-to-r from-[#5B46F6] to-[#7C5CFC] hover:from-[#4E39E8] hover:to-[#6C4DF0] text-white shadow-md shadow-violet-500/25; }
+  .btn-soft { @apply btn border border-slate-200 dark:border-studio-borderDark bg-white dark:bg-studio-cardDark hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200; }
+  .chip { @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer select-none; }
+  .drawer-item { @apply w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition cursor-pointer text-left; }
+  .drawer-item-active { @apply bg-gradient-to-r from-[#5B46F6] to-[#7C5CFC] text-white shadow-md shadow-violet-600/30; }
+}
+</style>
+<style>
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  html, body { background: #fff !important; color: #0f172a !important; font-size: 10pt !important; padding-bottom: 0 !important; }
+  .no-print { display: none !important; }
+  .print-only-block { display: block !important; }
+  .app-view { display: block !important; }
+  .app-card { background: #fff !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; break-inside: avoid; }
+}
+.print-only-block { display: none; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 9999px; }
+</style>
+</head>
+<body class="min-h-screen bg-studio-bgLight text-slate-900 dark:bg-studio-bgDark dark:text-slate-100 transition-colors duration-200 antialiased pb-28">
+
+<!-- =========================================================
+     SIDE DRAWER NAVIGATION (Sesuai Layar 6 di Foto Referensi)
+     ========================================================= -->
+<div id="drawerBackdrop" class="no-print hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs transition-opacity"></div>
+<aside id="appDrawer" aria-label="Menu Utama" class="no-print fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[82vw] bg-studio-drawer text-white flex flex-col justify-between p-5 shadow-2xl -translate-x-full transition-transform duration-300 ease-out">
+  <div class="space-y-5 overflow-y-auto pr-1">
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-600/30">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <div>
+          <div class="font-extrabold text-sm leading-tight tracking-tight">UMKM<br><span class="text-violet-300 font-bold">Growth Studio</span></div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Plan • Create • Grow</div>
+        </div>
+      </div>
+      <button id="btnCloseDrawer" type="button" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="Tutup Menu">✕</button>
+    </div>
+
+    <!-- Drawer Menu Items -->
+    <nav class="space-y-1">
+      <button type="button" data-nav="home" class="drawer-item drawer-item-active">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" data-nav="brief" class="drawer-item">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Klien &amp; Brand Brief</span>
+      </button>
+      <button type="button" data-nav="strategy" class="drawer-item">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span>Strategi &amp; Riset</span>
+      </button>
+      <button type="button" data-nav="generator" class="drawer-item">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>Content Studio</span>
+      </button>
+      <button type="button" data-nav="calendar" class="drawer-item">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Kalender Konten</span>
+      </button>
+      <button type="button" data-nav="ai" class="drawer-item">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+        <span>AI Assistant</span>
+      </button>
+      <button type="button" data-nav="cs" class="drawer-item">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Customer Service &amp; Live</span>
+      </button>
+      <button type="button" data-nav="analytics" class="drawer-item">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Laporan &amp; Analytics</span>
+      </button>
+      <button type="button" id="btnDrawerApiSettings" class="drawer-item">
+        <svg class="w-4 h-4 shrink-0 text-violet-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        <span>Pengaturan Gemini API</span>
+      </button>
+    </nav>
+
+    <!-- Quick Export / Tools inside Drawer -->
+    <div class="pt-3 border-t border-white/10 space-y-1.5">
+      <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">Ekspor &amp; Utilitas</div>
+      <button type="button" id="btnDrawerWa" class="drawer-item !py-2 !text-xs">📋 Salin Paket Klien (WA)</button>
+      <button type="button" id="btnDrawerCsv" class="drawer-item !py-2 !text-xs">📊 Download CSV Kalender</button>
+      <button type="button" id="btnDrawerCsvCs" class="drawer-item !py-2 !text-xs">💬 Download CSV Template CS</button>
+      <button type="button" id="btnDrawerPrint" class="drawer-item !py-2 !text-xs">🖨️ Cetak / Simpan PDF</button>
+      <button type="button" id="btnDrawerReset" class="drawer-item !py-2 !text-xs !text-rose-400 hover:!bg-rose-500/20">🗑️ Reset Semua Data</button>
+    </div>
+  </div>
+
+    <!-- Local Account Switcher -->
+    <button id="btnDrawerAccount" type="button" class="mt-3 w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition cursor-pointer">
+      <span class="flex items-center gap-2 truncate">
+        <span>👤</span>
+        <span id="drawerAccountLabel" class="truncate">Mode Tamu (Lokal)</span>
+      </span>
+      <span class="text-violet-300 shrink-0">Akun →</span>
+    </button>
+
+  <!-- Pro Plan Active Footer Card (Sesuai Foto) -->
+  <div class="mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-[#231F4A] to-[#1A1838] border border-violet-500/30">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-base shrink-0">👑</div>
+      <div class="min-w-0">
+        <div class="text-xs font-extrabold text-white truncate">Pro Plan Aktif</div>
+        <div class="text-[11px] text-slate-300">Content Ops v4 • Auto-Save</div>
+      </div>
+    </div>
+    <button type="button" id="btnDrawerManagePlan" class="mt-3 w-full py-2 rounded-xl bg-violet-600/80 hover:bg-violet-600 text-white text-xs font-bold transition cursor-pointer">
+      Kelola Brief &amp; Preset →
+    </button>
+  </div>
+</aside>
+
+<!-- =========================================================
+     TOP APP HEADER (Adaptif per Halaman)
+     ========================================================= -->
+<header class="no-print sticky top-0 z-30 bg-studio-bgLight/90 dark:bg-studio-bgDark/90 backdrop-blur-md border-b border-slate-200/70 dark:border-studio-borderDark">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <!-- Left Brand / Back Button -->
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="btnHeaderBack" type="button" class="hidden w-9 h-9 rounded-xl bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer shrink-0" aria-label="Kembali">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <button id="btnOpenDrawer" type="button" class="flex items-center gap-2.5 text-left min-w-0 cursor-pointer group" aria-label="Buka Menu">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#5B46F6] to-[#7C5CFC] text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <div class="min-w-0">
+          <h1 id="topHeaderTitle" class="text-sm sm:text-base font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white truncate">UMKM Growth Studio</h1>
+          <p id="topHeaderSub" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">Belum ada klien aktif</p>
+        </div>
+      </button>
+    </div>
+
+    <!-- Desktop Quick Nav Pills -->
+    <nav class="hidden md:flex items-center gap-1 bg-white dark:bg-studio-cardDark p-1 rounded-2xl border border-slate-200/80 dark:border-studio-borderDark">
+      <button type="button" data-nav="home" class="top-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-600 text-white cursor-pointer">Beranda</button>
+      <button type="button" data-nav="calendar" class="top-pill px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-600 cursor-pointer">Kalender</button>
+      <button type="button" data-nav="ai" class="top-pill px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-600 cursor-pointer">AI Studio</button>
+      <button type="button" data-nav="analytics" class="top-pill px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-600 cursor-pointer">Analytics</button>
+      <button type="button" data-nav="cs" class="top-pill px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-600 cursor-pointer">CS &amp; Live</button>
+    </nav>
+
+    <!-- Right Actions: Bell + Theme + Profile Avatar -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="btnNotifBell" type="button" class="relative w-9 h-9 rounded-full bg-white dark:bg-studio-cardDark border border-slate-200/80 dark:border-studio-borderDark flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer" title="Notifikasi & Tips Funnel">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span id="notifBadge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-extrabold flex items-center justify-center">3</span>
+      </button>
+
+      <button id="themeToggle" type="button" aria-label="Ganti tema" class="w-9 h-9 rounded-full bg-white dark:bg-studio-cardDark border border-slate-200/80 dark:border-studio-borderDark flex items-center justify-center text-sm cursor-pointer" title="Ganti Mode Gelap/Terang">
+        <span id="themeIcon">🌙</span>
+      </button>
+
+      <button id="btnProfileAvatar" type="button" data-nav="brief" class="w-9 h-9 rounded-full bg-gradient-to-tr from-violet-600 to-fuchsia-500 p-0.5 shadow-sm cursor-pointer" title="Brand Brief Klien">
+        <div id="avatarInitials" class="w-full h-full rounded-full bg-white dark:bg-studio-cardDark text-violet-700 dark:text-violet-300 font-extrabold text-xs flex items-center justify-center">UK</div>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Print Header -->
+<div class="print-only-block max-w-5xl mx-auto px-6 pt-4 pb-2 border-b border-slate-300">
+  <h1 id="printTitle" class="text-xl font-bold">Paket Kerja Bulanan — UMKM Growth Studio</h1>
+  <p id="printSub" class="text-xs text-slate-600 mt-0.5"></p>
+  <p id="printTimestamp" class="text-[11px] text-slate-500 mt-1"></p>
+</div>
+
+<!-- Toast / Live Status Banner -->
+<div id="statusBanner" role="status" aria-live="polite" class="no-print fixed bottom-24 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 hidden px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl border bg-slate-900 text-white border-slate-700 dark:bg-violet-950 dark:text-violet-100 dark:border-violet-700"></div>
+
+<!-- =========================================================
+     MAIN APPLICATION CONTAINER
+     ========================================================= -->
+<main class="max-w-5xl mx-auto px-4 sm:px-6 pt-4 space-y-5">
+
+  <!-- =========================================================
+       VIEW 1: BERANDA / DASHBOARD (Layar 1 di Foto Referensi)
+       ========================================================= -->
+  <section id="view-home" class="app-view space-y-4">
+    <!-- Greeting & Quick Preset Strip -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Halo, Kreator! 👋</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Saatnya wujudkan strategi konten terbaik untuk bisnismu ✨</p>
+      </div>
+      <!-- Quick Niche Presets -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-[11px] font-bold text-slate-400 mr-0.5">Preset:</span>
+        <button type="button" data-preset="fnb" class="chip bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800">🍜 Kuliner</button>
+        <button type="button" data-preset="clinic" class="chip bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200/80 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800">✨ Klinik</button>
+        <button type="button" data-preset="service" class="chip bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800">🛠️ Jasa</button>
+      </div>
+    </div>
+
+    <!-- Hero Purple Progress Card -->
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#4E39E8] via-[#674CF9] to-[#8C6FF7] p-5 sm:p-6 text-white shadow-lg shadow-violet-600/20">
+      <div class="relative z-10 flex items-center justify-between gap-4">
+        <div class="space-y-2 flex-1 min-w-0">
+          <div class="text-xs sm:text-sm font-semibold text-violet-100">Progress Bulan Ini</div>
+          <div id="heroProgressPct" class="text-3xl sm:text-4xl font-extrabold tracking-tight">0%</div>
+          <div class="w-full max-w-xs h-2.5 rounded-full bg-white/25 overflow-hidden">
+            <div id="heroProgressBar" class="h-full rounded-full bg-white transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div id="heroProgressCount" class="text-xs font-semibold text-violet-100 pt-0.5">0 / 20 Konten Siap Tayang</div>
+        </div>
+        <!-- Decorative Target Illustration -->
+        <div class="shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/15 backdrop-blur-xs flex items-center justify-center border border-white/20">
+          <svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="24" fill="#FF4D6D"/>
+            <circle cx="32" cy="32" r="17" fill="#FFFFFF"/>
+            <circle cx="32" cy="32" r="10" fill="#FF4D6D"/>
+            <circle cx="32" cy="32" r="4" fill="#FFD166"/>
+            <path d="M48 16L34 30" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+            <path d="M48 16L54 14L50 20L48 16Z" fill="#38BDF8"/>
+          </svg>
+        </div>
+      </div>
+      <div class="absolute -right-8 -bottom-10 w-40 h-40 rounded-full bg-white/10 pointer-events-none"></div>
+    </div>
+
+    <!-- 4 KPI Metric Cards Row (Sesuai Foto: Total Konten, Engagement, Leads, Revenue) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="app-card !p-3.5 text-center space-y-1.5">
+        <div class="w-9 h-9 mx-auto rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Total Konten</div>
+        <div id="kpiTotalKonten" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">0</div>
+        <div id="kpiTotalGrowth" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Target 20</div>
+      </div>
+
+      <div class="app-card !p-3.5 text-center space-y-1.5">
+        <div class="w-9 h-9 mx-auto rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        </div>
+        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Engagement</div>
+        <div id="kpiEngagement" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">6.8%</div>
+        <div class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">↑ 18%</div>
+      </div>
+
+      <div class="app-card !p-3.5 text-center space-y-1.5">
+        <div class="w-9 h-9 mx-auto rounded-full bg-amber-50 dark:bg-amber-950 text-amber-500 flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Skrip CS / Leads</div>
+        <div id="kpiLeads" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">0</div>
+        <div class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Siap WA/DM</div>
+      </div>
+
+      <div class="app-card !p-3.5 text-center space-y-1.5">
+        <div class="w-9 h-9 mx-auto rounded-full bg-teal-50 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center font-extrabold text-xs">
+          Rp
+        </div>
+        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Retainer / Rev</div>
+        <div id="kpiRevenue" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">Rp0</div>
+        <div class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Paket Aktif</div>
+      </div>
+    </div>
+
+    <!-- Workflow Stepper Card (Sesuai Foto: Brand Brief -> Strategi Konten -> Produksi Konten -> Review) -->
+    <div class="app-card space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Workflow Anda</h3>
+        <button type="button" id="btnWorkflowNext" class="text-xs font-bold text-violet-600 dark:text-violet-400 hover:underline flex items-center gap-1 cursor-pointer">
+          <span>Lanjutkan ke tahap berikutnya</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <div class="relative grid grid-cols-4 gap-2 pt-1">
+        <!-- Connecting line -->
+        <div class="absolute top-5 left-[12%] right-[12%] h-0.5 bg-slate-200 dark:bg-studio-borderDark z-0"></div>
+
+        <button type="button" data-nav="brief" class="relative z-10 flex flex-col items-center text-center gap-1.5 cursor-pointer group">
+          <div id="wfStep1Icon" class="w-9 h-9 rounded-full bg-violet-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <span class="text-[11px] font-bold text-slate-700 dark:text-slate-200 leading-tight">Brand<br>Brief</span>
+        </button>
+
+        <button type="button" data-nav="ai" class="relative z-10 flex flex-col items-center text-center gap-1.5 cursor-pointer group">
+          <div id="wfStep2Icon" class="w-9 h-9 rounded-full bg-violet-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="text-[11px] font-bold text-slate-700 dark:text-slate-200 leading-tight">Strategi<br>Konten</span>
+        </button>
+
+        <button type="button" data-nav="calendar" class="relative z-10 flex flex-col items-center text-center gap-1.5 cursor-pointer group">
+          <div id="wfStep3Icon" class="w-9 h-9 rounded-full bg-violet-600 text-white ring-4 ring-violet-100 dark:ring-violet-950 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+          <span id="wfStep3Label" class="text-[11px] font-extrabold text-violet-700 dark:text-violet-300 leading-tight">Produksi<br>Konten (0)</span>
+        </button>
+
+        <button type="button" data-nav="analytics" class="relative z-10 flex flex-col items-center text-center gap-1.5 cursor-pointer group">
+          <div id="wfStep4Icon" class="w-9 h-9 rounded-full bg-slate-200 dark:bg-studio-borderDark text-slate-500 flex items-center justify-center group-hover:scale-105 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-tight">Review</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Upcoming Content Preview & Quick Actions on Home -->
+    <div class="app-card space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Konten Mendatang</h3>
+          <p class="text-xs text-slate-500">Jadwal produksi &amp; publikasi terdekat</p>
+        </div>
+        <button type="button" data-nav="calendar" class="text-xs font-bold text-violet-600 dark:text-violet-400 hover:underline cursor-pointer">Lihat Semua →</button>
+      </div>
+      <div id="homeUpcomingList" class="space-y-2.5"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 2: KALENDER KONTEN (Layar 2 di Foto Referensi)
+       ========================================================= -->
+  <section id="view-calendar" class="app-view hidden space-y-4">
+    <!-- Segmented Tabs: Bulanan | Mingguan | Daftar -->
+    <div class="flex items-center justify-between gap-2 bg-white dark:bg-studio-cardDark p-1.5 rounded-full border border-slate-200/80 dark:border-studio-borderDark">
+      <button type="button" data-cal-mode="month" class="cal-mode-btn flex-1 py-2 rounded-full text-xs font-bold bg-violet-600 text-white shadow-xs cursor-pointer transition">Bulanan</button>
+      <button type="button" data-cal-mode="week" class="cal-mode-btn flex-1 py-2 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer transition">Mingguan</button>
+      <button type="button" data-cal-mode="list" class="cal-mode-btn flex-1 py-2 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer transition">Daftar</button>
+    </div>
+
+    <!-- Monthly / Weekly Interactive Calendar Grid Card -->
+    <div id="calendarGridCard" class="app-card space-y-3.5">
+      <div class="flex items-center justify-between">
+        <button id="btnPrevMonth" type="button" class="w-8 h-8 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-slate-600 dark:text-slate-300 cursor-pointer" aria-label="Bulan Sebelumnya">‹</button>
+        <div class="flex items-center gap-2">
+          <h3 id="calMonthTitle" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Desember 2026</h3>
+          <button id="btnResetDateFilter" type="button" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300 cursor-pointer">Semua Tgl</button>
+        </div>
+        <button id="btnNextMonth" type="button" class="w-8 h-8 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-slate-600 dark:text-slate-300 cursor-pointer" aria-label="Bulan Berikutnya">›</button>
+      </div>
+
+      <!-- Days of Week -->
+      <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400">
+        <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div>Min</div>
+      </div>
+
+      <!-- Calendar Days Grid -->
+      <div id="calDaysGrid" class="grid grid-cols-7 gap-y-1.5 text-center"></div>
+    </div>
+
+    <!-- Funnel Bar & Filter Chips -->
+    <div class="app-card !p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs font-bold text-slate-700 dark:text-slate-200">Rasio Funnel (TOFU 40% • MOFU 35% • BOFU 25%)</div>
+        <div id="funnelLegend" class="text-[11px] font-semibold text-slate-500"></div>
+      </div>
+      <div id="funnelBar" class="flex h-2.5 rounded-full overflow-hidden bg-slate-100 dark:bg-studio-bgDark"></div>
+      <div id="funnelWarn" class="hidden text-xs px-3 py-2 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800"></div>
+
+      <!-- Filter Pills & Search -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+        <div id="funnelFilters" class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+          <button type="button" data-filter="ALL" class="chip bg-violet-600 text-white">Semua</button>
+          <button type="button" data-filter="TOFU" class="chip bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">TOFU</button>
+          <button type="button" data-filter="MOFU" class="chip bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">MOFU</button>
+          <button type="button" data-filter="BOFU" class="chip bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">BOFU</button>
+          <button type="button" data-filter="READY" class="chip bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">✓ Siap</button>
+          <button type="button" data-filter="DRAFT" class="chip bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">Draf</button>
+        </div>
+        <div class="relative sm:w-52">
+          <input id="contentSearch" type="search" class="inp !py-1.5 !pl-8 !text-xs" placeholder="Cari hook, angle...">
+          <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">🔍</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Konten Mendatang / Daftar Produksi -->
+    <div class="app-card space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Konten Mendatang &amp; Produksi</h3>
+          <p id="calFilterLabel" class="text-xs text-slate-500">Klik status untuk menandai siap tayang</p>
+        </div>
+        <button id="btnAddContentCal" type="button" class="btn-grad !py-2 !px-3.5 !text-xs">＋ Tambah</button>
+      </div>
+
+      <div id="calendarContentList" class="space-y-2.5"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3A: AI CONTENT ASSISTANT HUB (Layar 3 di Foto Referensi)
+       ========================================================= -->
+  <section id="view-ai" class="app-view hidden space-y-4">
+    <!-- Hero AI Mascot Banner -->
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#4E39E8] via-[#674CF9] to-[#8F74FF] p-5 sm:p-6 text-white shadow-lg shadow-violet-600/20">
+      <div class="relative z-10 flex items-center justify-between gap-4">
+        <div class="space-y-2 max-w-md">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">🤖 AI Content Assistant</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold leading-snug">Supercharge Kontenmu dengan AI!</h2>
+          <p class="text-xs sm:text-sm text-violet-100 leading-relaxed">Dapatkan ide, hook, caption, script, dan strategi konten otomatis dari Brand Brief UMKM kamu.</p>
+        </div>
+        <!-- Cute Robot Mascot SVG -->
+        <div class="shrink-0 w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+          <svg class="w-full h-full drop-shadow-md" viewBox="0 0 120 120" fill="none">
+            <line x1="60" y1="12" x2="60" y2="26" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="60" cy="10" r="5" fill="#FFD166"/>
+            <rect x="30" y="26" width="60" height="44" rx="20" fill="#FFFFFF"/>
+            <rect x="38" y="34" width="44" height="28" rx="12" fill="#1E1B4B"/>
+            <circle cx="50" cy="48" r="4.5" fill="#38BDF8"/>
+            <circle cx="70" cy="48" r="4.5" fill="#38BDF8"/>
+            <path d="M54 55C56 58 64 58 66 55" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="22" y="40" width="8" height="16" rx="4" fill="#C4B5FD"/>
+            <rect x="90" y="40" width="8" height="16" rx="4" fill="#C4B5FD"/>
+            <rect x="36" y="74" width="48" height="32" rx="14" fill="#FFFFFF"/>
+            <rect x="46" y="81" width="28" height="18" rx="6" fill="#5B46F6"/>
+            <text x="60" y="94" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="sans-serif">AI</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2x3 AI Tool Cards Grid (Sesuai Layar 3 di Foto) -->
+    <div class="grid grid-cols-2 gap-3">
+      <button type="button" data-gen-tab="Ide Konten" class="app-card !p-4 text-center flex flex-col items-center hover:border-violet-400 transition cursor-pointer group">
+        <div class="w-11 h-11 rounded-2xl bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+        </div>
+        <div class="text-sm font-bold text-slate-900 dark:text-white">Ide Konten</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Ide segar &amp; relevan</div>
+      </button>
+
+      <button type="button" data-gen-tab="Hook" class="app-card !p-4 text-center flex flex-col items-center hover:border-rose-400 transition cursor-pointer group">
+        <div class="w-11 h-11 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-500 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2s.5 3.5-2 5.5c-2.5 2-3.5 4.5-2.5 7.5 1 2.5 3.5 4 6 4 3.5 0 6-2.5 6-6 0-3.5-2.5-6.5-7.5-11z"/></svg>
+        </div>
+        <div class="text-sm font-bold text-slate-900 dark:text-white">Hook Generator</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Pembuka yang menarik</div>
+      </button>
+
+      <button type="button" data-gen-tab="Caption" class="app-card !p-4 text-center flex flex-col items-center hover:border-emerald-400 transition cursor-pointer group">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="text-sm font-bold text-slate-900 dark:text-white">Caption Writer</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Caption siap pakai</div>
+      </button>
+
+      <button type="button" data-gen-tab="Script" class="app-card !p-4 text-center flex flex-col items-center hover:border-blue-400 transition cursor-pointer group">
+        <div class="w-11 h-11 rounded-2xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>
+        </div>
+        <div class="text-sm font-bold text-slate-900 dark:text-white">Script Video</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Naskah video profesional</div>
+      </button>
+
+      <button type="button" data-gen-tab="Storyboard" class="app-card !p-4 text-center flex flex-col items-center hover:border-amber-400 transition cursor-pointer group">
+        <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-500 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        </div>
+        <div class="text-sm font-bold text-slate-900 dark:text-white">Storyboard</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Rencana visual konten</div>
+      </button>
+
+      <button type="button" data-gen-tab="Hashtag" class="app-card !p-4 text-center flex flex-col items-center hover:border-indigo-400 transition cursor-pointer group">
+        <div class="w-11 h-11 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+        </div>
+        <div class="text-sm font-bold text-slate-900 dark:text-white">Hashtag Ideas</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Hashtag jangkauan luas</div>
+      </button>
+    </div>
+
+    <!-- Gemini API Configuration & Style Panel -->
+    <div id="geminiSettingsCard" class="app-card space-y-3.5 border-violet-200/80 dark:border-indigo-900/70">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-400 flex items-center justify-center text-xs font-bold">⚡</span>
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Koneksi Gemini API</h3>
+            <p class="text-[11px] text-slate-500">Isi API Key atau endpoint untuk generasi AI real-time</p>
+          </div>
+        </div>
+        <span id="aiModeBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300">
+          <span id="aiModeDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span id="aiModeText">Mode Template Lokal</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="lbl" for="geminiApiKeyInput">Gemini API Key</label>
+          <div class="relative">
+            <input id="geminiApiKeyInput" type="password" autocomplete="off" class="inp !pr-16 !text-xs font-mono" placeholder="AIzaSy...">
+            <button id="btnToggleApiKey" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded-lg text-[11px] font-semibold text-violet-600 dark:text-violet-400 hover:bg-violet-50 dark:hover:bg-white/5 cursor-pointer">Lihat</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="lbl" for="geminiToneSelect">Gaya Bahasa &amp; Kreativitas</label>
+          <select id="geminiToneSelect" class="inp !text-xs font-medium">
+            <option value="Santai & Relatable">Santai &amp; Relatable (FYP TikTok/Reels)</option>
+            <option value="Edukatif & Terpercaya">Edukatif &amp; Terpercaya (Bangun Trust)</option>
+            <option value="Hard-Selling & Urgensi">Hard-Selling &amp; Urgensi (Dorong Closing)</option>
+          </select>
+        </div>
+      </div>
+
+      <details class="group">
+        <summary class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-violet-600 cursor-pointer select-none flex items-center justify-between">
+          <span>Opsi Lanjutan: Custom Endpoint URL (Vercel / Proxy)</span>
+          <span class="group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="pt-2 space-y-1.5">
+          <input id="geminiEndpointInput" type="url" class="inp !text-xs font-mono" placeholder="Kosongkan untuk default Google AI, atau isi misal: /api/gemini">
+          <p class="text-[11px] text-slate-400">Jika endpoint custom diisi, request POST dikirim langsung ke URL tersebut tanpa wajib API Key di browser.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Primary CTA & Full Prompt Drawer Trigger -->
+    <div class="space-y-2.5">
+      <button type="button" data-gen-tab="Ide Konten" class="btn-grad w-full !py-3.5 !rounded-2xl text-sm font-bold">
+        <span>Mulai Sekarang</span>
+        <span>→</span>
+      </button>
+      <button id="btnOpenMasterPrompt" type="button" class="btn-soft w-full !py-2.5 !rounded-2xl text-xs">
+        <span>✨ Buka Master Prompt Lengkap untuk Gemini / ChatGPT</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3B: GENERATOR KONTEN (Layar 4 di Foto Referensi)
+       ========================================================= -->
+  <section id="view-generator" class="app-view hidden space-y-4">
+    <!-- Pill Tabs (All 6 AI Tools) -->
+    <div class="flex items-center gap-1.5 overflow-x-auto bg-white dark:bg-studio-cardDark p-1.5 rounded-full border border-slate-200/80 dark:border-studio-borderDark">
+      <button type="button" data-gen-pill="Ide Konten" class="gen-pill flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap cursor-pointer">Ide Konten</button>
+      <button type="button" data-gen-pill="Hook" class="gen-pill flex-1 py-2 px-3 rounded-full text-xs font-bold bg-violet-600 text-white whitespace-nowrap cursor-pointer">Hook</button>
+      <button type="button" data-gen-pill="Caption" class="gen-pill flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap cursor-pointer">Caption</button>
+      <button type="button" data-gen-pill="Script" class="gen-pill flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap cursor-pointer">Script</button>
+      <button type="button" data-gen-pill="Storyboard" class="gen-pill flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap cursor-pointer">Storyboard</button>
+      <button type="button" data-gen-pill="Hashtag" class="gen-pill flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap cursor-pointer">Hashtag</button>
+    </div>
+
+    <!-- Brand Context Heading + Active Engine Pill -->
+    <div class="flex items-start justify-between gap-2 px-1">
+      <div>
+        <h3 id="generatorHeading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">✨ Hook Ideas untuk “Kopi Senja Surabaya”</h3>
+        <p id="generatorSubheading" class="text-xs text-slate-500 mt-0.5">Otomatis disesuaikan dengan niche, produk &amp; audiens di Brand Brief.</p>
+      </div>
+      <button id="btnGenEnginePill" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-violet-50 text-violet-700 dark:bg-violet-950/80 dark:text-violet-300 border border-violet-200/80 dark:border-violet-800 cursor-pointer" title="Atur API Key Gemini">
+        <span id="genEngineDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+        <span id="genEngineLabel">Template Lokal</span>
+      </button>
+    </div>
+
+    <!-- Optional Topic / Brief Focus Input -->
+    <div class="flex items-center gap-2">
+      <input id="genCustomTopic" type="text" class="inp !py-2 !text-xs !rounded-2xl" placeholder="Opsional: topik khusus (misal: promo gajian, menu baru, testimoni)...">
+      <button id="btnRunTopicGen" type="button" class="btn-soft !py-2 !px-3.5 !text-xs !rounded-2xl shrink-0">Buat</button>
+    </div>
+
+    <!-- Error / Fallback Alert Box -->
+    <div id="genErrorAlert" class="hidden p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex items-start justify-between gap-2">
+      <span id="genErrorText"></span>
+      <button type="button" onclick="document.getElementById('genErrorAlert').classList.add('hidden')" class="text-amber-700 dark:text-amber-300 font-bold cursor-pointer">✕</button>
+    </div>
+
+    <!-- Generated Output Cards -->
+    <div id="generatorResults" class="space-y-3"></div>
+
+    <!-- Bottom Dual Action Buttons (Regenerate & Salin Semua — Sesuai Layar 4 di Foto) -->
+    <div class="grid grid-cols-2 gap-3 pt-2">
+      <button id="btnRegenerate" type="button" class="btn-soft !py-3 !rounded-2xl">
+        <svg id="regenSpinIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        <span id="regenBtnLabel">Regenerate</span>
+      </button>
+      <button id="btnCopyAllGenerated" type="button" class="btn-grad !py-3 !rounded-2xl">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Salin Semua</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 4: ANALYTICS & LAPORAN (Layar 5 di Foto Referensi)
+       ========================================================= -->
+  <section id="view-analytics" class="app-view hidden space-y-4">
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Analytics &amp; Performa</h2>
+        <p class="text-xs text-slate-500">Ringkasan jangkauan, funnel &amp; kesiapan konten klien</p>
+      </div>
+      <select id="analyticsPeriod" class="inp !w-auto !py-1.5 !px-3 !text-xs font-bold rounded-full">
+        <option value="30">30 Hari</option>
+        <option value="14">14 Hari</option>
+        <option value="7">7 Hari</option>
+      </select>
+    </div>
+
+    <!-- 3 Summary Metric Cards (Reach, Engagement, Leads) -->
+    <div class="grid grid-cols-3 gap-3">
+      <div class="app-card !p-3.5 text-center space-y-1">
+        <div class="w-8 h-8 mx-auto rounded-full bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="text-[11px] font-medium text-slate-500">Est. Reach</div>
+        <div id="anReachVal" class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white">0</div>
+        <div class="text-[11px] font-bold text-emerald-600">↑ 32%</div>
+      </div>
+
+      <div class="app-card !p-3.5 text-center space-y-1">
+        <div class="w-8 h-8 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div class="text-[11px] font-medium text-slate-500">Engagement</div>
+        <div id="anEngVal" class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white">7.8%</div>
+        <div class="text-[11px] font-bold text-emerald-600">↑ 21%</div>
+      </div>
+
+      <div class="app-card !p-3.5 text-center space-y-1">
+        <div class="w-8 h-8 mx-auto rounded-full bg-amber-100 dark:bg-amber-950 text-amber-500 flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </div>
+        <div class="text-[11px] font-medium text-slate-500">Prospek / WA</div>
+        <div id="anLeadsVal" class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white">0</div>
+        <div class="text-[11px] font-bold text-emerald-600">↑ 45%</div>
+      </div>
+    </div>
+
+    <!-- Smooth Area Chart Card (SVG) -->
+    <div class="app-card space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Proyeksi Pertumbuhan Reach</h3>
+        <span id="chartPeakBadge" class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white dark:bg-violet-600 text-xs font-bold">12.5K</span>
+      </div>
+      <div class="w-full overflow-hidden">
+        <svg id="analyticsChartSvg" viewBox="0 0 360 130" class="w-full h-36 overflow-visible">
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#674CF9" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#674CF9" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          <line x1="32" y1="20" x2="350" y2="20" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-dasharray="3 3"/>
+          <line x1="32" y1="60" x2="350" y2="60" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-dasharray="3 3"/>
+          <line x1="32" y1="100" x2="350" y2="100" stroke="currentColor" class="text-slate-200 dark:text-slate-800"/>
+          <text x="0" y="24" class="fill-slate-400 text-[10px] font-semibold">100K</text>
+          <text x="4" y="64" class="fill-slate-400 text-[10px] font-semibold">50K</text>
+          <text x="16" y="104" class="fill-slate-400 text-[10px] font-semibold">0</text>
+          <path id="chartAreaPath" d="" fill="url(#areaGrad)"/>
+          <path id="chartLinePath" d="" fill="none" stroke="#674CF9" stroke-width="3" stroke-linecap="round"/>
+          <line id="chartPeakLine" x1="255" y1="35" x2="255" y2="100" stroke="#674CF9" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <circle id="chartPeakDot" cx="255" cy="35" r="5" fill="#674CF9" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="35" y="120" class="fill-slate-400 text-[10px] font-semibold">1 Nov</text>
+          <text x="175" y="120" class="fill-slate-400 text-[10px] font-semibold">15 Nov</text>
+          <text x="310" y="120" class="fill-slate-400 text-[10px] font-semibold">30 Nov</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Performa Konten List -->
+    <div class="app-card space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Performa Konten Teratas</h3>
+        <button type="button" data-nav="calendar" class="text-xs font-bold text-violet-600 dark:text-violet-400 hover:underline cursor-pointer">Lihat Semua →</button>
+      </div>
+      <div id="analyticsTopContent" class="space-y-2.5"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 5: BRAND BRIEF & STRATEGI KLIEN (Data Core v4)
+       ========================================================= -->
+  <section id="view-brief" class="app-view hidden space-y-4">
+    <div class="app-card space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-studio-borderDark pb-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Brand Brief Klien</h2>
+          <p class="text-xs text-slate-500">Otomatis tersimpan &amp; menjadi konteks seluruh AI Generator</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Auto-save</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div>
+          <label class="lbl" for="clientName">Nama Usaha / Brand</label>
+          <input id="clientName" class="inp" placeholder="Kopi Senja Surabaya">
+        </div>
+        <div>
+          <label class="lbl" for="businessNiche">Bidang Usaha</label>
+          <input id="businessNiche" class="inp" placeholder="Kuliner / Klinik / Jasa">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3.5">
+        <div>
+          <label class="lbl" for="retainerFee">Retainer / Bulan</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+            <input id="retainerFee" inputmode="numeric" class="inp !pl-9" placeholder="1.500.000">
+          </div>
+        </div>
+        <div>
+          <label class="lbl" for="monthlyTargetPosts">Target Konten / Bulan</label>
+          <input id="monthlyTargetPosts" inputmode="numeric" class="inp" value="20">
+        </div>
+      </div>
+
+      <div>
+        <label class="lbl" for="mainProduct">Produk Unggulan &amp; Harga</label>
+        <input id="mainProduct" class="inp" placeholder="Paket Catering mulai Rp25.000/porsi">
+      </div>
+
+      <div>
+        <label class="lbl" for="targetAudience">Target Pelanggan, Pain Point &amp; Tone</label>
+        <input id="targetAudience" class="inp" placeholder="Karyawan kantoran, takut telat/mahal, gaya santai">
+      </div>
+
+      <div>
+        <label class="lbl" for="conversionChannel">Kanal Utama &amp; Alur Konversi</label>
+        <input id="conversionChannel" class="inp" placeholder="TikTok &amp; IG -&gt; WA -&gt; Order">
+      </div>
+
+      <div>
+        <label class="lbl" for="monthlyGoal">Fokus Kampanye &amp; Angle Tren</label>
+        <input id="monthlyGoal" class="inp" placeholder="Naikkan order WA + POV &amp; BTS">
+      </div>
+
+      <div>
+        <label class="lbl" for="swipeFile">Swipe File / Link Referensi Kompetitor</label>
+        <textarea id="swipeFile" rows="3" class="inp text-xs" placeholder="Tempel link konten viral referensi (satu link per baris)"></textarea>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-2">
+        <button type="button" data-nav="ai" class="btn-grad flex-1 !py-3 text-xs sm:text-sm">✨ Generate Konten dengan AI</button>
+        <button type="button" id="btnBriefWa" class="btn-soft !py-3 text-xs sm:text-sm">📋 Salin Paket WA</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 6: CUSTOMER SERVICE, URGENCY & LIVE SELLING (Data Core v4)
+       ========================================================= -->
+  <section id="view-cs" class="app-view hidden space-y-4">
+    <div class="app-card space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-studio-borderDark pb-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">SOP &amp; Bank Balasan Cepat CS</h2>
+          <p class="text-xs text-slate-500">Satu ketuk salin untuk WhatsApp &amp; DM</p>
+        </div>
+        <button id="btnOpenNewCs" type="button" class="btn-grad !py-2 !px-3.5 !text-xs">＋ Skrip CS</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btnPresetObj" type="button" class="chip bg-violet-50 hover:bg-violet-100 text-violet-700 dark:bg-violet-950/70 dark:text-violet-300 border border-violet-200/70 dark:border-violet-800">+ 6 Objection</button>
+          <button id="btnPresetFu" type="button" class="chip bg-violet-50 hover:bg-violet-100 text-violet-700 dark:bg-violet-950/70 dark:text-violet-300 border border-violet-200/70 dark:border-violet-800">+ Follow-up H+0..H+7</button>
+        </div>
+        <input id="csSearch" type="search" class="inp !py-1.5 !text-xs sm:w-48" placeholder="Cari skrip CS...">
+      </div>
+
+      <div id="csListContainer" class="space-y-4"></div>
+    </div>
+
+    <!-- Live Selling & Urgency Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="app-card space-y-3">
+        <div class="border-b border-slate-100 dark:border-studio-borderDark pb-2">
+          <h3 class="text-sm font-extrabold flex items-center gap-1.5"><span>🔴</span><span>Live Selling Script Generator</span></h3>
+          <p class="text-xs text-slate-500">Susun alur host TikTok / Shopee Live terstruktur</p>
+        </div>
+        <div>
+          <label class="lbl" for="liveProduct">Produk Utama Live</label>
+          <input id="liveProduct" class="inp" placeholder="Rice Bowl Ayam Teriyaki">
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="lbl" for="livePromo">Promo Live</label>
+            <input id="livePromo" class="inp" placeholder="Beli 2 gratis ongkir">
+          </div>
+          <div>
+            <label class="lbl" for="liveDuration">Durasi</label>
+            <input id="liveDuration" class="inp" value="60 min">
+          </div>
+        </div>
+        <button id="btnLive" type="button" class="btn w-full bg-rose-600 hover:bg-rose-700 text-white !text-xs !py-3">Buat &amp; Buka Prompt Live Script</button>
+      </div>
+
+      <div class="app-card space-y-3">
+        <div class="border-b border-slate-100 dark:border-studio-borderDark pb-2">
+          <h3 class="text-sm font-extrabold">⚡ Urgency Triggers (Jujur &amp; Realistis)</h3>
+          <p class="text-xs text-slate-500">Klik salin lalu sesuaikan angka/tanggal klien</p>
+        </div>
+        <div id="urgencyList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =========================================================
+     BOTTOM NAVIGATION BAR (Sesuai Layar 1 & 2 di Foto Referensi)
+     ========================================================= -->
+<nav aria-label="Navigasi Bawah" class="no-print fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-studio-cardDark/95 backdrop-blur-md border-t border-slate-200/80 dark:border-studio-borderDark px-2 py-1.5">
+  <div class="grid grid-cols-5 items-center max-w-lg mx-auto">
+    <button type="button" data-nav="home" class="bnav-btn flex flex-col items-center justify-center py-1 text-violet-600 dark:text-violet-400 font-bold cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span class="text-[10px] mt-0.5">Beranda</span>
+    </button>
+
+    <button type="button" data-nav="calendar" class="bnav-btn flex flex-col items-center justify-center py-1 text-slate-400 dark:text-slate-400 font-semibold cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span class="text-[10px] mt-0.5">Kalender</span>
+    </button>
+
+    <!-- Floating Center Purple '+' Button -->
+    <div class="flex justify-center">
+      <button id="btnCenterAdd" type="button" aria-label="Tambah Konten Baru" class="w-12 h-12 -mt-5 rounded-full bg-gradient-to-tr from-[#5B46F6] to-[#7C5CFC] text-white flex items-center justify-center shadow-lg shadow-violet-600/40 hover:scale-105 active:scale-95 transition cursor-pointer">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+
+    <button type="button" data-nav="analytics" class="bnav-btn flex flex-col items-center justify-center py-1 text-slate-400 dark:text-slate-400 font-semibold cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span class="text-[10px] mt-0.5">Analytics</span>
+    </button>
+
+    <button id="btnNavMore" type="button" class="bnav-btn flex flex-col items-center justify-center py-1 text-slate-400 dark:text-slate-400 font-semibold cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+      <span class="text-[10px] mt-0.5">Lainnya</span>
+    </button>
+  </div>
+</nav>
+
+
+<!-- =========================================================
+     MODAL 5: MULTI-USER LOCAL LOGIN / REGISTER (EMAIL + PIN)
+     ========================================================= -->
+<div id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" class="no-print hidden fixed inset-0 z-50 items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-xs">
+  <div class="w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark shadow-2xl overflow-hidden">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-studio-borderDark">
+      <div>
+        <h3 id="loginModalTitle" class="text-base font-extrabold text-slate-900 dark:text-white">Akun Lokal Multi-User</h3>
+        <p class="text-xs text-slate-500">Data brief, kalender, CS &amp; API terpisah per email</p>
+      </div>
+      <button id="btnCloseLoginModal" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer" aria-label="Tutup">✕</button>
+    </div>
+
+    <div class="p-5 space-y-4">
+      <!-- Active Session Banner -->
+      <div id="authActiveBanner" class="hidden p-3.5 rounded-2xl bg-violet-50/90 dark:bg-violet-950/60 border border-violet-200/80 dark:border-violet-800 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">Sedang Masuk</div>
+          <div id="authActiveEmail" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate"></div>
+        </div>
+        <button id="btnLogoutAccount" type="button" class="shrink-0 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer transition">Keluar</button>
+      </div>
+
+      <!-- Saved Local Accounts Quick Switch -->
+      <div id="savedAccountsBox" class="hidden space-y-1.5">
+        <label class="lbl !mb-1">Akun Tersimpan di Perangkat Ini</label>
+        <div id="savedAccountsList" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto"></div>
+      </div>
+
+      <!-- Mode Switch: Masuk / Daftar -->
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-studio-bgDark p-1 rounded-2xl">
+        <button id="tabAuthLogin" type="button" class="py-2 rounded-xl text-xs font-bold bg-white dark:bg-studio-cardDark text-violet-700 dark:text-violet-300 shadow-2xs cursor-pointer transition">Masuk</button>
+        <button id="tabAuthRegister" type="button" class="py-2 rounded-xl text-xs font-semibold text-slate-500 dark:text-slate-400 cursor-pointer transition">Buat Akun Baru</button>
+      </div>
+
+      <form id="authForm" class="space-y-3" novalidate>
+        <div>
+          <label class="lbl" for="authEmail">Alamat Email *</label>
+          <input id="authEmail" type="email" inputmode="email" autocomplete="username" class="inp" placeholder="nama@bisnis.com" required>
+        </div>
+
+        <div id="authNameRow" class="hidden">
+          <label class="lbl" for="authDisplayName">Nama Tampilan (Opsional)</label>
+          <input id="authDisplayName" type="text" class="inp" placeholder="Contoh: Rina / Tim Konten">
+        </div>
+
+        <div>
+          <label class="lbl" for="authPin">PIN (4–8 Digit) *</label>
+          <input id="authPin" type="password" inputmode="numeric" pattern="[0-9]*" minlength="4" maxlength="8" autocomplete="current-password" class="inp font-mono tracking-widest" placeholder="••••" required>
+          <p id="authPinHint" class="text-[11px] text-slate-400 mt-1">Masukkan 4–8 angka PIN untuk akun Anda.</p>
+        </div>
+
+        <p id="authErrorMsg" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 rounded-xl px-3 py-2"></p>
+
+        <button id="btnSubmitAuth" type="submit" class="btn-grad w-full !py-3 !rounded-2xl">Masuk ke Akun</button>
+      </form>
+
+      <div class="pt-2 border-t border-slate-100 dark:border-studio-borderDark flex items-center justify-between gap-2 text-[11px] text-slate-400">
+        <span>PIN di-hash SHA-256 di browser</span>
+        <button id="btnSwitchGuest" type="button" class="font-bold text-violet-600 dark:text-violet-400 hover:underline cursor-pointer">Mode Tamu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL 1: ADD / EDIT CONTENT ITEM
+     ========================================================= -->
+<div id="contentModal" role="dialog" aria-modal="true" aria-labelledby="contentModalTitle" class="no-print hidden fixed inset-0 z-50 items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
+  <div class="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-studio-borderDark shrink-0">
+      <h3 id="contentModalTitle" class="text-base font-extrabold">Tambah Ide Konten</h3>
+      <button type="button" data-close-modal="contentModal" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer" aria-label="Tutup">✕</button>
+    </div>
+
+    <div class="p-5 overflow-y-auto space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="lbl" for="itemDate">Tanggal Tayang</label>
+          <input id="itemDate" type="date" class="inp">
+        </div>
+        <div>
+          <label class="lbl" for="itemWeek">Label Minggu / Hari</label>
+          <input id="itemWeek" class="inp" value="Minggu 1">
+        </div>
+        <div>
+          <label class="lbl" for="itemPillar">Pilar Konten</label>
+          <select id="itemPillar" class="inp">
+            <option>Hook &amp; Masalah</option>
+            <option>Proses &amp; BTS</option>
+            <option>Bukti &amp; UGC</option>
+            <option>Promo &amp; CTA</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="lbl" for="itemFunnel">Tahap Funnel</label>
+          <select id="itemFunnel" class="inp">
+            <option>TOFU - Awareness</option>
+            <option>MOFU - Consideration</option>
+            <option>BOFU - Conversion</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="itemFormat">Format Utama</label>
+          <select id="itemFormat" class="inp">
+            <option>Short Video (TikTok/Reels)</option>
+            <option>Carousel / Foto</option>
+            <option>WA Status / Story</option>
+            <option>Live / Katalog</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="itemAngle">Angle Tren</label>
+          <select id="itemAngle" class="inp"></select>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-studio-bgDark border border-slate-200/80 dark:border-studio-borderDark space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <label class="lbl !mb-0" for="itemHook">Hook A — 3 Detik Pertama *</label>
+          <button id="btnHookIdeas" type="button" class="text-xs font-bold text-violet-600 dark:text-violet-400 hover:underline cursor-pointer">💡 Pilih Ide Hook</button>
+        </div>
+        <input id="itemHook" class="inp" placeholder="Ngopi bukan sekadar minuman, tapi ritual bahagia ☕">
+        <div id="hookPanel" class="hidden max-h-44 overflow-y-auto rounded-xl bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark divide-y divide-slate-100 dark:divide-studio-borderDark"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="lbl text-[11px]" for="itemHookAltB">Hook B (Alternatif Pain/Curiosity)</label>
+            <input id="itemHookAltB" class="inp !text-xs" placeholder="Opsional untuk A/B test">
+          </div>
+          <div>
+            <label class="lbl text-[11px]" for="itemHookAltC">Hook C (Alternatif Bukti/Angka)</label>
+            <input id="itemHookAltC" class="inp !text-xs" placeholder="Opsional untuk A/B test">
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label class="lbl" for="itemNote">Shot List HP, Teks Layar &amp; CTA</label>
+        <textarea id="itemNote" rows="2" class="inp" placeholder="Shot close-up produk + teks layar + CTA WA/DM"></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="lbl" for="itemAudio">Tipe Audio / Sound</label>
+          <select id="itemAudio" class="inp">
+            <option>Trending Sound (naik chart)</option>
+            <option>Original Audio / Voiceover</option>
+            <option>Trending Comedic / Meme Audio</option>
+            <option>Aesthetic / ASMR / Calm</option>
+            <option>No Sound (text overlay only)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="itemPostTime">Jam Posting</label>
+          <select id="itemPostTime" class="inp">
+            <option>07:00–09:00 (Morning)</option>
+            <option>11:30–13:00 (Lunch)</option>
+            <option>16:00–18:00 (Commute)</option>
+            <option>19:00–22:00 (Prime Time)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="itemTargetKPI">Target KPI</label>
+          <input id="itemTargetKPI" class="inp" placeholder="10k views / 30 DM">
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <span class="lbl !mb-1">Distribusi Kanal</span>
+        <div id="itemChannels" class="flex flex-wrap gap-2">
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-studio-borderDark text-xs font-semibold cursor-pointer"><input type="checkbox" value="TikTok" checked class="rounded text-violet-600"> TikTok</label>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-studio-borderDark text-xs font-semibold cursor-pointer"><input type="checkbox" value="IG Reels" checked class="rounded text-violet-600"> IG Reels</label>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-studio-borderDark text-xs font-semibold cursor-pointer"><input type="checkbox" value="YT Shorts" checked class="rounded text-violet-600"> YT Shorts</label>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-studio-borderDark text-xs font-semibold cursor-pointer"><input type="checkbox" value="WA Status" checked class="rounded text-violet-600"> WA Status</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-5 py-3.5 border-t border-slate-100 dark:border-studio-borderDark flex items-center justify-end gap-2.5 shrink-0">
+      <button type="button" data-close-modal="contentModal" class="btn-soft">Batal</button>
+      <button id="btnSaveContent" type="button" class="btn-grad">Simpan Konten</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL 2: ADD / EDIT CS TEMPLATE
+     ========================================================= -->
+<div id="csModal" role="dialog" aria-modal="true" aria-labelledby="csModalTitle" class="no-print hidden fixed inset-0 z-50 items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
+  <div class="w-full max-w-lg rounded-t-3xl sm:rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-studio-borderDark">
+      <h3 id="csModalTitle" class="text-base font-extrabold">Tambah Template CS</h3>
+      <button type="button" data-close-modal="csModal" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 cursor-pointer" aria-label="Tutup">✕</button>
+    </div>
+    <div class="p-5 space-y-4">
+      <div>
+        <label class="lbl" for="csType">Kategori Balasan</label>
+        <select id="csType" class="inp"></select>
+      </div>
+      <div>
+        <label class="lbl" for="csTrigger">Situasi / Keberatan Pelanggan *</label>
+        <input id="csTrigger" class="inp" placeholder="Bilang harga kemahalan / tanya ongkir">
+      </div>
+      <div>
+        <label class="lbl" for="csReply">Template Balasan &amp; Arah Closing *</label>
+        <textarea id="csReply" rows="4" class="inp" placeholder="Jawaban empatik + 1 langkah mudah untuk order..."></textarea>
+      </div>
+    </div>
+    <div class="px-5 py-3.5 border-t border-slate-100 dark:border-studio-borderDark flex items-center justify-end gap-2.5">
+      <button type="button" data-close-modal="csModal" class="btn-soft">Batal</button>
+      <button id="btnSaveCs" type="button" class="btn-grad">Simpan Template</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL 3: MASTER PROMPT PREVIEW MODAL
+     ========================================================= -->
+<div id="promptModal" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle" class="no-print hidden fixed inset-0 z-50 items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
+  <div class="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-studio-borderDark shrink-0">
+      <div>
+        <h3 id="promptModalTitle" class="text-base font-extrabold">✨ Master Prompt AI Siap Pakai</h3>
+        <p class="text-xs text-slate-500">Dirakit otomatis dari Brand Brief &amp; kalender aktif</p>
+      </div>
+      <button type="button" data-close-modal="promptModal" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 cursor-pointer" aria-label="Tutup">✕</button>
+    </div>
+    <div class="px-5 pt-3 flex items-center gap-2 shrink-0">
+      <button type="button" id="tabPromptStrategy" class="chip bg-violet-600 text-white">Strategi &amp; Kalender</button>
+      <button type="button" id="tabPromptLive" class="chip bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">Skrip Live Selling</button>
+    </div>
+    <div class="p-5 overflow-y-auto">
+      <pre id="promptModalBody" class="p-4 rounded-2xl bg-slate-50 dark:bg-studio-bgDark border border-slate-200 dark:border-studio-borderDark text-xs font-mono whitespace-pre-wrap text-slate-700 dark:text-slate-300 leading-relaxed"></pre>
+    </div>
+    <div class="px-5 py-3.5 border-t border-slate-100 dark:border-studio-borderDark flex items-center justify-end gap-2 shrink-0">
+      <button type="button" data-close-modal="promptModal" class="btn-soft">Tutup</button>
+      <button type="button" id="btnCopyModalPrompt" class="btn-grad">📋 Salin Prompt</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL 4: PRESET CONFIRMATION
+     ========================================================= -->
+<div id="presetModal" role="dialog" aria-modal="true" aria-labelledby="presetModalTitle" class="no-print hidden fixed inset-0 z-50 items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+  <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark p-5 shadow-2xl">
+    <h3 id="presetModalTitle" class="text-base font-extrabold mb-1"></h3>
+    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4">Data klien kamu sudah terisi. Pilih cara menerapkan preset ini:</p>
+    <div class="space-y-2">
+      <button type="button" data-pm="append" class="btn w-full bg-emerald-600 hover:bg-emerald-700 text-white">Tambah ke Data Sekarang</button>
+      <button type="button" data-pm="replace" class="btn w-full bg-rose-600 hover:bg-rose-700 text-white">Ganti Semua Data</button>
+      <button type="button" id="pmCancel" data-pm="cancel" class="btn-soft w-full">Batal</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const THEME_KEY = 'umkm_agency_theme_v1';
+const STATE_KEY_BASE = 'umkm_agency_state_v4';
+const LEGACY_KEYS = ['umkm_agency_state_v3', 'umkm_agency_state_v2'];
+const GEMINI_CFG_KEY_BASE = 'umkm_gemini_cfg_v1';
+const AUTH_USERS_KEY = 'umkm_local_users_v1';
+const AUTH_SESSION_KEY = 'umkm_active_session_v1';
+
+let authMode = 'login'; // 'login' | 'register'
+let activeSession = null; // { email, name, id }
+
+function getSessionUserId() {
+  return (activeSession && activeSession.id) ? activeSession.id : 'guest';
+}
+
+function stateStorageKey() {
+  return `${STATE_KEY_BASE}__${getSessionUserId()}`;
+}
+
+function geminiStorageKey() {
+  return `${GEMINI_CFG_KEY_BASE}__${getSessionUserId()}`;
+}
+
+function loadUsersMap() {
+  try {
+    const raw = localStorage.getItem(AUTH_USERS_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return (parsed && typeof parsed === 'object') ? parsed : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveUsersMap(map) {
+  try {
+    localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(map));
+  } catch (e) {}
+}
+
+function loadSessionFromStorage() {
+  try {
+    const raw = localStorage.getItem(AUTH_SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.id && parsed.email) return parsed;
+  } catch (e) {}
+  return null;
+}
+
+function persistSession(sess) {
+  activeSession = sess;
+  try {
+    if (sess) localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(sess));
+    else localStorage.removeItem(AUTH_SESSION_KEY);
+  } catch (e) {}
+}
+
+async function hashPin(pin, salt) {
+  const payload = `${salt}:${pin}`;
+  if (window.crypto && window.crypto.subtle) {
+    const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  let h = 2166136261;
+  for (let i = 0; i < payload.length; i++) {
+    h ^= payload.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+function isValidEmail(val) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+}
+
+function isValidPin(val) {
+  return /^\d{4,8}$/.test(val);
+}
+
+function updateAuthUI() {
+  const lbl = $('drawerAccountLabel');
+  if (lbl) {
+    lbl.textContent = activeSession ? activeSession.email : 'Mode Tamu (Lokal)';
+  }
+  const avatar = $('btnProfileAvatar');
+  if (avatar) {
+    avatar.title = activeSession ? `Akun: ${activeSession.email}` : 'Mode Tamu • Klik untuk Login';
+  }
+  const activeBanner = $('authActiveBanner');
+  const activeEmailEl = $('authActiveEmail');
+  if (activeBanner && activeEmailEl) {
+    if (activeSession) {
+      activeBanner.classList.remove('hidden');
+      activeEmailEl.textContent = `${activeSession.name ? activeSession.name + ' • ' : ''}${activeSession.email}`;
+    } else {
+      activeBanner.classList.add('hidden');
+      activeEmailEl.textContent = '';
+    }
+  }
+
+  const usersMap = loadUsersMap();
+  const emails = Object.keys(usersMap);
+  const savedBox = $('savedAccountsBox');
+  const savedList = $('savedAccountsList');
+  if (savedBox && savedList) {
+    if (emails.length) {
+      savedBox.classList.remove('hidden');
+      savedList.innerHTML = emails.map(em => {
+        const isCur = activeSession && activeSession.email === em;
+        return `<button type="button" data-pick-account="${esc(em)}" class="px-2.5 py-1 rounded-full text-[11px] font-bold border cursor-pointer transition ${
+          isCur
+            ? 'bg-violet-600 text-white border-violet-600'
+            : 'bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-studio-borderDark hover:border-violet-400'
+        }">${esc(em)}</button>`;
+      }).join('');
+    } else {
+      savedBox.classList.add('hidden');
+      savedList.innerHTML = '';
+    }
+  }
+}
+
+function setAuthTabMode(mode) {
+  authMode = mode === 'register' ? 'register' : 'login';
+  const isReg = authMode === 'register';
+  $('tabAuthLogin').className = `py-2 rounded-xl text-xs cursor-pointer transition ${
+    !isReg ? 'font-bold bg-white dark:bg-studio-cardDark text-violet-700 dark:text-violet-300 shadow-2xs' : 'font-semibold text-slate-500 dark:text-slate-400'
+  }`;
+  $('tabAuthRegister').className = `py-2 rounded-xl text-xs cursor-pointer transition ${
+    isReg ? 'font-bold bg-white dark:bg-studio-cardDark text-violet-700 dark:text-violet-300 shadow-2xs' : 'font-semibold text-slate-500 dark:text-slate-400'
+  }`;
+  $('authNameRow').classList.toggle('hidden', !isReg);
+  $('btnSubmitAuth').textContent = isReg ? 'Daftar & Masuk' : 'Masuk ke Akun';
+  $('authPinHint').textContent = isReg
+    ? 'Buat PIN 4–8 angka baru untuk mengunci data akun ini.'
+    : 'Masukkan PIN 4–8 angka akun Anda.';
+  $('authErrorMsg').classList.add('hidden');
+}
+
+function openLoginModal(prefillEmail = '') {
+  setAuthTabMode('login');
+  if (prefillEmail) $('authEmail').value = prefillEmail;
+  else if (activeSession && activeSession.email) $('authEmail').value = activeSession.email;
+  $('authPin').value = '';
+  $('authErrorMsg').classList.add('hidden');
+  updateAuthUI();
+  openModal('loginModal');
+  setTimeout(() => $('authEmail')?.focus(), 80);
+}
+
+function reloadUserWorkspace() {
+  state = blank();
+  geminiCfg = { apiKey: '', endpoint: '', tone: 'Santai & Relatable' };
+  migrateState();
+  loadGeminiCfg();
+  if ($('geminiApiKeyInput')) $('geminiApiKeyInput').value = geminiCfg.apiKey;
+  if ($('geminiEndpointInput')) $('geminiEndpointInput').value = geminiCfg.endpoint;
+  if ($('geminiToneSelect')) $('geminiToneSelect').value = geminiCfg.tone;
+  generatedItemsCache = [];
+  selectedDateFilter = '';
+  activeFunnelFilter = 'ALL';
+  searchQuery = '';
+  if ($('contentSearch')) $('contentSearch').value = '';
+  syncInputs();
+  updateGeminiStatusUI();
+  updateAuthUI();
+  renderAll();
+}
+const GEMINI_DEFAULT_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+
+const ANGLES = [
+  'POV / Relatable', 'Before - After', 'Salah Kaprah / Mitos', 'Aksi Cepat / List',
+  'GRWM / Day in the Life', 'Storytime / Narrative Hook', 'Things I Wish I Knew',
+  'Red Flags / Green Flags', 'Expectation vs Reality', 'Silent Vlog / ASMR',
+  'Text Overlay Storytelling', 'Founder / Origin Story', 'Customer Reaction / UGC',
+  'Meme-jacking', 'Tier List / Ranking', 'Photo Dump Carousel'
+];
+const CS_TYPES = ['Objection Handling', 'Follow-up Sequence', 'Closing / Urgency', 'Info Dasar (ongkir/jam/lokasi)'];
+const CHANNELS = ['TikTok', 'IG Reels', 'YT Shorts', 'WA Status'];
+const FUNNELS = [
+  ['TOFU', 'TOFU - Awareness', 40, 'bg-sky-500', 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-800'],
+  ['MOFU', 'MOFU - Consideration', 35, 'bg-amber-500', 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800'],
+  ['BOFU', 'BOFU - Conversion', 25, 'bg-emerald-500', 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800']
+];
+const BRIEF = ['clientName', 'businessNiche', 'retainerFee', 'monthlyTargetPosts', 'mainProduct', 'targetAudience', 'conversionChannel', 'monthlyGoal', 'swipeFile', 'liveProduct', 'livePromo', 'liveDuration'];
+
+const OBJ = [
+  ['"Nanti dulu ya kak"', 'Siap kak, boleh tau kira-kira ditunda karena apa? Biar aku bantu carikan solusi/paket yang paling pas buat kakak 🙏'],
+  ['"Mahal ya"', 'Aku paham kak. Sebenarnya kalau dihitung per porsi/sekali pakai cuma Rp X, dan ini udah include [value]. Mau aku bantu pilihkan paket yang paling hemat buat kakak?'],
+  ['"Pikir-pikir dulu"', 'Boleh kak, santai. Sambil dipikir, aku info dulu ya: slot untuk [tanggal] tersisa 3. Kalau kakak mau amankan slot dulu, DP-nya cuma Rp X dan bisa refund.'],
+  ['"Tanya-tanya aja dulu"', 'Boleh banget kak! Nanya dulu itu bagus supaya nggak nyesel. Kakak paling butuh info bagian apa? Aku jelasin pelan-pelan.'],
+  ['"Ongkir mahal"', 'Iya kak, aku ngerti. 2 tips: (1) kalau order di atas Rp X ongkir kita subsidi, (2) area kakak masuk jadwal kirim hari [X] jadi bisa gabung. Mau aku cek alamatnya?'],
+  ['"Aku cari yang lain dulu"', 'Siap kak! Kalau nanti ketemu yang lebih cocok, kabarin ya. Kalau ternyata balik ke kita, aku bantu prioritas slotnya 🤝']
+].map(([trigger, reply]) => ({ type: CS_TYPES[0], trigger, reply }));
+
+const FU = [
+  ['H+0 — Setelah chat pertama', 'Terima kasih sudah chat kak 🙏 Ini ringkasan info & harga yang tadi kita bahas: [ringkasan]. Kalau ada yang mau ditanya, aku siap bantu ya.'],
+  ['H+1 — Cek ringan', 'Halo kak, aku cuma mau pastiin infonya kemarin sudah jelas ya. Ada bagian yang masih bikin ragu? Aku bantu jelasin 😊'],
+  ['H+3 — Bukti sosial', 'Kak, kemarin ada pelanggan yang baru order [produk] dan hasilnya [testimoni singkat]. Mau aku kirim contoh lengkapnya?'],
+  ['H+7 — Penawaran terakhir', 'Kak, slot/promo minggu ini ditutup [tanggal]. Kalau masih berminat, aku amankan dulu ya. Kalau belum cocok, tidak apa-apa, kabari kapan pun 🙏']
+].map(([trigger, reply]) => ({ type: CS_TYPES[1], trigger, reply }));
+
+const todayISO = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const addDaysISO = (days) => {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+const mk = (week, pillar, format, angle, funnel, hook, note, done, extra) => ({ week, pillar, format, angle, funnel, hook, note, done, ...(extra || {}) });
+const P = (clientName, businessNiche, retainerFee, mainProduct, targetAudience, conversionChannel, monthlyGoal, contentItems, csTemplates) => ({
+  clientName, businessNiche, retainerFee, monthlyTargetPosts: '20', mainProduct, targetAudience, conversionChannel, monthlyGoal, swipeFile: '', contentItems, csTemplates
+});
+
+const NICHE_PRESETS = {
+  fnb: {
+    label: 'Kuliner / F&B',
+    ...P('Kopi Senja & Dapur Nusantara', 'Kuliner & Kopi Harian', '1750000', 'Kopi Susu Gula Aren & Rice Bowl mulai Rp22.000', 'Pekerja kantoran & mahasiswa, kehabisan waktu makan siang, gaya santai', 'TikTok & IG Reels -> WhatsApp Order -> Delivery & Langganan', 'Dorong repeat order lewat POV ngopi & makan siang segar', [
+      mk('Minggu 1 • Senin', 'Hook & Masalah', 'Short Video (TikTok/Reels)', 'POV / Relatable', 'TOFU - Awareness', 'Ngopi bukan sekadar minuman, tapi ritual bahagia ☕', 'Shot tuang espresso + susu segar + teks "Ready 08.00" + CTA WA di bio.', true, { date: todayISO(), audio: 'Trending Comedic / Meme Audio', hookAltB: 'Jam 12.15 baru keluar kantor, antre panjang?', hookAltC: '200+ cup terkirim minggu ini', targetKPI: '10k views / 30 DM', postTime: '11:30–13:00 (Lunch)' }),
+      mk('Minggu 2 • Jumat', 'Bukti & UGC', 'Carousel / Foto', 'Customer Reaction / UGC', 'MOFU - Consideration', 'Kenapa 1 tim kantor langganan 4 minggu berturut-turut?', 'Slide chat order rutin + promo paket tim + CTA DM "LANGGANAN".', false, { date: addDaysISO(2), postTime: '16:00–18:00 (Commute)' }),
+      mk('Minggu 3 • Selasa', 'Promo & CTA', 'WA Status / Story', 'Aksi Cepat / List', 'BOFU - Conversion', 'Slot antar jam 11.30 tersisa 12 porsi terakhir.', 'Foto porsi siap kirim + balas WA untuk lock slot.', false, { date: addDaysISO(5), audio: 'No Sound (text overlay only)', channels: ['WA Status'] })
+    ], [
+      { type: CS_TYPES[3], trigger: 'Tanya menu, harga & ongkir', reply: 'Halo Kak! Menu mulai Rp22.000/porsi. Ongkir menyesuaikan jarak.\n\nBoleh share kecamatan antarnya Kak?' },
+      { type: CS_TYPES[0], trigger: 'Harga agak mahal', reply: 'Wajar Kak kalau dihitung dulu. Bahan segar harian & porsi bikin kenyang. Mau coba 1 paket dulu?' }
+    ])
+  },
+  clinic: {
+    label: 'Klinik / Kecantikan',
+    ...P('Klinik Glow & Sehat', 'Klinik Estetika & Perawatan Kulit', '2500000', 'Facial, Skin Booster & Konsultasi Dokter mulai Rp149.000', 'Dewasa muda, khawatir kulit kusam/jerawat atau takut sakit, ramah & edukatif', 'IG Reels & TikTok -> DM/WA Reservasi -> Kunjungan', 'Bangun kepercayaan lewat edukasi mitos & before-after realistis', [
+      mk('Minggu 1 • Selasa', 'Hook & Masalah', 'Short Video (TikTok/Reels)', 'Salah Kaprah / Mitos', 'TOFU - Awareness', 'Sering gonta-ganti skincare justru bikin skin barrier rewel?', 'Bicara ke kamera + teks "Stop coba-coba sendiri" + CTA DM "KONSUL".', true, { date: todayISO(), audio: 'Original Audio / Voiceover', targetKPI: '8k views / 20 DM' }),
+      mk('Minggu 1 • Kamis', 'Proses & BTS', 'Short Video (TikTok/Reels)', 'Silent Vlog / ASMR', 'MOFU - Consideration', 'Pertama kali facial tapi parno sakit—ternyata setenang ini.', 'Ruang bersih, alat steril, langkah lembut + CTA booking.', false, { date: addDaysISO(3), audio: 'Aesthetic / ASMR / Calm', postTime: '19:00–22:00 (Prime Time)' }),
+      mk('Minggu 3 • Rabu', 'Promo & CTA', 'WA Status / Story', 'Aksi Cepat / List', 'BOFU - Conversion', 'Kuota promo minggu ini sisa 5 slot sore.', 'Highlight manfaat + balas WA "BOOKING".', false, { date: addDaysISO(6), channels: ['WA Status', 'IG Reels'] })
+    ], [
+      { type: CS_TYPES[3], trigger: 'Tanya harga & kulit sensitif', reply: 'Halo Kak! Treatment dasar mulai Rp149.000, kulit dicek dulu supaya aman termasuk kulit sensitif.\n\nKeluhan utama Kakak apa?' },
+      { type: CS_TYPES[0], trigger: 'Takut sakit / hasil tidak sesuai', reply: 'Tenang Kak, wajar. Kami jelaskan estimasi hasil realistis sejak awal. Mau konsultasi ringan dulu?' }
+    ])
+  },
+  service: {
+    label: 'Jasa / Retail',
+    ...P('Ruang Rapi Home & Tech', 'Jasa Perawatan Rumah / Servis', '1500000', 'Paket Layanan mulai Rp95.000 (garansi & respon cepat)', 'Keluarga muda & pemilik rumah/toko, tak mau biaya tersembunyi, jelas & solutif', 'TikTok, IG & Google Maps -> WhatsApp -> Jadwal Kunjungan', 'Tingkatkan kepercayaan lewat bukti kerja & transparansi biaya', [
+      mk('Minggu 1 • Senin', 'Hook & Masalah', 'Short Video (TikTok/Reels)', 'Red Flags / Green Flags', 'TOFU - Awareness', 'Tanda kecil yang sering diabaikan lalu bikin biaya jauh lebih besar.', 'Close-up masalah + penjelasan 15 detik + CTA kirim foto via WA.', true, { date: todayISO(), audio: 'Trending Sound (naik chart)', targetKPI: '10k views / 15 DM' }),
+      mk('Minggu 1 • Kamis', 'Proses & BTS', 'Short Video (TikTok/Reels)', 'Before - After', 'MOFU - Consideration', 'Sebelum vs sesudah ditangani: rapi, terukur, dicek ulang.', 'Transisi sebelum-sesudah + poin garansi + CTA tanya estimasi.', false, { date: addDaysISO(2) }),
+      mk('Minggu 3 • Selasa', 'Promo & CTA', 'WA Status / Story', 'Aksi Cepat / List', 'BOFU - Conversion', 'Jadwal minggu ini mulai penuh—amankan slot sebelum akhir pekan.', 'Info paket hemat + balas WA "SLOT" + area.', false, { date: addDaysISO(4), channels: ['WA Status'] })
+    ], [
+      { type: CS_TYPES[0], trigger: 'Tanya estimasi sebelum lihat kondisi', reply: 'Halo Kak! Layanan mulai Rp95.000, estimasi pastinya menyesuaikan kondisi supaya tak ada biaya membengkak.\n\nBoleh kirim foto/video singkatnya?' },
+      { type: CS_TYPES[2], trigger: 'Minta jadwal kunjungan cepat', reply: 'Bisa Kak. Kirim nama, area, dan jadwal yang diinginkan—admin cek tim tercepat.' }
+    ])
+  }
+};
+
+const HOOKS = [
+  ['Curiosity gap', 'Ada 1 kesalahan di {niche} yang bikin 90% orang rugi—dan kamu mungkin salah satunya.'],
+  ['Angka spesifik', '3 alasan kenapa pelanggan {brand} balik lagi minggu depan.'],
+  ['Kontroversi halus', 'Unpopular opinion: {produk} yang murah belum tentu hemat.'],
+  ['Relatable pain', 'Capek {pain}? Kamu nggak sendirian.'],
+  ['POV', 'POV: kamu akhirnya nemu {niche} yang nggak bikin kantong bolong.'],
+  ['Salah kaprah', 'Katanya {niche} itu ribet. Coba lihat ini dulu.'],
+  ['Before - After', 'Sebelum pakai {brand} vs sesudah—bedanya kerasa banget.'],
+  ['Social proof', '{angka} orang sudah coba. Ini yang mereka bilang.'],
+  ['Larangan', 'Jangan beli/order {produk} sebelum nonton ini.'],
+  ['Urgensi jujur', 'Slot minggu ini tinggal sedikit, ini cara amankan tempatmu.']
+];
+
+const URGENCY = [
+  'Sisa 3 slot untuk minggu ini, setelah itu buka lagi tanggal [X].',
+  'Harga naik besok jam 00.00, hari ini masih Rp X.',
+  'Promo ini berlaku sampai [tanggal] atau selama stok [X] porsi masih ada.',
+  'Pre-order ditutup Jumat jam 15.00, kirim Sabtu.',
+  'Bonus [item] hanya untuk 10 order pertama hari ini.',
+  'Slot jam sore tinggal 2, jam pagi sudah penuh.',
+  'Batch produksi berikutnya baru [tanggal], amankan sekarang kalau mau cepat.',
+  'Gratis ongkir khusus order sebelum jam [X] hari ini.'
+];
+
+const blank = () => ({
+  clientName: '', businessNiche: '', retainerFee: '', monthlyTargetPosts: '20',
+  mainProduct: '', targetAudience: '', conversionChannel: '', monthlyGoal: '',
+  swipeFile: '', liveProduct: '', livePromo: '', liveDuration: '60 min',
+  contentItems: [], csTemplates: []
+});
+
+let state = blank();
+let currentView = 'home';
+let viewHistory = ['home'];
+let calMonthDate = new Date();
+let calDisplayMode = 'month'; // 'month' | 'week' | 'list'
+let selectedDateFilter = '';
+let activeFunnelFilter = 'ALL';
+let searchQuery = '';
+let csSearchQuery = '';
+let activeGenTab = 'Hook';
+let genSeed = 0;
+let generatedItemsCache = [];
+let genAbortController = null;
+let isGeneratingAI = false;
+let geminiCfg = { apiKey: '', endpoint: '', tone: 'Santai & Relatable' };
+let editingContentIdx = null;
+let editingCsIdx = null;
+let pendingPreset = null;
+let activePromptMode = 'strategy';
+let resetArmed = false;
+let resetTimer = null;
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const digitsOnly = v => String(v ?? '').replace(/\D+/g, '');
+const num = v => { const d = digitsOnly(v); return d ? Number(d) : 0; };
+const formatThousands = v => { const d = digitsOnly(v); return d ? Number(d).toLocaleString('id-ID') : ''; };
+const rp = v => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number.isFinite(v) ? v : 0);
+const targetN = () => Math.max(1, Math.round(num(state.monthlyTargetPosts) || 20));
+
+function normItem(i, idx = 0) {
+  i = i || {};
+  return {
+    date: i.date || addDaysISO(idx % 14),
+    week: i.week || 'Minggu 1',
+    pillar: i.pillar || 'Hook & Masalah',
+    format: i.format || 'Short Video (TikTok/Reels)',
+    angle: i.angle || 'POV / Relatable',
+    funnel: i.funnel || 'TOFU - Awareness',
+    audio: i.audio || 'Original Audio / Voiceover',
+    audioName: i.audioName || '',
+    hook: i.hook || '',
+    hookAltB: i.hookAltB || '',
+    hookAltC: i.hookAltC || '',
+    note: i.note || '',
+    targetKPI: i.targetKPI || '',
+    postTime: i.postTime || '',
+    moment: i.moment || 'Tidak ada',
+    channels: Array.isArray(i.channels) ? i.channels : CHANNELS.slice(),
+    batch: !!i.batch,
+    batchRef: String(i.batchRef || ''),
+    done: !!i.done
+  };
+}
+
+const normCs = c => ({
+  type: CS_TYPES.includes(c && c.type) ? c.type : CS_TYPES[0],
+  trigger: (c && c.trigger) || '',
+  reply: (c && c.reply) || ''
+});
+
+function normState(p) {
+  const s = { ...blank(), ...(p && typeof p === 'object' ? p : {}) };
+  BRIEF.forEach(k => { if (typeof s[k] !== 'string') s[k] = s[k] == null ? '' : String(s[k]); });
+  s.contentItems = (Array.isArray(s.contentItems) ? s.contentItems : []).map((it, idx) => normItem(it, idx));
+  s.csTemplates = (Array.isArray(s.csTemplates) ? s.csTemplates : []).map(normCs);
+  return s;
+}
+
+function migrateState() {
+  try {
+    const key = stateStorageKey();
+    let raw = localStorage.getItem(key);
+    if (!raw && getSessionUserId() === 'guest') {
+      raw = localStorage.getItem(STATE_KEY_BASE);
+      if (!raw) {
+        for (const k of LEGACY_KEYS) {
+          raw = localStorage.getItem(k);
+          if (raw) break;
+        }
+      }
+    }
+    if (!raw) {
+      state = blank();
+      return;
+    }
+    state = normState(JSON.parse(raw));
+    localStorage.setItem(key, JSON.stringify(state));
+  } catch (e) {
+    state = blank();
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(stateStorageKey(), JSON.stringify(state)); } catch (e) {}
+}
+
+function showBanner(msg) {
+  const el = $('statusBanner');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(window.__bt);
+  window.__bt = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+function applyTheme(mode) {
+  const d = mode === 'dark';
+  document.documentElement.classList.toggle('dark', d);
+  $('themeIcon').textContent = d ? '☀️' : '🌙';
+  try { localStorage.setItem(THEME_KEY, d ? 'dark' : 'light'); } catch (e) {}
+}
+
+function syncInputs() {
+  BRIEF.forEach(k => {
+    if (!$(k)) return;
+    if (k === 'retainerFee') {
+      $(k).value = formatThousands(state[k]);
+    } else {
+      $(k).value = state[k] || (k === 'monthlyTargetPosts' ? '20' : k === 'liveDuration' ? '60 min' : '');
+    }
+  });
+}
+
+/* =========================================================
+   DRAWER & VIEW NAVIGATION
+   ========================================================= */
+function openDrawer() {
+  $('drawerBackdrop').classList.remove('hidden');
+  $('appDrawer').classList.remove('-translate-x-full');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  $('drawerBackdrop').classList.add('hidden');
+  $('appDrawer').classList.add('-translate-x-full');
+  document.body.style.overflow = '';
+}
+
+function navigateTo(view, pushHist = true) {
+  if (view === 'strategy') view = 'ai';
+  if (pushHist && view !== currentView) {
+    viewHistory.push(view);
+  }
+  currentView = view;
+
+  document.querySelectorAll('.app-view').forEach(sec => {
+    sec.classList.toggle('hidden', sec.id !== `view-${view}`);
+  });
+
+  // Update Header Title & Back Button
+  const titles = {
+    home: 'UMKM Growth Studio',
+    calendar: 'Kalender Konten',
+    ai: 'AI Content Assistant',
+    generator: 'Generator Konten',
+    analytics: 'Laporan & Analytics',
+    brief: 'Klien & Brand Brief',
+    cs: 'Customer Service & Live'
+  };
+  $('topHeaderTitle').textContent = titles[view] || 'UMKM Growth Studio';
+  const showBack = view !== 'home';
+  $('btnHeaderBack').classList.toggle('hidden', !showBack);
+
+  // Sync Drawer Active State
+  document.querySelectorAll('.drawer-item[data-nav]').forEach(btn => {
+    const active = btn.dataset.nav === view || (view === 'generator' && btn.dataset.nav === 'generator');
+    btn.classList.toggle('drawer-item-active', active);
+  });
+
+  // Sync Desktop Top Pills
+  document.querySelectorAll('.top-pill').forEach(btn => {
+    const active = btn.dataset.nav === view || (view === 'generator' && btn.dataset.nav === 'ai');
+    btn.className = `top-pill px-3 py-1.5 rounded-xl text-xs cursor-pointer transition ${
+      active ? 'font-bold bg-violet-600 text-white shadow-xs' : 'font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-600'
+    }`;
+  });
+
+  // Sync Bottom Navigation Bar
+  document.querySelectorAll('.bnav-btn[data-nav]').forEach(btn => {
+    const active = btn.dataset.nav === view;
+    btn.classList.toggle('text-violet-600', active);
+    btn.classList.toggle('dark:text-violet-400', active);
+    btn.classList.toggle('font-bold', active);
+    btn.classList.toggle('text-slate-400', !active);
+  });
+
+  if (view === 'generator' && !generatedItemsCache.length) {
+    openGenerator(activeGenTab);
+  }
+  if (view === 'analytics') {
+    renderAnalytics();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* =========================================================
+   MODALS & PRESETS
+   ========================================================= */
+function openModal(id, triggerEl) {
+  const m = $(id);
+  if (!m) return;
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  const m = $(id);
+  if (!m) return;
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+function loadGeminiCfg() {
+  try {
+    const key = geminiStorageKey();
+    let raw = localStorage.getItem(key);
+    if (!raw && getSessionUserId() === 'guest') {
+      raw = localStorage.getItem(GEMINI_CFG_KEY_BASE);
+    }
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      geminiCfg = {
+        apiKey: typeof parsed.apiKey === 'string' ? parsed.apiKey : '',
+        endpoint: typeof parsed.endpoint === 'string' ? parsed.endpoint : '',
+        tone: typeof parsed.tone === 'string' ? parsed.tone : 'Santai & Relatable'
+      };
+    } else {
+      geminiCfg = { apiKey: '', endpoint: '', tone: 'Santai & Relatable' };
+    }
+  } catch (e) {}
+}
+
+function saveGeminiCfg() {
+  try {
+    localStorage.setItem(geminiStorageKey(), JSON.stringify(geminiCfg));
+  } catch (e) {}
+  updateGeminiStatusUI();
+}
+
+function isGeminiLiveConfigured() {
+  return Boolean((geminiCfg.apiKey || '').trim() || (geminiCfg.endpoint || '').trim());
+}
+
+function updateGeminiStatusUI() {
+  const live = isGeminiLiveConfigured();
+  const badge = $('aiModeBadge');
+  const dot = $('aiModeDot');
+  const text = $('aiModeText');
+  const pill = $('btnGenEnginePill');
+  const pillDot = $('genEngineDot');
+  const pillLabel = $('genEngineLabel');
+
+  if (badge && dot && text) {
+    if (live) {
+      badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+      dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+      text.textContent = (geminiCfg.endpoint || '').trim() ? 'Mode AI Live • Custom Endpoint' : 'Mode AI Live • Gemini 2.5 Flash';
+    } else {
+      badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300';
+      dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+      text.textContent = 'Mode Template Lokal';
+    }
+  }
+
+  if (pill && pillDot && pillLabel) {
+    if (live) {
+      pill.className = 'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 cursor-pointer';
+      pillDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+      pillLabel.textContent = 'Gemini 2.5 Flash';
+    } else {
+      pill.className = 'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300 border border-slate-200 dark:border-studio-borderDark cursor-pointer';
+      pillDot.className = 'w-2 h-2 rounded-full bg-slate-400';
+      pillLabel.textContent = 'Template Lokal';
+    }
+  }
+}
+
+function buildLocalGeneratorCards(tab) {
+  const brand = (state.clientName || '').trim() || 'Kopi Senja Surabaya';
+  const niche = (state.businessNiche || '').trim() || 'UMKM Lokal';
+  const prod = (state.mainProduct || '').trim() || 'produk unggulan kami';
+  const aud = (state.targetAudience || '').trim() || 'pelanggan harian';
+  const goal = (state.monthlyGoal || '').trim() || 'naikkan order via WhatsApp';
+  const topic = ($('genCustomTopic')?.value || '').trim();
+  const topicSuffix = topic ? ` (${topic})` : '';
+  const shift = genSeed % 4;
+
+  const rotate = (arr) => arr.map((_, idx) => arr[(idx + shift) % arr.length]);
+
+  if (tab === 'Ide Konten') {
+    return rotate([
+      {
+        title: `POV: Momen harian pelanggan ${brand}${topicSuffix}`,
+        body: `Angle: POV / Relatable • Funnel: TOFU - Awareness\nTunjukkan masalah nyata yang dialami ${aud}, lalu hadirkan ${prod} sebagai solusi cepat tanpa ribet.`,
+        tag: 'TOFU',
+        angle: 'POV / Relatable',
+        funnel: 'TOFU - Awareness',
+        hook: `POV: Kamu lagi butuh solusi cepat di ${niche}, untung ketemu ${brand}!`,
+        note: `Shot reaksi natural + transisi ke ${prod} + CTA cek link bio / WA.`
+      },
+      {
+        title: `Di Balik Layar Proses Kualitas ${brand}${topicSuffix}`,
+        body: `Angle: Proses & BTS • Funnel: MOFU - Consideration\nRekam detail persiapan ${prod} dari awal sampai siap kirim untuk membangun kepercayaan calon pembeli.`,
+        tag: 'MOFU',
+        angle: 'Silent Vlog / ASMR',
+        funnel: 'MOFU - Consideration',
+        hook: `Banyak yang tanya gimana proses ${prod} di ${brand} bisa selalu konsisten.`,
+        note: `Close-up proses higienis & rapi + voiceover santai + CTA DM "MAU".`
+      },
+      {
+        title: `Sebelum vs Sesudah Pakai ${prod}${topicSuffix}`,
+        body: `Angle: Before - After • Funnel: MOFU - Consideration\nBandingkan kondisi sebelum dan sesudah pelanggan memilih ${brand} dengan bukti testimoni singkat.`,
+        tag: 'MOFU',
+        angle: 'Before - After',
+        funnel: 'MOFU - Consideration',
+        hook: `Bedanya sebelum dan sesudah kenal ${brand}—lihat hasilnya sendiri.`,
+        note: `Split screen / transisi cepat + highlight manfaat utama + CTA tanya via WA.`
+      },
+      {
+        title: `Penawaran Terbatas Minggu Ini untuk ${brand}${topicSuffix}`,
+        body: `Angle: Aksi Cepat / List • Funnel: BOFU - Conversion\nSampaikan kuota/slot terbatas minggu ini untuk ${prod} dengan ajakan langsung klik WhatsApp.`,
+        tag: 'BOFU',
+        angle: 'Aksi Cepat / List',
+        funnel: 'BOFU - Conversion',
+        hook: `Slot promo ${prod} minggu ini tinggal sedikit—amankan sekarang sebelum ditutup!`,
+        note: `Tampilkan detail paket & harga jelas + instruksi balas WA "SLOT".`
+      }
+    ]);
+  }
+
+  if (tab === 'Hook') {
+    return rotate([
+      {
+        title: `Hook #1 • Curiosity Gap`,
+        body: `Ada 1 kesalahan di ${niche.toLowerCase()} yang sering bikin rugi—dan kebanyakan orang baru sadar setelah coba ${brand}${topicSuffix}.`,
+        tag: 'TOFU',
+        angle: 'Salah Kaprah / Mitos',
+        funnel: 'TOFU - Awareness',
+        hook: `Ada 1 kesalahan di ${niche.toLowerCase()} yang sering bikin rugi—dan kebanyakan orang baru sadar setelah coba ${brand}.`,
+        note: `Teks layar besar di 3 detik pertama + ekspresi kaget/penasaran.`
+      },
+      {
+        title: `Hook #2 • Relatable Pain`,
+        body: `Capek urusan ${niche.toLowerCase()} yang ribet dan bikin kantong jebol? Coba cek solusi dari ${brand} ini dulu${topicSuffix}.`,
+        tag: 'TOFU',
+        angle: 'POV / Relatable',
+        funnel: 'TOFU - Awareness',
+        hook: `Capek urusan ${niche.toLowerCase()} yang ribet dan bikin kantong jebol? Coba cek solusi dari ${brand} ini dulu.`,
+        note: `Mulai dari adegan masalah sehari-hari (${aud}).`
+      },
+      {
+        title: `Hook #3 • Social Proof & Angka`,
+        body: `Ini alasan kenapa pelanggan ${brand} balik lagi minggu depan setelah cobain ${prod}${topicSuffix}.`,
+        tag: 'MOFU',
+        angle: 'Customer Reaction / UGC',
+        funnel: 'MOFU - Consideration',
+        hook: `Ini alasan kenapa pelanggan ${brand} balik lagi minggu depan setelah cobain ${prod}.`,
+        note: `Tampilkan tangkapan layar chat repeat order atau reaksi pelanggan.`
+      },
+      {
+        title: `Hook #4 • Direct Offer`,
+        body: `Jangan order ${prod} di tempat lain sebelum kamu lihat penawaran spesial dari ${brand} hari ini${topicSuffix}!`,
+        tag: 'BOFU',
+        angle: 'Aksi Cepat / List',
+        funnel: 'BOFU - Conversion',
+        hook: `Jangan order ${prod} di tempat lain sebelum kamu lihat penawaran spesial dari ${brand} hari ini!`,
+        note: `Langsung tunjukkan produk utama & cara order di WA.`
+      }
+    ]);
+  }
+
+  if (tab === 'Caption') {
+    return rotate([
+      {
+        title: `Caption #1 • Storytelling Singkat`,
+        body: `Nggak perlu bingung lagi kalau butuh ${prod} yang kualitasnya terjaga ✨\n\nDi ${brand}, setiap detail disiapkan khusus buat kamu (${aud}) supaya hasilnya selalu memuaskan${topicSuffix}.\n\n💬 Mau tanya paket atau cek jadwal hari ini? Langsung klik link di bio atau ketik "MAU" di kolom komentar ya!`,
+        tag: 'MOFU',
+        angle: 'Storytime / Narrative Hook',
+        funnel: 'MOFU - Consideration',
+        hook: `Nggak perlu bingung lagi kalau butuh ${prod} yang kualitasnya terjaga ✨`,
+        note: `Gunakan caption storytelling ini untuk carousel atau Reels edukasi.`
+      },
+      {
+        title: `Caption #2 • Edukasi & Tips Praktis`,
+        body: `3 hal penting sebelum pilih ${niche.toLowerCase()} biar nggak salah pilih 👇\n1. Cek kualitas bahan & prosesnya\n2. Pastikan harga transparan dari awal\n3. Pilih yang respon CS-nya cepat & jelas\n\nSemua poin di atas sudah jadi standar utama di ${brand}${topicSuffix}. Simpan postingan ini buat referensi kamu! 📌`,
+        tag: 'TOFU',
+        angle: 'Aksi Cepat / List',
+        funnel: 'TOFU - Awareness',
+        hook: `3 hal penting sebelum pilih ${niche.toLowerCase()} biar nggak salah pilih 👇`,
+        note: `Dorong audiens untuk Save & Share postingan.`
+      },
+      {
+        title: `Caption #3 • Closing & Urgensi WA`,
+        body: `Slot minggu ini mulai terisi cepat! 🔥\nKhusus hari ini, kamu bisa amankan ${prod} dari ${brand} dengan proses order super praktis${topicSuffix}.\n\n📲 Chat WhatsApp admin sekarang sebelum kuota harian penuh — fokus kami: ${goal}.`,
+        tag: 'BOFU',
+        angle: 'Aksi Cepat / List',
+        funnel: 'BOFU - Conversion',
+        hook: `Slot minggu ini mulai terisi cepat! Amankan ${prod} dari ${brand} hari ini.`,
+        note: `Pasang di postingan promo / WA Status dengan link WA langsung.`
+      }
+    ]);
+  }
+
+  if (tab === 'Script') {
+    return rotate([
+      {
+        title: `Script #1 • Problem - Agitate - Solution (30 Detik)`,
+        body: `[0-3 dtk • HOOK]: "Sering kecewa sama ${niche.toLowerCase()} yang hasilnya nggak sesuai ekspektasi?"\n[4-18 dtk • ISI]: "Di ${brand}, kami beresin masalah itu lewat ${prod}. Prosesnya transparan, rapi, dan pas banget buat ${aud}${topicSuffix}."\n[19-30 dtk • CTA]: "Mau coba atau tanya estimasi dulu? Klik tombol WA di profil sekarang ya!"`,
+        tag: 'MOFU',
+        angle: 'POV / Relatable',
+        funnel: 'MOFU - Consideration',
+        hook: `Sering kecewa sama ${niche.toLowerCase()} yang hasilnya nggak sesuai ekspektasi?`,
+        note: `Durasi 30 detik. Rekam vertikal 9:16 dengan subtitle tebal.`
+      },
+      {
+        title: `Script #2 • Behind The Scenes & Bukti Nyata (25 Detik)`,
+        body: `[0-3 dtk • HOOK]: "Intip persiapan orderan ${brand} hari ini sebelum dikirim ke pelanggan!"\n[4-17 dtk • ISI]: "Mulai dari pemilihan bahan sampai pengecekan akhir untuk ${prod}, semuanya dicek satu per satu${topicSuffix}."\n[18-25 dtk • CTA]: "Ketik 'INFO' di komentar atau langsung DM biar admin bantu pilihkan paket terbaik!"`,
+        tag: 'TOFU',
+        angle: 'Silent Vlog / ASMR',
+        funnel: 'TOFU - Awareness',
+        hook: `Intip persiapan orderan ${brand} hari ini sebelum dikirim ke pelanggan!`,
+        note: `Gunakan transisi cepat tiap 2-3 detik agar retensi tinggi.`
+      },
+      {
+        title: `Script #3 • Hard Offer & Urgency (20 Detik)`,
+        body: `[0-3 dtk • HOOK]: "Khusus minggu ini, slot ${prod} di ${brand} tinggal tersisa sedikit!"\n[4-13 dtk • ISI]: "Cocok buat kamu yang mau hasil cepat tanpa ribet. Harga jelas & pelayanan ramah${topicSuffix}."\n[14-20 dtk • CTA]: "Klik WhatsApp di bio sekarang untuk kunci jadwalmu hari ini!"`,
+        tag: 'BOFU',
+        angle: 'Aksi Cepat / List',
+        funnel: 'BOFU - Conversion',
+        hook: `Khusus minggu ini, slot ${prod} di ${brand} tinggal tersisa sedikit!`,
+        note: `Tampilkan stiker hitung mundur atau stok tersisa di layar.`
+      }
+    ]);
+  }
+
+  if (tab === 'Storyboard') {
+    return rotate([
+      {
+        title: `Storyboard #1 • Alur Hook Visual Cepat (4 Shot)`,
+        body: `• Shot 1 (0-3 dtk): Close-up ekspresi masalah / produk utama. Teks layar: "Jangan sampai salah pilih!"\n• Shot 2 (3-10 dtk): Medium shot proses pengerjaan / penyajian ${prod} di ${brand}${topicSuffix}.\n• Shot 3 (10-18 dtk): Detail tekstur / bukti hasil nyata & reaksi puas pelanggan.\n• Shot 4 (18-24 dtk): End-card promo & panah ke tombol WhatsApp / profil.`,
+        tag: 'MOFU',
+        angle: 'Before - After',
+        funnel: 'MOFU - Consideration',
+        hook: `Storyboard Visual: ${prod} (${brand})`,
+        note: `Shot 1: Close-up 3 dtk | Shot 2: Proses | Shot 3: Hasil | Shot 4: CTA WA.`
+      },
+      {
+        title: `Storyboard #2 • Day in The Life / BTS UMKM (4 Shot)`,
+        body: `• Shot 1 (0-3 dtk): Pintu toko/dapur dibuka pagi hari. Teks: "Mulai siapin orderan ${brand}!"\n• Shot 2 (3-12 dtk): Time-lapse persiapan ${prod} secara rapi & higienis${topicSuffix}.\n• Shot 3 (12-19 dtk): Packing & pengecekan kualitas akhir sebelum diserahkan.\n• Shot 4 (19-25 dtk): Host tersenyum memegang produk + teks "Siap kirim hari ini! Chat WA".`,
+        tag: 'TOFU',
+        angle: 'GRWM / Day in the Life',
+        funnel: 'TOFU - Awareness',
+        hook: `Behind The Scenes: Persiapan Harian ${brand}`,
+        note: `Gunakan pencahayaan alami/ring light + musik upbeat.`
+      },
+      {
+        title: `Storyboard #3 • Carousel Edukasi 4 Slide`,
+        body: `• Slide 1 (Cover): Judul besar kontras tinggi tentang masalah utama ${aud}${topicSuffix}.\n• Slide 2: Kesalahan umum yang sering terjadi di ${niche.toLowerCase()}.\n• Slide 3: Cara kerja & keunggulan ${prod} dari ${brand}.\n• Slide 4 (CTA): Ringkasan paket + ajakan simpan postingan & chat WA.`,
+        tag: 'BOFU',
+        angle: 'Text Overlay Storytelling',
+        funnel: 'BOFU - Conversion',
+        hook: `Carousel 4 Slide: Solusi Praktis dari ${brand}`,
+        note: `Format Carousel 4:5 (1080x1350) dengan font tebal mudah dibaca.`
+      }
+    ]);
+  }
+
+  // Hashtag
+  const cleanBrand = brand.replace(/[^a-zA-Z0-9]/g, '').toLowerCase() || 'umkmindonesia';
+  const cleanNiche = niche.split(/[&/]/)[0].replace(/[^a-zA-Z0-9]/g, '').toLowerCase() || 'bisnislokal';
+  return rotate([
+    {
+      title: `Set #1 • Broad & Jangkauan FYP`,
+      body: `#umkmindonesia #bisnislokal #rekomendasi #fypindonesia #infoviral #${cleanNiche} #${cleanBrand}`,
+      tag: 'TOFU',
+      angle: 'Meme-jacking',
+      funnel: 'TOFU - Awareness',
+      hook: `Set Hashtag Broad: #umkmindonesia #${cleanNiche} #${cleanBrand}`,
+      note: `Gunakan 5-7 hashtag kombinasi broad & brand untuk memperluas jangkauan awal.`
+    },
+    {
+      title: `Set #2 • Niche & Pertimbangan Beli`,
+      body: `#tips${cleanNiche} #reviewjujur #${cleanNiche}indonesia #solusiharian #produkunggulan #${cleanBrand}`,
+      tag: 'MOFU',
+      angle: 'Salah Kaprah / Mitos',
+      funnel: 'MOFU - Consideration',
+      hook: `Set Hashtag Niche: #tips${cleanNiche} #reviewjujur #${cleanBrand}`,
+      note: `Cocok untuk konten edukasi, tutorial, dan perbandingan produk.`
+    },
+    {
+      title: `Set #3 • Hyperlocal & Siap Order (Konversi)`,
+      body: `#promo${cleanNiche} #ordersekarang #${cleanBrand} #kulinersurabaya #jasasurabaya #umkmsurabaya #diskonhariini`,
+      tag: 'BOFU',
+      angle: 'Aksi Cepat / List',
+      funnel: 'BOFU - Conversion',
+      hook: `Set Hashtag Hyperlocal & Promo: #promo${cleanNiche} #${cleanBrand}`,
+      note: `Sesuaikan nama kota lokal bisnis agar menjangkau pembeli di sekitar lokasi.`
+    }
+  ]);
+}
+
+function buildGeminiTaskPrompt(tab) {
+  const brand = (state.clientName || '').trim() || 'UMKM Lokal Indonesia';
+  const niche = (state.businessNiche || '').trim() || 'Bisnis UMKM';
+  const prod = (state.mainProduct || '').trim() || 'Produk/Layanan Utama';
+  const aud = (state.targetAudience || '').trim() || 'Pelanggan lokal';
+  const channel = (state.conversionChannel || '').trim() || 'TikTok & IG Reels -> WhatsApp';
+  const goal = (state.monthlyGoal || '').trim() || 'Meningkatkan interaksi dan closing WhatsApp';
+  const topic = ($('genCustomTopic')?.value || '').trim();
+  const tone = geminiCfg.tone || 'Santai & Relatable';
+  const count = (tab === 'Ide Konten' || tab === 'Hook') ? 4 : 3;
+
+  const taskInstructions = {
+    'Ide Konten': `Buatkan ${count} ide konten segar & berbeda (variasi angle seperti POV, Before-After, Mitos, BTS, UGC) dengan distribusi funnel TOFU, MOFU, dan BOFU. Tiap item wajib berisi: title (judul singkat ide), hook (kalimat pembuka 3 detik pertama), angle (nama angle), funnel ("TOFU - Awareness", "MOFU - Consideration", atau "BOFU - Conversion"), tag ("TOFU", "MOFU", atau "BOFU"), note (arahan shot HP & CTA), dan body (penjelasan ringkas eksekusi konten).`,
+    'Hook': `Buatkan ${count} variasi hook 3 detik pertama yang tajam dan menghentikan scroll (Curiosity gap, Relatable pain, Social proof/angka, Direct offer). Tiap item wajib berisi: title (jenis hook), hook (teks hook siap ucap/tulis di layar), body (teks hook beserta catatan intonasi/visual singkat), angle, funnel, tag ("TOFU"/"MOFU"/"BOFU"), dan note (arahan visual 3 detik pertama).`,
+    'Caption': `Buatkan ${count} variasi caption media sosial siap posting lengkap dengan struktur pembuka, isi bernilai, dan CTA jelas menuju konversi. Tiap item wajib berisi: title (gaya caption), body (teks caption lengkap siap salin dengan baris baru), hook (kalimat baris pertama caption), angle, funnel, tag, dan note.`,
+    'Script': `Buatkan ${count} naskah short-video (TikTok/Reels 20-35 detik) dengan struktur jelas: [0-3 dtk • HOOK], [ISI], dan [CTA]. Tiap item wajib berisi: title (judul konsep script), body (naskah lengkap berurutan), hook (kalimat hook pembuka), angle, funnel, tag, dan note (catatan gaya bicara/editing).`,
+    'Storyboard': `Buatkan ${count} rencana visual storyboard berurutan (Shot 1 sampai Shot 4) lengkap dengan estimasi durasi detik, framing kamera HP, dan teks layar. Tiap item wajib berisi: title (judul konsep visual), body (rincian Shot 1-4 per baris), hook (judul/hook pembuka), angle, funnel, tag, dan note.`,
+    'Hashtag': `Buatkan ${count} set kombinasi hashtag strategis: Set 1 Broad/FYP, Set 2 Niche/Edukasi, dan Set 3 Hyperlocal/Promo Konversi. Tiap item wajib berisi: title (nama set hashtag), body (kumpulan 6-8 hashtag relevan siap salin), hook (ringkasan fokus set hashtag), angle, funnel, tag, dan note (kapan menggunakan set ini).`
+  };
+
+  return [
+    `Kamu adalah Senior Content Strategist & Creative Copywriter spesialis UMKM Indonesia.`,
+    `Gaya bahasa wajib: ${tone}. Gunakan Bahasa Indonesia yang natural, persuasif, tidak kaku seperti robot, dan fokus pada hasil nyata.`,
+    `Variasi iterasi ke-${genSeed + 1} (buat sudut pandang yang segar dan tidak repetitif).`,
+    ``,
+    `PROFIL BRAND KLIEN:`,
+    `- Nama Brand: ${brand}`,
+    `- Bidang Usaha: ${niche}`,
+    `- Produk & Harga: ${prod}`,
+    `- Target Audiens & Pain Point: ${aud}`,
+    `- Alur Konversi: ${channel}`,
+    `- Fokus Kampanye: ${goal}`,
+    topic ? `- Topik / Permintaan Khusus Saat Ini: ${topic}` : null,
+    ``,
+    `TUGAS (${tab.toUpperCase()}):`,
+    taskInstructions[tab] || taskInstructions['Hook'],
+    ``,
+    `Kembalikan HANYA JSON array valid berisi ${count} objek dengan properti: "title", "body", "hook", "angle", "funnel", "tag", "note".`
+  ].filter(Boolean).join('\n');
+}
+
+async function fetchGeminiCards(tab, signal) {
+  const customUrl = (geminiCfg.endpoint || '').trim();
+  const apiKey = (geminiCfg.apiKey || '').trim();
+  const url = customUrl || `${GEMINI_DEFAULT_URL}?key=${encodeURIComponent(apiKey)}`;
+
+  const promptText = buildGeminiTaskPrompt(tab);
+  const payload = {
+    contents: [{ role: 'user', parts: [{ text: promptText }] }],
+    generationConfig: {
+      temperature: 0.85,
+      responseMimeType: 'application/json',
+      responseSchema: {
+        type: 'ARRAY',
+        items: {
+          type: 'OBJECT',
+          properties: {
+            title: { type: 'STRING' },
+            body: { type: 'STRING' },
+            hook: { type: 'STRING' },
+            angle: { type: 'STRING' },
+            funnel: { type: 'STRING' },
+            tag: { type: 'STRING' },
+            note: { type: 'STRING' }
+          },
+          required: ['title', 'body', 'hook', 'tag']
+        }
+      }
+    }
+  };
+
+  const headers = { 'Content-Type': 'application/json' };
+  const delays = [1000, 2000, 4000];
+  let lastErr = null;
+
+  for (let attempt = 0; attempt <= delays.length; attempt++) {
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload),
+        signal
+      });
+
+      if (!res.ok) {
+        let errMsg = `HTTP ${res.status}`;
+        try {
+          const errJson = await res.json();
+          errMsg = errJson?.error?.message || errJson?.message || errMsg;
+        } catch (e) {}
+        if ((res.status === 429 || res.status >= 500) && attempt < delays.length) {
+          await new Promise(r => setTimeout(r, delays[attempt]));
+          continue;
+        }
+        throw new Error(errMsg);
+      }
+
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text
+        || (Array.isArray(data) ? JSON.stringify(data) : data?.text);
+
+      if (!rawText) throw new Error('Respons Gemini kosong atau format tidak dikenali.');
+
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+      const parsed = JSON.parse(cleaned);
+      if (!Array.isArray(parsed) || !parsed.length) {
+        throw new Error('Hasil AI tidak berbentuk daftar ide yang valid.');
+      }
+
+      return parsed.map((item, idx) => {
+        const rawTag = String(item.tag || item.funnel || 'TOFU').toUpperCase();
+        const tag = rawTag.includes('BOFU') ? 'BOFU' : rawTag.includes('MOFU') ? 'MOFU' : 'TOFU';
+        const funnel = tag === 'BOFU' ? 'BOFU - Conversion' : tag === 'MOFU' ? 'MOFU - Consideration' : 'TOFU - Awareness';
+        return {
+          title: String(item.title || `${tab} #${idx + 1}`),
+          body: String(item.body || item.hook || ''),
+          hook: String(item.hook || item.title || '').split('\n')[0].slice(0, 180),
+          angle: ANGLES.includes(item.angle) ? item.angle : 'POV / Relatable',
+          funnel,
+          tag,
+          note: String(item.note || item.body || '').slice(0, 260)
+        };
+      });
+    } catch (err) {
+      if (err.name === 'AbortError') throw err;
+      lastErr = err;
+      if (attempt < delays.length) {
+        await new Promise(r => setTimeout(r, delays[attempt]));
+      }
+    }
+  }
+  throw lastErr || new Error('Gagal terhubung ke Gemini API.');
+}
+
+function renderGeneratorLoading(tab, isLive) {
+  const container = $('generatorResults');
+  const count = (tab === 'Ide Konten' || tab === 'Hook') ? 4 : 3;
+  $('regenBtnLabel').textContent = 'Membuat...';
+  $('regenSpinIcon').classList.add('animate-spin');
+  $('btnRegenerate').disabled = true;
+
+  container.innerHTML = `
+    <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-violet-50/90 dark:bg-violet-950/60 border border-violet-200/80 dark:border-violet-800 text-xs font-semibold text-violet-700 dark:text-violet-300">
+      <svg class="w-4 h-4 animate-spin shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+      <span>${isLive ? `Gemini 2.5 Flash sedang meracik ${tab} untuk brand kamu...` : `Menyiapkan template ${tab}...`}</span>
+    </div>
+    ${Array.from({ length: count }).map(() => `
+      <div class="app-card !p-4 space-y-2.5 animate-pulse">
+        <div class="flex items-center justify-between">
+          <div class="h-3.5 w-36 rounded-full bg-slate-200 dark:bg-white/10"></div>
+          <div class="h-5 w-14 rounded-full bg-violet-100 dark:bg-violet-950"></div>
+        </div>
+        <div class="h-3 w-full rounded-full bg-slate-100 dark:bg-white/5"></div>
+        <div class="h-3 w-4/5 rounded-full bg-slate-100 dark:bg-white/5"></div>
+      </div>
+    `).join('')}
+  `;
+}
+
+function renderGeneratorCardsDOM(cards, sourceLabel) {
+  generatedItemsCache = cards;
+  $('regenBtnLabel').textContent = 'Regenerate';
+  $('regenSpinIcon').classList.remove('animate-spin');
+  $('btnRegenerate').disabled = false;
+
+  const badgeTone = (tag) => {
+    if (tag === 'BOFU') return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800';
+    if (tag === 'MOFU') return 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800';
+    return 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-800';
+  };
+
+  $('generatorResults').innerHTML = cards.map((card, idx) => `
+    <div class="app-card !p-4 space-y-3 hover:border-violet-300 dark:hover:border-violet-700 transition">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold border ${badgeTone(card.tag)}">${esc(card.tag)}</span>
+          <span class="text-xs font-bold text-slate-900 dark:text-white">${esc(card.title)}</span>
+        </div>
+        <span class="text-[10px] font-medium text-slate-400 shrink-0">${esc(sourceLabel)}</span>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${esc(card.body)}</p>
+
+      <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100 dark:border-studio-borderDark">
+        <button type="button" data-add-gen-cal="${idx}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 dark:bg-violet-950/70 dark:hover:bg-violet-900/70 text-violet-700 dark:text-violet-300 text-xs font-bold transition cursor-pointer">
+          <span>＋ Kalender</span>
+        </button>
+
+        <button type="button" data-copy-gen="${idx}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-studio-borderDark hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Salin</span>
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function openGenerator(tab) {
+  activeGenTab = tab || activeGenTab || 'Hook';
+  if (currentView !== 'generator') {
+    navigateTo('generator');
+  }
+
+  document.querySelectorAll('.gen-pill').forEach(btn => {
+    const on = btn.dataset.genPill === activeGenTab;
+    btn.className = `gen-pill flex-1 py-2 px-3 rounded-full text-xs whitespace-nowrap cursor-pointer transition ${
+      on ? 'font-bold bg-violet-600 text-white shadow-xs' : 'font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-600'
+    }`;
+  });
+
+  const brand = (state.clientName || '').trim() || 'Brand UMKM Kamu';
+  const titles = {
+    'Ide Konten': `💡 Ide Konten untuk “${brand}”`,
+    'Hook': `✨ Hook Ideas untuk “${brand}”`,
+    'Caption': `✍️ Caption Siap Pakai untuk “${brand}”`,
+    'Script': `🎬 Script Video untuk “${brand}”`,
+    'Storyboard': `🎞️ Storyboard Visual untuk “${brand}”`,
+    'Hashtag': `#️⃣ Hashtag Ideas untuk “${brand}”`
+  };
+  $('generatorHeading').textContent = titles[activeGenTab] || `✨ ${activeGenTab} untuk “${brand}”`;
+  $('genErrorAlert').classList.add('hidden');
+
+  if (genAbortController) {
+    genAbortController.abort();
+  }
+
+  const live = isGeminiLiveConfigured();
+  if (!live) {
+    const localCards = buildLocalGeneratorCards(activeGenTab);
+    renderGeneratorCardsDOM(localCards, 'Template Lokal');
+    return;
+  }
+
+  genAbortController = new AbortController();
+  isGeneratingAI = true;
+  renderGeneratorLoading(activeGenTab, true);
+
+  try {
+    const aiCards = await fetchGeminiCards(activeGenTab, genAbortController.signal);
+    isGeneratingAI = false;
+    renderGeneratorCardsDOM(aiCards, 'Gemini 2.5 Flash');
+  } catch (err) {
+    if (err.name === 'AbortError') return;
+    isGeneratingAI = false;
+    const errBox = $('genErrorAlert');
+    $('genErrorText').textContent = `Gagal memanggil Gemini API (${err.message}). Menampilkan variasi Template Lokal sebagai cadangan.`;
+    errBox.classList.remove('hidden');
+    const fallbackCards = buildLocalGeneratorCards(activeGenTab);
+    renderGeneratorCardsDOM(fallbackCards, 'Cadangan Lokal');
+  }
+}
+
+function addGeneratedItemToCalendar(idx) {
+  const card = generatedItemsCache[idx];
+  if (!card) return;
+  const nextWeek = `Minggu ${Math.min(4, Math.floor(state.contentItems.length / 5) + 1)}`;
+  const formatMap = {
+    'Hashtag': 'Carousel / Foto',
+    'Caption': 'Carousel / Foto'
+  };
+  const newItem = normItem({
+    date: selectedDateFilter || todayISO(),
+    week: nextWeek,
+    pillar: card.tag === 'BOFU' ? 'Promo & CTA' : card.tag === 'MOFU' ? 'Bukti & UGC' : 'Hook & Masalah',
+    format: formatMap[activeGenTab] || 'Short Video (TikTok/Reels)',
+    angle: card.angle || 'POV / Relatable',
+    funnel: card.funnel || 'TOFU - Awareness',
+    hook: card.hook || card.title,
+    note: card.note || card.body,
+    channels: ['TikTok', 'IG Reels'],
+    done: false
+  });
+  state.contentItems.unshift(newItem);
+  renderAll();
+  showBanner(`Ditambahkan ke Kalender (${formatReadableDate(newItem.date)}) ✓`);
+}
+
+function stateIsEmpty() {
+  const defs = { monthlyTargetPosts: '20', liveDuration: '60 min' };
+  return BRIEF.every(k => {
+    const v = String(state[k] || '').trim();
+    return !v || v === defs[k];
+  }) && !state.contentItems.length && !state.csTemplates.length;
+}
+
+function applyPreset(key, mode = 'replace') {
+  const p = NICHE_PRESETS[key];
+  if (!p) return;
+  if (mode === 'append') {
+    const norm = v => String(v || '').trim().toLowerCase();
+    const hooks = new Set(state.contentItems.map(i => norm(i.hook)));
+    const cs = new Set(state.csTemplates.map(c => norm(c.type) + '|' + norm(c.trigger)));
+    const ni = p.contentItems.filter(i => !hooks.has(norm(i.hook))).map((i, idx) => normItem({ ...i }, idx));
+    const nc = p.csTemplates.map(normCs).filter(c => !cs.has(norm(c.type) + '|' + norm(c.trigger)));
+    state.contentItems.push(...ni);
+    state.csTemplates.push(...nc);
+    renderAll();
+    showBanner(`+${ni.length} konten & +${nc.length} CS dari "${p.label}" ditambahkan.`);
+    return;
+  }
+  state = normState({ ...p, contentItems: p.contentItems.map(i => ({ ...i })), csTemplates: p.csTemplates.map(c => ({ ...c })) });
+  syncInputs();
+  renderAll();
+  showBanner(`Preset "${p.label}" diterapkan.`);
+}
+
+function openPresetModal(key) {
+  const p = NICHE_PRESETS[key];
+  if (!p) return;
+  if (stateIsEmpty()) {
+    applyPreset(key, 'replace');
+    return;
+  }
+  pendingPreset = key;
+  $('presetModalTitle').textContent = `Preset: ${p.label}`;
+  openModal('presetModal');
+}
+
+async function copyText(t, ok) {
+  try {
+    await navigator.clipboard.writeText(t);
+    showBanner(ok);
+  } catch (e) {
+    showBanner('Gagal menyalin otomatis.');
+  }
+}
+
+/* =========================================================
+   CALENDAR GRID RENDERING (Bulanan / Mingguan / Daftar)
+   ========================================================= */
+function renderCalendarGrid() {
+  const gridCard = $('calendarGridCard');
+  if (calDisplayMode === 'list') {
+    gridCard.classList.add('hidden');
+    return;
+  }
+  gridCard.classList.remove('hidden');
+
+  const year = calMonthDate.getFullYear();
+  const month = calMonthDate.getMonth();
+  const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  $('calMonthTitle').textContent = `${monthNames[month]} ${year}`;
+  $('btnResetDateFilter').classList.toggle('hidden', !selectedDateFilter);
+
+  // Build map of ISO dates -> array of funnel colors
+  const dateEvents = {};
+  state.contentItems.forEach(it => {
+    if (!it.date) return;
+    if (!dateEvents[it.date]) dateEvents[it.date] = [];
+    const color = it.funnel.startsWith('BOFU') ? 'bg-emerald-500' : it.funnel.startsWith('MOFU') ? 'bg-amber-500' : 'bg-sky-500';
+    dateEvents[it.date].push(color);
+  });
+
+  const firstDay = new Date(year, month, 1);
+  // Monday-first index (0=Mon .. 6=Sun)
+  const startOffset = (firstDay.getDay() + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const prevMonthDays = new Date(year, month, 0).getDate();
+  const todayStr = todayISO();
+
+  const cells = [];
+  // Previous month trailing days
+  for (let i = startOffset - 1; i >= 0; i--) {
+    const dNum = prevMonthDays - i;
+    cells.push(`<div class="py-1.5 text-xs text-slate-300 dark:text-slate-600">${dNum}</div>`);
+  }
+
+  // Current month days
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const isSelected = selectedDateFilter === iso;
+    const isToday = todayStr === iso;
+    const dots = dateEvents[iso] || [];
+
+    const btnClass = isSelected
+      ? 'bg-violet-600 text-white font-extrabold shadow-sm'
+      : isToday
+        ? 'bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 font-extrabold ring-1 ring-violet-300 dark:ring-violet-700'
+        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 font-semibold';
+
+    const dotsHtml = dots.length
+      ? `<div class="flex items-center justify-center gap-0.5 mt-0.5">${dots.slice(0, 3).map(c => `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : c}"></span>`).join('')}</div>`
+      : `<div class="h-2"></div>`;
+
+    cells.push(`
+      <button type="button" data-cal-date="${iso}" class="flex flex-col items-center justify-center py-1 rounded-2xl transition cursor-pointer">
+        <span class="w-8 h-8 flex items-center justify-center rounded-full text-xs ${btnClass}">${d}</span>
+        ${dotsHtml}
+      </button>
+    `);
+  }
+
+  // If weekly mode, slice to current week row
+  if (calDisplayMode === 'week') {
+    const todayObj = new Date();
+    const dayIdx = startOffset + todayObj.getDate() - 1;
+    const rowStart = Math.floor(dayIdx / 7) * 7;
+    $('calDaysGrid').innerHTML = cells.slice(rowStart, rowStart + 7).join('');
+  } else {
+    $('calDaysGrid').innerHTML = cells.join('');
+  }
+}
+
+/* =========================================================
+   PLATFORM ICON HELPER (TikTok, IG, YouTube, WA)
+   ========================================================= */
+function getPlatformBadge(channels) {
+  const ch = (channels && channels[0]) || 'TikTok';
+  if (ch.includes('IG')) {
+    return `<div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+    </div>`;
+  }
+  if (ch.includes('YT')) {
+    return `<div class="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="9.5 7.5 16.5 12 9.5 16.5 9.5 7.5"/></svg>
+    </div>`;
+  }
+  if (ch.includes('WA')) {
+    return `<div class="w-10 h-10 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </div>`;
+  }
+  // TikTok default
+  return `<div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-xs">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+  </div>`;
+}
+
+function formatReadableDate(iso) {
+  if (!iso) return 'Hari ini';
+  if (iso === todayISO()) return 'Hari ini';
+  const parts = iso.split('-');
+  if (parts.length !== 3) return iso;
+  const mShort = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  return `${Number(parts[2])} ${mShort[Number(parts[1]) - 1] || parts[1]}`;
+}
+
+function renderContentCardItem(it, idx) {
+  const chLabel = (it.channels && it.channels[0]) || 'TikTok';
+  const statusPill = it.done
+    ? `<button type="button" data-toggle-idx="${idx}" class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800 cursor-pointer">✓ Siap</button>`
+    : `<button type="button" data-toggle-idx="${idx}" class="px-3 py-1 rounded-full text-[11px] font-bold bg-violet-50 text-violet-700 border border-violet-200 dark:bg-violet-950 dark:text-violet-300 dark:border-violet-800 cursor-pointer">Draft</button>`;
+
+  return `
+    <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50/80 dark:bg-studio-bgDark border border-slate-200/70 dark:border-studio-borderDark hover:border-violet-300 transition">
+      <div class="flex items-center gap-3 min-w-0 flex-1">
+        ${getPlatformBadge(it.channels)}
+        <div class="min-w-0 flex-1">
+          <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${esc(it.hook)}</div>
+          <div class="text-[11px] text-slate-500 mt-0.5 truncate">${esc(formatReadableDate(it.date))} • ${esc(chLabel)} • ${esc(it.funnel.split(' ')[0])}</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        ${statusPill}
+        <button type="button" data-edit-content="${idx}" class="p-1.5 rounded-lg text-slate-400 hover:text-violet-600 cursor-pointer" title="Edit">✏️</button>
+        <button type="button" data-del-content="${idx}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 cursor-pointer" title="Hapus">🗑️</button>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   FUNNEL & ANALYTICS RENDERING
+   ========================================================= */
+const funnelDef = f => FUNNELS.find(x => x[1] === f) || FUNNELS[0];
+
+function renderFunnel() {
+  const items = state.contentItems, n = items.length;
+  const counts = FUNNELS.map(f => items.filter(i => i.funnel === f[1]).length);
+  if (!n) {
+    $('funnelBar').innerHTML = `<div class="w-full bg-slate-200 dark:bg-slate-800"></div>`;
+    $('funnelLegend').textContent = 'Belum ada data';
+    $('funnelWarn').classList.add('hidden');
+    return;
+  }
+  const pct = counts.map(c => Math.round(c / n * 100));
+  $('funnelBar').innerHTML = FUNNELS.map((f, i) => counts[i]
+    ? `<div class="${f[3]} transition-all duration-300" style="width:${counts[i] / n * 100}%"></div>`
+    : ''
+  ).join('');
+  $('funnelLegend').innerHTML = FUNNELS.map((f, i) => `<span class="inline-flex items-center gap-1 mr-2"><span class="w-2 h-2 rounded-full ${f[3]}"></span>${f[0]} <b>${pct[i]}%</b></span>`).join('');
+  const off = n >= 5 ? FUNNELS.map((f, i) => Math.abs(pct[i] - f[2]) > 15 ? `${f[0]} ${pct[i]}% (ideal ${f[2]}%)` : null).filter(Boolean) : [];
+  const w = $('funnelWarn');
+  w.classList.toggle('hidden', !off.length);
+  if (off.length) w.textContent = '⚠️ Distribusi funnel belum seimbang: ' + off.join(', ');
+}
+
+function renderAnalytics() {
+  const n = state.contentItems.length;
+  const done = state.contentItems.filter(i => i.done).length;
+  const periodFactor = Number($('analyticsPeriod')?.value || 30) / 30;
+  const estReach = Math.round((n * 4200 + done * 6800) * periodFactor);
+  const estLeads = Math.round((n * 18 + state.csTemplates.length * 12) * periodFactor);
+
+  $('anReachVal').textContent = estReach >= 1000 ? `${(estReach / 1000).toFixed(1)}K` : String(estReach);
+  $('anLeadsVal').textContent = estLeads >= 1000 ? `${(estLeads / 1000).toFixed(1)}K` : String(estLeads);
+  $('chartPeakBadge').textContent = estReach >= 1000 ? `${(estReach / 1000).toFixed(1)}K` : `${Math.max(1.2, n * 2.5).toFixed(1)}K`;
+
+  // Dynamic smooth curve points based on content count
+  const boost = Math.min(28, n * 3 + done * 4);
+  const p1 = 92 - Math.min(15, n * 2);
+  const p2 = 76 - Math.min(20, n * 2);
+  const p3 = 68 - Math.min(22, n * 2);
+  const p4 = 52 - boost * 0.6;
+  const p5 = Math.max(18, 45 - boost);
+  const p6 = Math.max(15, 38 - boost);
+
+  const lineD = `M 35 ${p1} C 85 ${p1}, 95 ${p2}, 135 ${p2} C 175 ${p2}, 185 ${p3}, 215 ${p4} C 235 ${p4 + 6}, 245 ${p5}, 255 ${p5} C 285 ${p5}, 315 ${p6}, 345 ${p6 + 8}`;
+  const areaD = `${lineD} L 345 100 L 35 100 Z`;
+
+  $('chartLinePath').setAttribute('d', lineD);
+  $('chartAreaPath').setAttribute('d', areaD);
+  $('chartPeakDot').setAttribute('cy', String(p5));
+  $('chartPeakLine').setAttribute('y1', String(p5));
+
+  // Top performing content cards
+  const topEl = $('analyticsTopContent');
+  if (!n) {
+    topEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Belum ada konten terjadwal untuk dianalisis.</p>`;
+  } else {
+    topEl.innerHTML = state.contentItems.slice(0, 3).map((it, idx) => `
+      <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50/80 dark:bg-studio-bgDark border border-slate-200/70 dark:border-studio-borderDark">
+        ${getPlatformBadge(it.channels)}
+        <div class="min-w-0 flex-1">
+          <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${esc(it.hook)}</div>
+          <div class="flex items-center gap-3 text-[11px] text-slate-500 mt-1">
+            <span>▶ ${(12.8 - idx * 2.4).toFixed(1)}K</span>
+            <span class="text-rose-500 font-semibold">♥ ${(8.5 - idx * 0.7).toFixed(1)}%</span>
+            <span>💬 ${140 - idx * 28}</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+/* =========================================================
+   MASTER RENDER ALL
+   ========================================================= */
+function getFilteredContent() {
+  const q = searchQuery.trim().toLowerCase();
+  return state.contentItems
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ item }) => {
+      if (selectedDateFilter && item.date !== selectedDateFilter) return false;
+      if (activeFunnelFilter === 'TOFU' && !item.funnel.startsWith('TOFU')) return false;
+      if (activeFunnelFilter === 'MOFU' && !item.funnel.startsWith('MOFU')) return false;
+      if (activeFunnelFilter === 'BOFU' && !item.funnel.startsWith('BOFU')) return false;
+      if (activeFunnelFilter === 'READY' && !item.done) return false;
+      if (activeFunnelFilter === 'DRAFT' && item.done) return false;
+      if (!q) return true;
+      const hay = [item.week, item.pillar, item.format, item.angle, item.hook, item.note, item.channels.join(' ')].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+}
+
+function renderAll() {
+  const s = state;
+  const client = s.clientName.trim();
+  $('topHeaderSub').textContent = client || 'Belum ada klien aktif';
+  $('avatarInitials').textContent = client ? client.split(/\s+/).slice(0, 2).map(w => w[0].toUpperCase()).join('') : 'UK';
+
+  const T = targetN();
+  const total = s.contentItems.length;
+  const done = s.contentItems.filter(i => i.done).length;
+  const pct = Math.min(100, Math.round((done / T) * 100));
+  const fee = rp(Math.max(0, num(s.retainerFee)));
+
+  // Hero Progress Card
+  $('heroProgressPct').textContent = `${pct}%`;
+  $('heroProgressBar').style.width = `${pct}%`;
+  $('heroProgressCount').textContent = `${done} / ${T} Konten Siap Tayang`;
+
+  // 4 KPI Cards on Home
+  $('kpiTotalKonten').textContent = String(total);
+  $('kpiTotalGrowth').textContent = `Target ${T}`;
+  $('kpiLeads').textContent = String(s.csTemplates.length);
+  $('kpiRevenue').textContent = fee;
+
+  // Workflow Stepper
+  $('wfStep3Label').innerHTML = `Produksi<br>Konten (${total})`;
+  if (done >= T && total > 0) {
+    $('wfStep4Icon').className = 'w-9 h-9 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-sm';
+  }
+
+  // Home Upcoming List (top 3)
+  const homeList = $('homeUpcomingList');
+  if (!total) {
+    homeList.innerHTML = `
+      <div class="py-6 text-center space-y-2">
+        <p class="text-xs text-slate-500">Kalender konten masih kosong. Mulai dengan Preset atau tombol <b>+</b> di bawah.</p>
+      </div>`;
+  } else {
+    homeList.innerHTML = s.contentItems.slice(0, 3).map((it, idx) => renderContentCardItem(it, idx)).join('');
+  }
+
+  // Calendar Grid & Filtered List
+  renderCalendarGrid();
+  renderFunnel();
+
+  const rows = getFilteredContent();
+  $('calFilterLabel').textContent = selectedDateFilter
+    ? `Menampilkan tanggal ${formatReadableDate(selectedDateFilter)} (${rows.length} item)`
+    : `Menampilkan ${rows.length} dari ${total} konten`;
+
+  const calList = $('calendarContentList');
+  if (!total) {
+    calList.innerHTML = `<div class="py-8 text-center text-xs text-slate-500">Belum ada konten terjadwal. Klik <b>＋ Tambah</b> untuk membuat ide pertama.</div>`;
+  } else if (!rows.length) {
+    calList.innerHTML = `<div class="py-6 text-center text-xs text-slate-500">Tidak ada konten yang cocok dengan filter tanggal/kategori ini.</div>`;
+  } else {
+    calList.innerHTML = rows.map(({ item, idx }) => renderContentCardItem(item, idx)).join('');
+  }
+
+  // CS Templates List
+  const csq = csSearchQuery.trim().toLowerCase();
+  const filteredCs = s.csTemplates
+    .map((c, i) => ({ c, i }))
+    .filter(({ c }) => !csq || c.trigger.toLowerCase().includes(csq) || c.reply.toLowerCase().includes(csq) || c.type.toLowerCase().includes(csq));
+
+  const cc = $('csListContainer');
+  if (!s.csTemplates.length) {
+    cc.innerHTML = `<div class="py-6 text-center text-xs text-slate-500">Belum ada skrip CS. Muat preset <b>+ 6 Objection</b> atau <b>+ Follow-up</b> di atas.</div>`;
+  } else if (!filteredCs.length) {
+    cc.innerHTML = `<div class="py-6 text-center text-xs text-slate-500">Tidak ada template CS yang sesuai pencarian.</div>`;
+  } else {
+    cc.innerHTML = CS_TYPES.map(t => {
+      const group = filteredCs.filter(x => x.c.type === t);
+      if (!group.length) return '';
+      return `
+        <div>
+          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">${esc(t)}</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${group.map(({ c, i }) => `
+              <div class="p-3.5 rounded-2xl bg-slate-50/80 dark:bg-studio-bgDark border border-slate-200/80 dark:border-studio-borderDark flex flex-col justify-between gap-2.5">
+                <div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${esc(c.trigger)}</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line mt-1 leading-relaxed">${esc(c.reply)}</p>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-slate-200/60 dark:border-studio-borderDark">
+                  <button type="button" data-copy-cs="${i}" class="px-2.5 py-1 rounded-xl bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-studio-borderDark text-xs font-bold text-violet-600 dark:text-violet-400 cursor-pointer">📋 Salin</button>
+                  <div class="flex items-center gap-2.5">
+                    <button type="button" data-edit-cs="${i}" class="text-xs font-semibold text-slate-500 hover:text-violet-600 cursor-pointer">Edit</button>
+                    <button type="button" data-del-cs="${i}" class="text-xs font-semibold text-slate-400 hover:text-rose-600 cursor-pointer">Hapus</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  if (currentView === 'analytics') renderAnalytics();
+  saveState();
+}
+
+/* =========================================================
+   CONTENT & CS MODALS LOGIC
+   ========================================================= */
+function openContentModal(editIdx = null) {
+  editingContentIdx = editIdx;
+  $('hookPanel').classList.add('hidden');
+  if (editIdx !== null && state.contentItems[editIdx]) {
+    const it = state.contentItems[editIdx];
+    $('contentModalTitle').textContent = 'Edit Ide Konten';
+    $('btnSaveContent').textContent = 'Simpan Perubahan';
+    $('itemDate').value = it.date || todayISO();
+    $('itemWeek').value = it.week;
+    $('itemPillar').value = it.pillar;
+    $('itemFormat').value = it.format;
+    $('itemAngle').value = it.angle;
+    $('itemFunnel').value = it.funnel;
+    $('itemAudio').value = it.audio;
+    $('itemHook').value = it.hook;
+    $('itemHookAltB').value = it.hookAltB;
+    $('itemHookAltC').value = it.hookAltC;
+    $('itemNote').value = it.note;
+    $('itemTargetKPI').value = it.targetKPI;
+    $('itemPostTime').value = it.postTime || '11:30–13:00 (Lunch)';
+    document.querySelectorAll('#itemChannels input').forEach(cb => {
+      cb.checked = it.channels.includes(cb.value);
+    });
+  } else {
+    $('contentModalTitle').textContent = 'Tambah Ide Konten';
+    $('btnSaveContent').textContent = 'Tambahkan ke Kalender';
+    $('itemDate').value = selectedDateFilter || todayISO();
+    $('itemWeek').value = `Minggu ${Math.min(4, Math.floor(state.contentItems.length / 5) + 1)}`;
+    $('itemHook').value = '';
+    $('itemHookAltB').value = '';
+    $('itemHookAltC').value = '';
+    $('itemNote').value = '';
+    $('itemTargetKPI').value = '';
+    document.querySelectorAll('#itemChannels input').forEach(cb => { cb.checked = true; });
+  }
+  openModal('contentModal');
+}
+
+function openCsModal(editIdx = null) {
+  editingCsIdx = editIdx;
+  if (editIdx !== null && state.csTemplates[editIdx]) {
+    const c = state.csTemplates[editIdx];
+    $('csModalTitle').textContent = 'Edit Template CS';
+    $('btnSaveCs').textContent = 'Simpan Perubahan';
+    $('csType').value = c.type;
+    $('csTrigger').value = c.trigger;
+    $('csReply').value = c.reply;
+  } else {
+    $('csModalTitle').textContent = 'Tambah Template CS';
+    $('btnSaveCs').textContent = 'Simpan Template';
+    $('csTrigger').value = '';
+    $('csReply').value = '';
+  }
+  openModal('csModal');
+}
+
+function hookFill(t) {
+  const g = (k, d) => (state[k] || '').trim() || d;
+  const first = g('targetAudience', '').split(',')[1] || '';
+  return t
+    .replace(/{brand}/g, g('clientName', '[brand]'))
+    .replace(/{niche}/g, g('businessNiche', '[bidang usaha]').toLowerCase())
+    .replace(/{produk}/g, g('mainProduct', '[produk]').split(/ mulai | \(/)[0])
+    .replace(/{pain}/g, first.trim() || '[pain point]')
+    .replace(/{angka}/g, '[angka]');
+}
+
+/* =========================================================
+   PROMPTS & EXPORTS
+   ========================================================= */
+function buildGeminiPrompt() {
+  const v = (k, d) => (state[k] || '').trim() || d;
+  const T = targetN();
+  const swipe = (state.swipeFile || '').split('\n').map(s => s.trim()).filter(Boolean);
+  return [
+    `Bertindaklah sebagai Performance Content Strategist & Short-Form Video Producer untuk UMKM Indonesia.`,
+    `Hindari bahasa iklan kaku. Gunakan gaya natural, tajam di 3 detik pertama, berorientasi retensi dan konversi nyata.`,
+    ``,
+    `BRIEF KLIEN:`,
+    `- Brand / Usaha: ${v('clientName', '[Nama Usaha UMKM]')} (${v('businessNiche', '[Bidang Usaha]')})`,
+    `- Produk Unggulan & Harga: ${v('mainProduct', '[Produk/Layanan & Harga]')}`,
+    `- Audiens, Pain Point & Tone: ${v('targetAudience', '[Target Pelanggan, Pain Point & Gaya Bahasa]')}`,
+    `- Kanal & Alur Konversi: ${v('conversionChannel', '[Kanal & Alur Konversi]')}`,
+    `- Fokus & Angle Tren Bulan Ini: ${v('monthlyGoal', '[Fokus Kampanye]')}`,
+    `- Target Jumlah Konten: ${T} konten`,
+    swipe.length ? `- Referensi / Swipe File:\n${swipe.map(s => '  • ' + s).join('\n')}` : null,
+    ``,
+    `HASIL YANG DIMINTA:`,
+    `1. Kalender ${T} ide konten dengan distribusi funnel TOFU 40% / MOFU 35% / BOFU 25%, lengkap dengan Hook 3 detik, 2 hook alternatif A/B, shot list HP, CTA spesifik, rekomendasi sound, 3-tier hashtag, dan jam posting optimal.`,
+    `2. 6 skrip balasan cepat CS WhatsApp/DM dengan pendekatan empatik + closing halus.`,
+    `3. 1 skrip follow-up WA (H+1, H+3, H+7) & 1 script Live TikTok/Shopee Live.`
+  ].filter(x => x !== null).join('\n');
+}
+
+function buildLiveScriptPrompt() {
+  const g = (k, d) => (state[k] || '').trim() || d;
+  const dur = g('liveDuration', '60 min');
+  return [
+    `Bertindaklah sebagai Host Live Selling TikTok/Shopee Live profesional untuk UMKM Indonesia.`,
+    `BRIEF:`,
+    `- Brand: ${g('clientName', '[Nama Usaha]')} (${g('businessNiche', '[Bidang Usaha]')})`,
+    `- Produk utama live: ${g('liveProduct', g('mainProduct', '[Produk]'))}`,
+    `- Promo / penawaran: ${g('livePromo', '[Promo khusus live]')}`,
+    `- Durasi live: ${dur}`,
+    `Susun skrip lengkap: Opening 2 menit, 3 sesi product push, urgency trigger jujur, 8 balasan cepat komentar, dan Closing CTA.`
+  ].join('\n');
+}
+
+function openPromptDrawer(mode = 'strategy') {
+  activePromptMode = mode;
+  const isLive = mode === 'live';
+  $('tabPromptStrategy').className = `chip ${!isLive ? 'bg-violet-600 text-white' : 'bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300'}`;
+  $('tabPromptLive').className = `chip ${isLive ? 'bg-rose-600 text-white' : 'bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300'}`;
+  $('promptModalBody').textContent = isLive ? buildLiveScriptPrompt() : buildGeminiPrompt();
+  openModal('promptModal');
+}
+
+function csvCell(v) {
+  const t = String(v ?? '');
+  return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+}
+
+function triggerDownload(filename, content) {
+  const url = URL.createObjectURL(new Blob(['\ufeff' + content], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadCsv() {
+  const cols = ['date', 'week', 'pillar', 'format', 'angle', 'funnel', 'hook', 'note', 'channels', 'done'];
+  const rows = [cols.join(',')].concat(state.contentItems.map(i => cols.map(c => csvCell(
+    c === 'channels' ? i.channels.join('|') : c === 'done' ? (i.done ? 'Siap' : 'Draf') : i[c]
+  )).join(',')));
+  triggerDownload(`kalender-konten-${todayISO()}.csv`, rows.join('\r\n'));
+  showBanner('CSV kalender konten diunduh.');
+}
+
+function downloadCsCsv() {
+  if (!state.csTemplates.length) {
+    showBanner('Belum ada template CS untuk diekspor.');
+    return;
+  }
+  const rows = ['type,trigger,reply'].concat(state.csTemplates.map(c => [c.type, c.trigger, c.reply].map(csvCell).join(',')));
+  triggerDownload(`cs-templates-${todayISO()}.csv`, rows.join('\r\n'));
+  showBanner('CSV template CS diunduh.');
+}
+
+function copyWaPackage() {
+  const s = state, name = s.clientName.trim() || 'Klien UMKM';
+  const cl = s.contentItems.map((c, i) => `${i + 1}. [${c.date} • ${c.funnel.split(' ')[0]}] ${c.hook}${c.note ? ` — ${c.note}` : ''}`);
+  const cs = CS_TYPES.flatMap(t => {
+    const r = s.csTemplates.filter(c => c.type === t);
+    return r.length ? [`_${t}_`, ...r.map(c => `• *${c.trigger}*: ${c.reply}`)] : [];
+  });
+  const text = [
+    `*UMKM GROWTH STUDIO — ${name.toUpperCase()}*`,
+    `Produk: ${s.mainProduct || '-'}`,
+    `Kanal: ${s.conversionChannel || '-'}`,
+    '',
+    `*Kalender Konten (${s.contentItems.length} item):*`,
+    ...(cl.length ? cl : ['-']),
+    '',
+    `*Bank Balasan Cepat CS (${s.csTemplates.length} skrip):*`,
+    ...(cs.length ? cs : ['-'])
+  ].join('\n');
+  copyText(text, 'Paket kerja disalin untuk WhatsApp.');
+}
+
+/* =========================================================
+   INITIALIZATION & EVENT LISTENERS
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+  $('itemAngle').innerHTML = ANGLES.map(a => `<option>${esc(a)}</option>`).join('');
+  $('csType').innerHTML = CS_TYPES.map(a => `<option>${esc(a)}</option>`).join('');
+
+  let th = 'light';
+  try { th = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+  applyTheme(th);
+
+  $('themeToggle').addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
+
+  loadGeminiCfg();
+  if ($('geminiApiKeyInput')) $('geminiApiKeyInput').value = geminiCfg.apiKey;
+  if ($('geminiEndpointInput')) $('geminiEndpointInput').value = geminiCfg.endpoint;
+  if ($('geminiToneSelect')) $('geminiToneSelect').value = geminiCfg.tone;
+  updateGeminiStatusUI();
+
+  activeSession = loadSessionFromStorage();
+  migrateState();
+  syncInputs();
+  updateAuthUI();
+  renderAll();
+  navigateTo('home', false);
+
+  // Drawer Open / Close
+  $('btnOpenDrawer').addEventListener('click', openDrawer);
+  $('btnNavMore').addEventListener('click', openDrawer);
+  $('btnCloseDrawer').addEventListener('click', closeDrawer);
+  $('drawerBackdrop').addEventListener('click', closeDrawer);
+
+  // Header Back Button
+  $('btnHeaderBack').addEventListener('click', () => {
+    viewHistory.pop();
+    const prev = viewHistory[viewHistory.length - 1] || 'home';
+    navigateTo(prev, false);
+  });
+
+  // Navigation Links
+  document.querySelectorAll('[data-nav]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      closeDrawer();
+      navigateTo(btn.dataset.nav);
+    });
+  });
+
+  // Workflow Next Button
+  $('btnWorkflowNext').addEventListener('click', () => {
+    if (!state.clientName.trim()) { navigateTo('brief'); return; }
+    if (!state.contentItems.length) { navigateTo('ai'); return; }
+    navigateTo('calendar');
+  });
+
+  // Notification Bell
+  $('btnNotifBell').addEventListener('click', () => {
+    const done = state.contentItems.filter(i => i.done).length;
+    showBanner(`Status: ${done}/${state.contentItems.length} konten siap • ${state.csTemplates.length} skrip CS aktif.`);
+  });
+
+  // Center Floating '+' Button
+  $('btnCenterAdd').addEventListener('click', () => openContentModal(null));
+  $('btnAddContentCal').addEventListener('click', () => openContentModal(null));
+
+  // Calendar Mode Tabs & Month Controls
+  document.querySelectorAll('.cal-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      calDisplayMode = btn.dataset.calMode;
+      document.querySelectorAll('.cal-mode-btn').forEach(b => {
+        const on = b.dataset.calMode === calDisplayMode;
+        b.className = `cal-mode-btn flex-1 py-2 rounded-full text-xs cursor-pointer transition ${
+          on ? 'font-bold bg-violet-600 text-white shadow-xs' : 'font-semibold text-slate-600 dark:text-slate-300'
+        }`;
+      });
+      renderCalendarGrid();
+    });
+  });
+  $('btnPrevMonth').addEventListener('click', () => {
+    calMonthDate = new Date(calMonthDate.getFullYear(), calMonthDate.getMonth() - 1, 1);
+    renderCalendarGrid();
+  });
+  $('btnNextMonth').addEventListener('click', () => {
+    calMonthDate = new Date(calMonthDate.getFullYear(), calMonthDate.getMonth() + 1, 1);
+    renderCalendarGrid();
+  });
+  $('btnResetDateFilter').addEventListener('click', () => {
+    selectedDateFilter = '';
+    renderAll();
+  });
+  $('calDaysGrid').addEventListener('click', e => {
+    const dayBtn = e.target.closest('[data-cal-date]');
+    if (!dayBtn) return;
+    const d = dayBtn.dataset.calDate;
+    selectedDateFilter = selectedDateFilter === d ? '' : d;
+    renderAll();
+  });
+
+  // Brief Inputs Auto-Save
+  BRIEF.forEach(id => {
+    if (!$(id)) return;
+    $(id).addEventListener('input', e => {
+      if (id === 'retainerFee') {
+        const raw = digitsOnly(e.target.value);
+        state.retainerFee = raw;
+        e.target.value = formatThousands(raw);
+      } else {
+        state[id] = e.target.value;
+      }
+      renderAll();
+    });
+  });
+
+  // Presets
+  document.querySelectorAll('[data-preset]').forEach(b => {
+    b.addEventListener('click', () => openPresetModal(b.dataset.preset));
+  });
+  $('presetModal').addEventListener('click', e => {
+    if (e.target === $('presetModal')) { closeModal('presetModal'); return; }
+    const b = e.target.closest('[data-pm]');
+    if (!b) return;
+    const mode = b.dataset.pm, key = pendingPreset;
+    closeModal('presetModal');
+    if (mode !== 'cancel' && key) applyPreset(key, mode);
+  });
+
+  // AI Assistant & Generator Navigation
+  document.querySelectorAll('[data-gen-tab]').forEach(btn => {
+    btn.addEventListener('click', () => openGenerator(btn.dataset.genTab));
+  });
+  document.querySelectorAll('[data-gen-pill]').forEach(btn => {
+    btn.addEventListener('click', () => openGenerator(btn.dataset.genPill));
+  });
+  $('btnRegenerate').addEventListener('click', () => {
+    genSeed += 1;
+    openGenerator(activeGenTab);
+  });
+  $('btnRunTopicGen').addEventListener('click', () => {
+    genSeed += 1;
+    openGenerator(activeGenTab);
+  });
+  $('genCustomTopic').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      genSeed += 1;
+      openGenerator(activeGenTab);
+    }
+  });
+  $('btnGenEnginePill').addEventListener('click', () => {
+    navigateTo('ai');
+    setTimeout(() => $('geminiApiKeyInput')?.focus(), 80);
+  });
+  $('btnDrawerApiSettings').addEventListener('click', () => {
+    closeDrawer();
+    navigateTo('ai');
+    setTimeout(() => {
+      const card = $('geminiSettingsCard');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      $('geminiApiKeyInput')?.focus();
+    }, 100);
+  });
+  $('geminiApiKeyInput').addEventListener('input', e => {
+    geminiCfg.apiKey = e.target.value;
+    saveGeminiCfg();
+  });
+  $('geminiEndpointInput').addEventListener('input', e => {
+    geminiCfg.endpoint = e.target.value;
+    saveGeminiCfg();
+  });
+  $('geminiToneSelect').addEventListener('change', e => {
+    geminiCfg.tone = e.target.value;
+    saveGeminiCfg();
+  });
+  $('btnToggleApiKey').addEventListener('click', () => {
+    const inp = $('geminiApiKeyInput');
+    const isPwd = inp.type === 'password';
+    inp.type = isPwd ? 'text' : 'password';
+    $('btnToggleApiKey').textContent = isPwd ? 'Sembunyi' : 'Lihat';
+  });
+  $('generatorResults').addEventListener('click', e => {
+    const addBtn = e.target.closest('[data-add-gen-cal]');
+    if (addBtn) {
+      addGeneratedItemToCalendar(Number(addBtn.dataset.addGenCal));
+      return;
+    }
+    const copyBtn = e.target.closest('[data-copy-gen]');
+    if (copyBtn) {
+      const item = generatedItemsCache[Number(copyBtn.dataset.copyGen)];
+      if (item) copyText(`${item.title}\n\n${item.body}`, 'Hasil konten berhasil disalin!');
+    }
+  });
+  $('btnCopyAllGenerated').addEventListener('click', () => {
+    if (!generatedItemsCache.length) return;
+    const allText = generatedItemsCache.map((c, i) => `${i + 1}. ${c.title}\n${c.body}`).join('\n\n---\n\n');
+    copyText(allText, `Semua hasil ${activeGenTab} disalin!`);
+  });
+  $('btnOpenMasterPrompt').addEventListener('click', () => openPromptDrawer('strategy'));
+
+  // Content List Delegated Actions (Home & Calendar)
+  const handleContentClick = e => {
+    const tog = e.target.closest('[data-toggle-idx]');
+    if (tog) {
+      const i = Number(tog.dataset.toggleIdx);
+      if (state.contentItems[i]) {
+        state.contentItems[i].done = !state.contentItems[i].done;
+        renderAll();
+      }
+      return;
+    }
+    const ed = e.target.closest('[data-edit-content]');
+    if (ed) {
+      openContentModal(Number(ed.dataset.editContent));
+      return;
+    }
+    const del = e.target.closest('[data-del-content]');
+    if (del) {
+      state.contentItems.splice(Number(del.dataset.delContent), 1);
+      renderAll();
+      showBanner('Konten dihapus.');
+    }
+  };
+  $('homeUpcomingList').addEventListener('click', handleContentClick);
+  $('calendarContentList').addEventListener('click', handleContentClick);
+
+  // Content Filter & Search
+  $('funnelFilters').addEventListener('click', e => {
+    const b = e.target.closest('[data-filter]');
+    if (!b) return;
+    activeFunnelFilter = b.dataset.filter;
+    document.querySelectorAll('#funnelFilters [data-filter]').forEach(chip => {
+      const on = chip.dataset.filter === activeFunnelFilter;
+      chip.className = `chip ${on ? 'bg-violet-600 text-white' : 'bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300'}`;
+    });
+    renderAll();
+  });
+  $('contentSearch').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    renderAll();
+  });
+
+  // Save Content Modal
+  $('btnSaveContent').addEventListener('click', () => {
+    const hook = $('itemHook').value.trim();
+    if (!hook) {
+      showBanner('Isi Hook A (3 detik pertama) terlebih dahulu.');
+      $('itemHook').focus();
+      return;
+    }
+    const existingDone = editingContentIdx !== null && state.contentItems[editingContentIdx] ? state.contentItems[editingContentIdx].done : false;
+    const payload = normItem({
+      date: $('itemDate').value || todayISO(),
+      week: $('itemWeek').value.trim(),
+      pillar: $('itemPillar').value,
+      format: $('itemFormat').value,
+      angle: $('itemAngle').value,
+      funnel: $('itemFunnel').value,
+      audio: $('itemAudio').value,
+      hook,
+      hookAltB: $('itemHookAltB').value.trim(),
+      hookAltC: $('itemHookAltC').value.trim(),
+      note: $('itemNote').value.trim(),
+      targetKPI: $('itemTargetKPI').value.trim(),
+      postTime: $('itemPostTime').value,
+      channels: [...document.querySelectorAll('#itemChannels input:checked')].map(c => c.value),
+      done: existingDone
+    });
+    if (editingContentIdx !== null) {
+      state.contentItems[editingContentIdx] = payload;
+      showBanner('Perubahan konten disimpan.');
+    } else {
+      state.contentItems.unshift(payload);
+      showBanner('Ide konten ditambahkan ke kalender.');
+    }
+    closeModal('contentModal');
+    renderAll();
+  });
+
+  // Hook Ideas Picker inside Content Modal
+  $('btnHookIdeas').addEventListener('click', () => {
+    const hp = $('hookPanel');
+    if (hp.classList.contains('hidden')) {
+      hp.innerHTML = HOOKS.map((h, i) => `
+        <button type="button" data-hook="${i}" class="w-full text-left px-3 py-2 text-xs hover:bg-violet-50 dark:hover:bg-white/5 cursor-pointer">
+          <span class="font-bold text-violet-600 dark:text-violet-400">${esc(h[0])}</span>
+          <div class="text-slate-700 dark:text-slate-300 mt-0.5">${esc(hookFill(h[1]))}</div>
+        </button>
+      `).join('');
+    }
+    hp.classList.toggle('hidden');
+  });
+  $('hookPanel').addEventListener('click', e => {
+    const b = e.target.closest('[data-hook]');
+    if (!b) return;
+    $('itemHook').value = hookFill(HOOKS[Number(b.dataset.hook)][1]);
+    $('hookPanel').classList.add('hidden');
+  });
+
+  // CS & Live Selling
+  $('btnOpenNewCs').addEventListener('click', () => openCsModal(null));
+  $('btnSaveCs').addEventListener('click', () => {
+    const trigger = $('csTrigger').value.trim();
+    const reply = $('csReply').value.trim();
+    if (!trigger || !reply) {
+      showBanner('Lengkapi situasi dan template balasan CS.');
+      return;
+    }
+    const payload = { type: $('csType').value, trigger, reply };
+    if (editingCsIdx !== null) {
+      state.csTemplates[editingCsIdx] = payload;
+      showBanner('Template CS diperbarui.');
+    } else {
+      state.csTemplates.push(payload);
+      showBanner('Template CS tersimpan.');
+    }
+    closeModal('csModal');
+    renderAll();
+  });
+
+  const loadCs = (arr, label) => {
+    const have = new Set(state.csTemplates.map(c => c.type + '|' + c.trigger));
+    const add = arr.filter(c => !have.has(c.type + '|' + c.trigger));
+    state.csTemplates.push(...add.map(c => ({ ...c })));
+    renderAll();
+    showBanner(add.length ? `${add.length} template ${label} dimuat.` : `Preset ${label} sudah ada.`);
+  };
+  $('btnPresetObj').addEventListener('click', () => loadCs(OBJ, 'Objection Handling'));
+  $('btnPresetFu').addEventListener('click', () => loadCs(FU, 'Follow-up'));
+  $('csSearch').addEventListener('input', e => {
+    csSearchQuery = e.target.value;
+    renderAll();
+  });
+
+  $('csListContainer').addEventListener('click', e => {
+    const cp = e.target.closest('[data-copy-cs]');
+    if (cp) {
+      const it = state.csTemplates[Number(cp.dataset.copyCs)];
+      if (it) copyText(it.reply, 'Template balasan CS disalin!');
+      return;
+    }
+    const ed = e.target.closest('[data-edit-cs]');
+    if (ed) {
+      openCsModal(Number(ed.dataset.editCs));
+      return;
+    }
+    const del = e.target.closest('[data-del-cs]');
+    if (del) {
+      state.csTemplates.splice(Number(del.dataset.delCs), 1);
+      renderAll();
+      showBanner('Template CS dihapus.');
+    }
+  });
+
+  $('urgencyList').innerHTML = URGENCY.map((u, i) => `
+    <div class="flex items-start justify-between gap-2.5 p-2.5 rounded-2xl bg-slate-50/80 dark:bg-studio-bgDark border border-slate-200/70 dark:border-studio-borderDark">
+      <span class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${esc(u)}</span>
+      <button type="button" data-urg="${i}" class="shrink-0 text-xs font-bold text-violet-600 dark:text-violet-400 hover:underline cursor-pointer">Salin</button>
+    </div>
+  `).join('');
+  $('urgencyList').addEventListener('click', e => {
+    const b = e.target.closest('[data-urg]');
+    if (b) copyText(URGENCY[Number(b.dataset.urg)], 'Urgency trigger disalin.');
+  });
+
+  $('btnLive').addEventListener('click', () => openPromptDrawer('live'));
+  $('tabPromptStrategy').addEventListener('click', () => openPromptDrawer('strategy'));
+  $('tabPromptLive').addEventListener('click', () => openPromptDrawer('live'));
+  $('btnCopyModalPrompt').addEventListener('click', () => {
+    copyText($('promptModalBody').textContent, 'Prompt berhasil disalin!');
+  });
+
+  // Analytics Period Selector
+  $('analyticsPeriod').addEventListener('change', renderAnalytics);
+
+  // Modal Close Handlers
+  document.querySelectorAll('[data-close-modal]').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+  });
+  ['contentModal', 'csModal', 'promptModal'].forEach(id => {
+    $(id).addEventListener('click', e => {
+      if (e.target === $(id)) closeModal(id);
+    });
+  });
+
+  // Drawer Export & Reset Actions
+  $('btnDrawerWa').addEventListener('click', () => { closeDrawer(); copyWaPackage(); });
+  $('btnBriefWa').addEventListener('click', copyWaPackage);
+  $('btnDrawerCsv').addEventListener('click', () => { closeDrawer(); downloadCsv(); });
+  $('btnDrawerCsvCs').addEventListener('click', () => { closeDrawer(); downloadCsCsv(); });
+  $('btnDrawerPrint').addEventListener('click', () => {
+    closeDrawer();
+    $('printTimestamp').textContent = 'Dicetak pada: ' + new Intl.DateTimeFormat('id-ID', { dateStyle: 'full', timeStyle: 'short' }).format(new Date());
+    setTimeout(() => window.print(), 200);
+  });
+  $('btnDrawerManagePlan').addEventListener('click', () => {
+    closeDrawer();
+    navigateTo('brief');
+  });
+
+
+  // Multi-User Local Auth Handlers
+  $('btnDrawerAccount').addEventListener('click', () => {
+    closeDrawer();
+    openLoginModal();
+  });
+  $('btnCloseLoginModal').addEventListener('click', () => closeModal('loginModal'));
+  $('loginModal').addEventListener('click', e => {
+    if (e.target === $('loginModal')) closeModal('loginModal');
+  });
+  $('tabAuthLogin').addEventListener('click', () => setAuthTabMode('login'));
+  $('tabAuthRegister').addEventListener('click', () => setAuthTabMode('register'));
+
+  $('savedAccountsList').addEventListener('click', e => {
+    const pick = e.target.closest('[data-pick-account]');
+    if (!pick) return;
+    const em = pick.dataset.pickAccount;
+    setAuthTabMode('login');
+    $('authEmail').value = em;
+    $('authPin').value = '';
+    $('authErrorMsg').classList.add('hidden');
+    $('authPin').focus();
+  });
+
+  $('authForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const errEl = $('authErrorMsg');
+    errEl.classList.add('hidden');
+
+    const email = ($('authEmail').value || '').trim().toLowerCase();
+    const pin = ($('authPin').value || '').trim();
+    const displayName = ($('authDisplayName').value || '').trim();
+
+    if (!isValidEmail(email)) {
+      errEl.textContent = 'Format email tidak valid (contoh: nama@bisnis.com).';
+      errEl.classList.remove('hidden');
+      $('authEmail').focus();
+      return;
+    }
+    if (!isValidPin(pin)) {
+      errEl.textContent = 'PIN harus terdiri dari 4 hingga 8 digit angka.';
+      errEl.classList.remove('hidden');
+      $('authPin').focus();
+      return;
+    }
+
+    const usersMap = loadUsersMap();
+    const userId = btoa(unescape(encodeURIComponent(email))).replace(/=+$/, '');
+
+    if (authMode === 'register') {
+      if (usersMap[email]) {
+        errEl.textContent = 'Email sudah terdaftar di perangkat ini. Silakan pilih tab Masuk.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const salt = `${userId}_${Date.now().toString(36)}`;
+      const pinHash = await hashPin(pin, salt);
+      usersMap[email] = {
+        id: userId,
+        email,
+        name: displayName || email.split('@')[0],
+        salt,
+        pinHash,
+        createdAt: new Date().toISOString()
+      };
+      saveUsersMap(usersMap);
+      persistSession({ id: userId, email, name: usersMap[email].name });
+      reloadUserWorkspace();
+      closeModal('loginModal');
+      showBanner(`Akun ${email} dibuat & aktif.`);
+      return;
+    }
+
+    // Login mode
+    const acc = usersMap[email];
+    if (!acc) {
+      errEl.textContent = 'Akun belum terdaftar. Klik "Buat Akun Baru" untuk mendaftar.';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    const candidateHash = await hashPin(pin, acc.salt);
+    if (candidateHash !== acc.pinHash) {
+      errEl.textContent = 'PIN salah. Silakan coba lagi.';
+      errEl.classList.remove('hidden');
+      $('authPin').focus();
+      return;
+    }
+
+    persistSession({ id: acc.id, email: acc.email, name: acc.name });
+    reloadUserWorkspace();
+    closeModal('loginModal');
+    showBanner(`Masuk sebagai ${acc.email}.`);
+  });
+
+  $('btnLogoutAccount').addEventListener('click', () => {
+    const prevEmail = activeSession ? activeSession.email : '';
+    persistSession(null);
+    reloadUserWorkspace();
+    closeModal('loginModal');
+    showBanner(prevEmail ? `Keluar dari ${prevEmail} (kembali ke Mode Tamu).` : 'Sudah keluar ke Mode Tamu.');
+  });
+
+  $('btnSwitchGuest').addEventListener('click', () => {
+    persistSession(null);
+    reloadUserWorkspace();
+    closeModal('loginModal');
+    showBanner('Beralih ke Mode Tamu (data lokal terpisah).');
+  });
+
+  $('btnDrawerReset').addEventListener('click', () => {
+    const b = $('btnDrawerReset');
+    if (!resetArmed) {
+      resetArmed = true;
+      b.textContent = '⚠️ Klik Lagi untuk Konfirmasi';
+      showBanner('Klik Reset sekali lagi dalam 4 detik untuk menghapus semua data.');
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        resetArmed = false;
+        b.textContent = '🗑️ Reset Semua Data';
+      }, 4000);
+      return;
+    }
+    resetArmed = false;
+    b.textContent = '🗑️ Reset Semua Data';
+    try {
+      localStorage.removeItem(stateStorageKey());
+      localStorage.removeItem(geminiStorageKey());
+      if (getSessionUserId() === 'guest') {
+        localStorage.removeItem(STATE_KEY_BASE);
+        localStorage.removeItem(GEMINI_CFG_KEY_BASE);
+        LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
+      }
+    } catch (err) {}
+    state = blank();
+    syncInputs();
+    renderAll();
+    closeDrawer();
+    showBanner('Semua data telah direset.');
+  });
+});
+</script>
+</body>
+</html>
