@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMKM Content & AI Workflow Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <style>
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-block {
+        display: block !important;
+      }
+      .print-card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .main-grid {
+        display: block !important;
+      }
+      .main-grid > section {
+        margin-bottom: 12px !important;
+        break-inside: avoid;
+      }
+    }
+    .print-only-block {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+  <div class="max-w-6xl mx-auto px-4 py-5 sm:px-6 sm:py-8">
+    <!-- Header -->
+    <header class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 mb-5 shadow-sm flex items-start justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 mb-2 no-print">
+          Jalur 4 • AI Agency &amp; Content Operations
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">UMKM Content &amp; AI Workflow Studio</h1>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Kelola Brand Brief klien UMKM, susun kalender konten bulanan, siapkan Quick Replies CS, hasilkan Prompt Gemini Plus otomatis, dan cetak laporan/proposal PDF.
+        </p>
+        <p id="printTimestamp" class="print-only-block text-xs text-slate-700 mt-2"></p>
+      </div>
+
+      <button
+        id="themeToggle"
+        type="button"
+        aria-label="Ganti Mode Gelap atau Terang"
+        class="no-print shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer"
+      >
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel" class="hidden sm:inline">Mode Gelap</span>
+      </button>
+    </header>
+
+    <!-- Action Bar -->
+    <div class="no-print flex flex-wrap items-center gap-2.5 mb-5">
+      <button id="btnGeneratePrompt" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+        Salin Prompt Gemini
+      </button>
+      <button id="btnCopyReport" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-900 dark:bg-slate-200 dark:hover:bg-white text-white dark:text-slate-900 transition cursor-pointer">
+        Salin Paket Klien (WA)
+      </button>
+      <button id="btnPrint" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
+        Cetak / Simpan PDF
+      </button>
+      <button id="btnReset" type="button" class="w-full sm:w-auto sm:ml-auto px-4 py-2.5 rounded-xl text-sm font-medium border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100 transition cursor-pointer">
+        Reset Data
+      </button>
+    </div>
+
+    <!-- Status Banner -->
+    <div id="statusBanner" class="no-print hidden mb-5 px-4 py-2.5 rounded-xl text-sm font-medium border bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-200 dark:border-indigo-800"></div>
+
+    <main class="main-grid grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left Column: Brand Brief & Quick Add (5 cols) -->
+      <section class="no-print lg:col-span-5 space-y-5">
+        <!-- Brand Brief Card -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm space-y-3.5">
+          <h2 class="text-base font-bold pb-2 border-b border-slate-200 dark:border-slate-800">
+            1. Brand Brief Klien UMKM
+          </h2>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="clientName" class="block text-xs font-medium mb-1">Nama Usaha / Brand</label>
+              <input id="clientName" type="text" placeholder="Contoh: Kopi Senja Surabaya" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="businessNiche" class="block text-xs font-medium mb-1">Bidang Usaha</label>
+              <input id="businessNiche" type="text" placeholder="Kuliner / Klinik / Jasa" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="retainerFee" class="block text-xs font-medium mb-1">Nilai Paket / Bulan (Rp)</label>
+              <input id="retainerFee" type="text" inputmode="decimal" placeholder="1500000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="monthlyTargetPosts" class="block text-xs font-medium mb-1">Target Konten / Bulan</label>
+              <input id="monthlyTargetPosts" type="text" inputmode="numeric" value="20" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="mainProduct" class="block text-xs font-medium mb-1">Produk / Layanan Unggulan &amp; Harga</label>
+            <input id="mainProduct" type="text" placeholder="Contoh: Paket Catering Harian mulai Rp25.000/porsi" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div>
+            <label for="targetAudience" class="block text-xs font-medium mb-1">Target Pelanggan &amp; Gaya Bahasa</label>
+            <input id="targetAudience" type="text" placeholder="Contoh: Karyawan kantoran, gaya ramah & praktis" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div>
+            <label for="monthlyGoal" class="block text-xs font-medium mb-1">Fokus Kampanye Bulan Ini</label>
+            <input id="monthlyGoal" type="text" placeholder="Contoh: Naikkan order WhatsApp & langganan mingguan" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Add Content Plan Item -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm space-y-3.5">
+          <h2 class="text-base font-bold pb-2 border-b border-slate-200 dark:border-slate-800">
+            2. Tambah Ide / Jadwal Konten
+          </h2>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="itemWeek" class="block text-xs font-medium mb-1">Minggu / Hari</label>
+              <input id="itemWeek" type="text" value="Minggu 1" placeholder="Minggu 1 / Senin" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="itemPillar" class="block text-xs font-medium mb-1">Pilar Konten</label>
+              <select id="itemPillar" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="Edukasi">Edukasi / Tips</option>
+                <option value="Bukti & Demo">Bukti &amp; Demo</option>
+                <option value="Promo & CTA">Promo &amp; CTA</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="itemHook" class="block text-xs font-medium mb-1">Hook Pembuka (3 Detik Pertama)</label>
+            <input id="itemHook" type="text" placeholder="Contoh: Sering telat makan siang karena antre?" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div>
+            <label for="itemNote" class="block text-xs font-medium mb-1">Inti Konten &amp; Ajakan (CTA)</label>
+            <input id="itemNote" type="text" placeholder="Contoh: Tunjukkan paket siap antar jam 11.30 + CTA klik WA" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <button id="btnAddContent" type="button" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">
+            + Tambahkan ke Kalender Konten
+          </button>
+        </div>
+
+        <!-- Add Quick Reply CS -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm space-y-3.5">
+          <h2 class="text-base font-bold pb-2 border-b border-slate-200 dark:border-slate-800">
+            3. Tambah Bank Balasan Cepat CS
+          </h2>
+
+          <div>
+            <label for="csTrigger" class="block text-xs font-medium mb-1">Situasi / Pertanyaan Pelanggan</label>
+            <input id="csTrigger" type="text" placeholder="Contoh: Tanya daftar harga & ongkir" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div>
+            <label for="csReply" class="block text-xs font-medium mb-1">Template Balasan Siap Kirim</label>
+            <textarea id="csReply" rows="3" placeholder="Tulis balasan ramah, jelas, dan langsung mengarahkan ke order..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <button id="btnAddCs" type="button" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-900 dark:bg-slate-200 dark:hover:bg-white text-white dark:text-slate-900 transition cursor-pointer">
+            + Simpan Template CS
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Client Deliverables & Prompt (7 cols) -->
+      <section class="lg:col-span-7 space-y-5">
+        <!-- Executive Summary & KPI -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <h2 id="outClientTitle" class="text-lg font-bold">Ringkasan Paket Kerja Klien UMKM</h2>
+              <p id="outClientSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Lengkapi Brand Brief di panel kiri untuk menyesuaikan dokumen.</p>
+            </div>
+            <span id="outProgressBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300">
+              0 / 20 Konten
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Nilai Retainer</div>
+              <div id="kpiFee" class="text-base font-bold mt-1">Rp0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70">
+              <div class="text-[11px] text-indigo-800 dark:text-indigo-300">Ide Terjadwal</div>
+              <div id="kpiPlanned" class="text-base font-bold text-indigo-700 dark:text-indigo-300 mt-1">0 item</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="text-[11px] text-emerald-800 dark:text-emerald-300">Selesai / Siap</div>
+              <div id="kpiDone" class="text-base font-bold text-emerald-700 dark:text-emerald-300 mt-1">0 item</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Template CS</div>
+              <div id="kpiCsCount" class="text-base font-bold mt-1">0 skrip</div>
+            </div>
+          </div>
+
+          <!-- Auto-Generated Gemini Master Prompt -->
+          <div class="no-print p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">Prompt Gemini Plus Otomatis (Sesuai Brand Brief)</span>
+              <button id="btnInlineCopyPrompt" type="button" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
+                Salin Prompt
+              </button>
+            </div>
+            <pre id="livePromptBox" class="text-xs whitespace-pre-wrap font-mono text-slate-700 dark:text-slate-300 leading-relaxed max-h-40 overflow-y-auto"></pre>
+          </div>
+        </div>
+
+        <!-- Content Calendar Table -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-200 dark:border-slate-800">
+            <h2 class="text-base font-bold">Kalender &amp; Daftar Produksi Konten</h2>
+            <span class="no-print text-xs text-slate-500">Klik status untuk menandai selesai</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-xs sm:text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
+                <tr>
+                  <th class="text-left px-3 py-2.5">Jadwal</th>
+                  <th class="text-left px-3 py-2.5">Pilar</th>
+                  <th class="text-left px-3 py-2.5">Hook &amp; Rencana Konten</th>
+                  <th class="text-center px-3 py-2.5">Status</th>
+                  <th class="no-print text-right px-3 py-2.5">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="contentTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CS Quick Replies -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm">
+          <h2 class="text-base font-bold mb-3 pb-2 border-b border-slate-200 dark:border-slate-800">
+            SOP &amp; Bank Balasan Cepat Customer Service
+          </h2>
+          <div id="csListContainer" class="space-y-3"></div>
+
+          <!-- Signature Block for PDF Print -->
+          <div class="print-only-block mt-8 pt-4 border-t border-slate-300">
+            <div class="grid grid-cols-2 gap-8 text-xs text-slate-700">
+              <div>
+                <p class="font-semibold mb-12">Disusun Oleh (AI &amp; Content Partner),</p>
+                <p class="border-t border-slate-400 pt-1">( ________________________ )</p>
+              </div>
+              <div>
+                <p class="font-semibold mb-12">Disetujui Oleh (Pemilik Usaha),</p>
+                <p class="border-t border-slate-400 pt-1">( ________________________ )</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const THEME_KEY = 'umkm_agency_theme_v1';
+    const STATE_KEY = 'umkm_agency_state_v1';
+
+    let state = {
+      clientName: '',
+      businessNiche: '',
+      retainerFee: '',
+      monthlyTargetPosts: '20',
+      mainProduct: '',
+      targetAudience: '',
+      monthlyGoal: '',
+      contentItems: [],
+      csTemplates: []
+    };
+
+    function parseDecimal(val) {
+      if (val === null || val === undefined) return 0;
+      const cleaned = String(val).trim().replace(/\s+/g, '').replace(',', '.');
+      if (!cleaned) return 0;
+      const num = Number(cleaned);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function formatRupiah(val) {
+      const safe = Number.isFinite(val) ? val : 0;
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+      }).format(safe);
+    }
+
+    function applyTheme(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function showBanner(msg) {
+      const el = document.getElementById('statusBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__bannerTimer);
+      window.__bannerTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state = {
+            ...state,
+            ...parsed,
+            contentItems: Array.isArray(parsed.contentItems) ? parsed.contentItems : [],
+            csTemplates: Array.isArray(parsed.csTemplates) ? parsed.csTemplates : []
+          };
+        }
+      } catch (e) {}
+    }
+
+    function syncInputsFromState() {
+      document.getElementById('clientName').value = state.clientName || '';
+      document.getElementById('businessNiche').value = state.businessNiche || '';
+      document.getElementById('retainerFee').value = state.retainerFee || '';
+      document.getElementById('monthlyTargetPosts').value = state.monthlyTargetPosts || '20';
+      document.getElementById('mainProduct').value = state.mainProduct || '';
+      document.getElementById('targetAudience').value = state.targetAudience || '';
+      document.getElementById('monthlyGoal').value = state.monthlyGoal || '';
+    }
+
+    function buildGeminiPrompt() {
+      const name = state.clientName.trim() || '[Nama Usaha UMKM]';
+      const niche = state.businessNiche.trim() || '[Bidang Usaha]';
+      const product = state.mainProduct.trim() || '[Produk/Layanan Utama & Harga]';
+      const audience = state.targetAudience.trim() || '[Target Pelanggan & Gaya Bahasa]';
+      const goal = state.monthlyGoal.trim() || '[Fokus Kampanye Bulan Ini]';
+      const target = Math.max(1, Math.round(parseDecimal(state.monthlyTargetPosts) || 20));
+
+      return [
+        `Bertindaklah sebagai Content Strategist & AI Workflow Specialist untuk UMKM Indonesia.`,
+        `Susun paket konten & balasan CS untuk klien berikut:`,
+        `- Nama Usaha: ${name} (${niche})`,
+        `- Produk Unggulan: ${product}`,
+        `- Target Pelanggan & Gaya Bahasa: ${audience}`,
+        `- Fokus Bulan Ini: ${goal}`,
+        `- Target Jumlah Konten: ${target} konten`,
+        ``,
+        `Buatkan:`,
+        `1. Kalender ${target} ide konten (bagi ke 3 pilar: Edukasi, Bukti & Demo, Promo & CTA) lengkap dengan Hook 3 detik pertama, garis besar isi, dan CTA.`,
+        `2. 6 Template Balasan Cepat CS WhatsApp (tanya harga, lokasi/ongkir, cara pesan, ketersediaan, dan follow-up).`,
+        `3. Format ringkas siap salin untuk direkam menggunakan HP.`
+      ].join('\n');
+    }
+
+    function renderAll() {
+      const clientTitle = state.clientName.trim()
+        ? `Paket Kerja Bulanan: ${state.clientName.trim()}`
+        : 'Ringkasan Paket Kerja Klien UMKM';
+      const subParts = [state.businessNiche.trim(), state.mainProduct.trim(), state.monthlyGoal.trim()].filter(Boolean);
+      document.getElementById('outClientTitle').textContent = clientTitle;
+      document.getElementById('outClientSubtitle').textContent = subParts.length
+        ? subParts.join(' • ')
+        : 'Lengkapi Brand Brief di panel kiri untuk menyesuaikan dokumen.';
+
+      const targetPosts = Math.max(1, Math.round(parseDecimal(state.monthlyTargetPosts) || 20));
+      const doneCount = state.contentItems.filter(i => i.done).length;
+      const feeVal = Math.max(0, parseDecimal(state.retainerFee));
+
+      document.getElementById('outProgressBadge').textContent = `${doneCount} / ${targetPosts} Selesai`;
+      document.getElementById('kpiFee').textContent = formatRupiah(feeVal);
+      document.getElementById('kpiPlanned').textContent = `${state.contentItems.length} item`;
+      document.getElementById('kpiDone').textContent = `${doneCount} item`;
+      document.getElementById('kpiCsCount').textContent = `${state.csTemplates.length} skrip`;
+
+      document.getElementById('livePromptBox').textContent = buildGeminiPrompt();
+
+      // Render Content Table
+      const tbody = document.getElementById('contentTableBody');
+      tbody.innerHTML = '';
+      if (state.contentItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-3 py-4 text-center text-xs text-slate-500">Belum ada jadwal konten. Tambahkan ide konten dari form di sebelah kiri.</td></tr>`;
+      } else {
+        state.contentItems.forEach((item, idx) => {
+          const tr = document.createElement('tr');
+          const pillarBadge = item.pillar === 'Edukasi'
+            ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
+            : item.pillar === 'Bukti & Demo'
+              ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+              : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
+
+          tr.innerHTML = `
+            <td class="px-3 py-2.5 font-medium whitespace-nowrap">${item.week}</td>
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${pillarBadge}">${item.pillar}</span>
+            </td>
+            <td class="px-3 py-2.5">
+              <div class="font-semibold">${item.hook}</div>
+              ${item.note ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item.note}</div>` : ''}
+            </td>
+            <td class="px-3 py-2.5 text-center whitespace-nowrap">
+              <button type="button" data-toggle-idx="${idx}" class="text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer ${item.done ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}">
+                ${item.done ? '✓ Siap' : 'Draf'}
+              </button>
+            </td>
+            <td class="no-print px-3 py-2.5 text-right whitespace-nowrap">
+              <button type="button" data-del-content="${idx}" class="text-xs text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">Hapus</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Render CS Quick Replies
+      const csContainer = document.getElementById('csListContainer');
+      csContainer.innerHTML = '';
+      if (state.csTemplates.length === 0) {
+        csContainer.innerHTML = `<p class="text-xs text-slate-500">Belum ada template balasan cepat CS. Tambahkan dari panel kiri agar siap disalin tim klien.</p>`;
+      } else {
+        state.csTemplates.forEach((cs, idx) => {
+          const card = document.createElement('div');
+          card.className = 'p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="text-xs sm:text-sm font-bold">${cs.trigger}</div>
+              <div class="no-print flex items-center gap-2 shrink-0">
+                <button type="button" data-copy-cs="${idx}" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">Salin</button>
+                <button type="button" data-del-cs="${idx}" class="text-xs text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">Hapus</button>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 whitespace-pre-line">${cs.reply}</p>
+          `;
+          csContainer.appendChild(card);
+        });
+      }
+
+      saveState();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      let savedTheme = 'light';
+      try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+      applyTheme(savedTheme);
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+      });
+
+      loadState();
+      syncInputsFromState();
+      renderAll();
+
+      const briefFields = ['clientName', 'businessNiche', 'retainerFee', 'monthlyTargetPosts', 'mainProduct', 'targetAudience', 'monthlyGoal'];
+      briefFields.forEach(id => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          state[id] = e.target.value;
+          renderAll();
+        });
+      });
+
+      document.getElementById('btnAddContent').addEventListener('click', () => {
+        const week = document.getElementById('itemWeek').value.trim() || 'Jadwal';
+        const pillar = document.getElementById('itemPillar').value;
+        const hook = document.getElementById('itemHook').value.trim();
+        const note = document.getElementById('itemNote').value.trim();
+        if (!hook) {
+          showBanner('Isi hook pembuka konten terlebih dahulu.');
+          return;
+        }
+        state.contentItems.push({ week, pillar, hook, note, done: false });
+        document.getElementById('itemHook').value = '';
+        document.getElementById('itemNote').value = '';
+        renderAll();
+        showBanner('Ide konten ditambahkan ke kalender.');
+      });
+
+      document.getElementById('btnAddCs').addEventListener('click', () => {
+        const trigger = document.getElementById('csTrigger').value.trim();
+        const reply = document.getElementById('csReply').value.trim();
+        if (!trigger || !reply) {
+          showBanner('Lengkapi pertanyaan pelanggan dan template balasan CS.');
+          return;
+        }
+        state.csTemplates.push({ trigger, reply });
+        document.getElementById('csTrigger').value = '';
+        document.getElementById('csReply').value = '';
+        renderAll();
+        showBanner('Template balasan cepat CS tersimpan.');
+      });
+
+      document.getElementById('contentTableBody').addEventListener('click', (e) => {
+        const toggleIdx = e.target.getAttribute('data-toggle-idx');
+        if (toggleIdx !== null) {
+          const i = Number(toggleIdx);
+          if (state.contentItems[i]) {
+            state.contentItems[i].done = !state.contentItems[i].done;
+            renderAll();
+          }
+          return;
+        }
+        const delIdx = e.target.getAttribute('data-del-content');
+        if (delIdx !== null) {
+          state.contentItems.splice(Number(delIdx), 1);
+          renderAll();
+          showBanner('Item konten dihapus.');
+        }
+      });
+
+      document.getElementById('csListContainer').addEventListener('click', async (e) => {
+        const copyIdx = e.target.getAttribute('data-copy-cs');
+        if (copyIdx !== null) {
+          const item = state.csTemplates[Number(copyIdx)];
+          if (item) {
+            try {
+              await navigator.clipboard.writeText(item.reply);
+              showBanner('Template balasan CS disalin.');
+            } catch (err) {
+              showBanner('Gagal menyalin otomatis.');
+            }
+          }
+          return;
+        }
+        const delIdx = e.target.getAttribute('data-del-cs');
+        if (delIdx !== null) {
+          state.csTemplates.splice(Number(delIdx), 1);
+          renderAll();
+          showBanner('Template CS dihapus.');
+        }
+      });
+
+      async function copyPromptHandler() {
+        try {
+          await navigator.clipboard.writeText(buildGeminiPrompt());
+          showBanner('Prompt Gemini Plus disalin! Siap ditempel ke Gemini.');
+        } catch (e) {
+          showBanner('Gagal menyalin prompt otomatis.');
+        }
+      }
+
+      document.getElementById('btnGeneratePrompt').addEventListener('click', copyPromptHandler);
+      document.getElementById('btnInlineCopyPrompt').addEventListener('click', copyPromptHandler);
+
+      document.getElementById('btnCopyReport').addEventListener('click', async () => {
+        const name = state.clientName.trim() || 'Klien UMKM';
+        const contentLines = state.contentItems.map((c, idx) => `${idx + 1}. [${c.week} - ${c.pillar}] ${c.hook}${c.note ? ` (${c.note})` : ''}`);
+        const csLines = state.csTemplates.map((cs, idx) => `${idx + 1}. *${cs.trigger}*: ${cs.reply}`);
+        const text = [
+          `*PAKET KONTEN & AI WORKFLOW — ${name.toUpperCase()}*`,
+          `Produk Utama: ${state.mainProduct || '-'}`,
+          `Fokus Bulan Ini: ${state.monthlyGoal || '-'}`,
+          ``,
+          `*Kalender Konten (${state.contentItems.length} item):*`,
+          ...(contentLines.length ? contentLines : ['-']),
+          ``,
+          `*Bank Balasan Cepat CS (${state.csTemplates.length} skrip):*`,
+          ...(csLines.length ? csLines : ['-'])
+        ].join('\n');
+
+        try {
+          await navigator.clipboard.writeText(text);
+          showBanner('Ringkasan paket klien disalin untuk WhatsApp.');
+        } catch (e) {
+          showBanner('Gagal menyalin ringkasan.');
+        }
+      });
+
+      document.getElementById('btnPrint').addEventListener('click', () => {
+        const formattedDate = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full', timeStyle: 'short' }).format(new Date());
+        document.getElementById('printTimestamp').textContent = `Dicetak pada: ${formattedDate}`;
+        window.print();
+      });
+
+      document.getElementById('btnReset').addEventListener('click', () => {
+        if (!window.confirm('Hapus semua data klien, kalender konten, dan template CS?')) return;
+        try { localStorage.removeItem(STATE_KEY); } catch (e) {}
+        state = {
+          clientName: '',
+          businessNiche: '',
+          retainerFee: '',
+          monthlyTargetPosts: '20',
+          mainProduct: '',
+          targetAudience: '',
+          monthlyGoal: '',
+          contentItems: [],
+          csTemplates: []
+        };
+        syncInputsFromState();
+        renderAll();
+        showBanner('Semua data telah direset.');
+      });
+    });
+  </script>
+</body>
+</html>
