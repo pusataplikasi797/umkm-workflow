@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Studio UMKM AI — Content Ops &amp; Revenue Workflow</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+      }
+    }
+  }
+};
+</script>
+<style type="text/tailwindcss">
+@layer components {
+  .card { @apply bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm; }
+  .inp { @apply w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition; }
+  .lbl { @apply block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer select-none active:scale-[0.99]; }
+  .btn-primary { @apply btn bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm; }
+  .btn-secondary { @apply btn border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200; }
+  .chip { @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer select-none; }
+  .nav-tab { @apply flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer select-none; }
+}
+</style>
+<style>
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  html, body { background: #fff !important; color: #0f172a !important; font-size: 10pt !important; padding-bottom: 0 !important; }
+  .no-print { display: none !important; }
+  .print-only-block { display: block !important; }
+  .print-section { display: block !important; }
+  .card { background: #fff !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; break-inside: avoid; }
+  tr { break-inside: avoid; }
+  #funnelBar { display: none !important; }
+  #funnelLegend { font-weight: 600; }
+}
+.print-only-block { display: none; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+</style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased pb-24 lg:pb-10">
+
+<!-- Top App Bar -->
+<header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-base shrink-0 shadow-sm">
+        ✦
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Studio UMKM AI</h1>
+          <span class="no-print hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Content Ops v4</span>
+        </div>
+        <p id="headerClientSub" class="text-xs text-slate-500 dark:text-slate-400 truncate">Belum ada klien aktif • Pilih preset atau isi Brand Brief</p>
+      </div>
+    </div>
+
+    <!-- Desktop Primary Actions -->
+    <div class="no-print flex items-center gap-2 shrink-0">
+      <button id="btnOpenPromptTop" type="button" class="btn-primary !py-2 !px-3.5 !text-xs sm:!text-sm">
+        <span>✨</span>
+        <span>Prompt Gemini</span>
+      </button>
+      <button id="btnCopyReport" type="button" class="btn-secondary hidden md:inline-flex !py-2 !px-3 !text-xs">
+        <span>📋</span><span>Paket WA</span>
+      </button>
+      <div class="relative">
+        <button id="btnExportMenu" type="button" aria-haspopup="true" aria-expanded="false" class="btn-secondary !py-2 !px-3 !text-xs">
+          <span>Ekspor</span><span>▾</span>
+        </button>
+        <div id="exportDropdown" class="hidden absolute right-0 mt-2 w-52 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-lg py-1.5 z-40">
+          <button id="btnCopyReportDrop" type="button" class="w-full text-left px-3.5 py-2 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2">📋 Salin Paket Klien (WA)</button>
+          <button id="btnCsv" type="button" class="w-full text-left px-3.5 py-2 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2">📊 Download CSV Kalender</button>
+          <button id="btnCsvCs" type="button" class="w-full text-left px-3.5 py-2 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2">💬 Download CSV Template CS</button>
+          <button id="btnPrint" type="button" class="w-full text-left px-3.5 py-2 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2">🖨️ Cetak / Simpan PDF</button>
+          <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
+          <button id="btnReset" type="button" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-2">🗑️ Reset Semua Data</button>
+        </div>
+      </div>
+      <button id="themeToggle" type="button" aria-label="Ganti tema tampilan" class="btn-secondary !p-2" title="Ganti Tema">
+        <span id="themeIcon" class="text-base leading-none">🌙</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Print Header -->
+<div class="print-only-block max-w-7xl mx-auto px-6 pt-4 pb-2 border-b border-slate-300">
+  <h1 id="printTitle" class="text-xl font-bold">Paket Kerja Bulanan Klien UMKM</h1>
+  <p id="printSub" class="text-xs text-slate-600 mt-0.5"></p>
+  <p id="printTimestamp" class="text-[11px] text-slate-500 mt-1"></p>
+</div>
+
+<!-- Toast / Live Status Banner -->
+<div id="statusBanner" role="status" aria-live="polite" class="no-print fixed bottom-20 lg:bottom-6 right-4 left-4 sm:left-auto sm:max-w-md z-50 hidden px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium shadow-lg border bg-slate-900 text-white border-slate-700 dark:bg-indigo-950 dark:text-indigo-100 dark:border-indigo-700"></div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5">
+
+  <!-- Quick Niche Preset Strip -->
+  <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl px-4 py-2.5 shadow-sm">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Mulai Cepat Preset:</span>
+      <button type="button" data-preset="fnb" class="chip bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800">🍜 Kuliner</button>
+      <button type="button" data-preset="clinic" class="chip bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200/80 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800">✨ Klinik</button>
+      <button type="button" data-preset="service" class="chip bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800">🛠️ Jasa / Retail</button>
+    </div>
+    <!-- Desktop Segmented Workspace Tabs -->
+    <nav aria-label="Navigasi Ruang Kerja" class="hidden lg:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
+      <button type="button" data-view="workspace" class="nav-tab bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm">📅 Kalender &amp; Ringkasan</button>
+      <button type="button" data-view="brief" class="nav-tab text-slate-600 dark:text-slate-300 hover:text-slate-900">🏢 Brand Brief</button>
+      <button type="button" data-view="cs" class="nav-tab text-slate-600 dark:text-slate-300 hover:text-slate-900">💬 Bank CS &amp; Live</button>
+    </nav>
+  </div>
+
+  <!-- Main Grid Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- LEFT SIDEBAR (Desktop: Always visible Brand Brief & Quick Tools; Mobile: Shown on 'brief' tab) -->
+    <aside id="view-brief" class="view-panel no-print hidden lg:block lg:col-span-4 space-y-5">
+      <div class="card space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div>
+            <h2 class="text-base font-bold">Brand Brief Klien</h2>
+            <p class="text-xs text-slate-500">Otomatis tersimpan &amp; masuk ke Prompt AI</p>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Auto-save</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" for="clientName">Nama Usaha / Brand</label>
+            <input id="clientName" class="inp" placeholder="Kopi Senja Surabaya">
+          </div>
+          <div>
+            <label class="lbl" for="businessNiche">Bidang Usaha</label>
+            <input id="businessNiche" class="inp" placeholder="Kuliner / Klinik / Jasa">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" for="retainerFee">Retainer / Bulan</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">Rp</span>
+              <input id="retainerFee" inputmode="numeric" class="inp !pl-8" placeholder="1.500.000">
+            </div>
+          </div>
+          <div>
+            <label class="lbl" for="monthlyTargetPosts">Target Konten</label>
+            <input id="monthlyTargetPosts" inputmode="numeric" class="inp" value="20">
+          </div>
+        </div>
+
+        <div>
+          <label class="lbl" for="mainProduct">Produk Unggulan &amp; Harga</label>
+          <input id="mainProduct" class="inp" placeholder="Paket Catering mulai Rp25.000/porsi">
+        </div>
+
+        <div>
+          <label class="lbl" for="targetAudience">Target Pelanggan, Pain Point &amp; Tone</label>
+          <input id="targetAudience" class="inp" placeholder="Karyawan kantoran, takut telat/mahal, santai">
+        </div>
+
+        <div>
+          <label class="lbl" for="conversionChannel">Kanal Utama &amp; Alur Konversi</label>
+          <input id="conversionChannel" class="inp" placeholder="TikTok &amp; IG -&gt; WA -&gt; Order">
+        </div>
+
+        <div>
+          <label class="lbl" for="monthlyGoal">Fokus Kampanye &amp; Angle Tren</label>
+          <input id="monthlyGoal" class="inp" placeholder="Naikkan order WA + POV &amp; BTS">
+        </div>
+
+        <details class="group pt-1">
+          <summary class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none flex items-center justify-between py-1">
+            <span>+ Tambah Swipe File / Link Referensi</span>
+            <span class="group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <div class="pt-2">
+            <textarea id="swipeFile" rows="3" class="inp text-xs" placeholder="Tempel link konten viral kompetitor (satu link per baris)"></textarea>
+          </div>
+        </details>
+      </div>
+
+      <!-- Quick CS Preview Card on Desktop Sidebar -->
+      <div class="card hidden lg:block space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold">Balasan Cepat CS</h3>
+          <button type="button" data-view="cs" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">Kelola Semua →</button>
+        </div>
+        <div id="sidebarCsQuick" class="space-y-2"></div>
+      </div>
+    </aside>
+
+    <!-- RIGHT / MAIN CONTENT COLUMN -->
+    <main class="lg:col-span-8 space-y-5">
+
+      <!-- VIEW 1: WORKSPACE (KPIs, Funnel, Content Calendar) -->
+      <section id="view-workspace" class="view-panel print-section space-y-5">
+
+        <!-- KPI Summary Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="card !p-3.5">
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Nilai Retainer</div>
+            <div id="kpiFee" class="text-base sm:text-lg font-bold mt-1 truncate">Rp0</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Paket bulanan</div>
+          </div>
+          <div class="card !p-3.5">
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Ide Terjadwal</div>
+            <div id="kpiPlanned" class="text-base sm:text-lg font-bold mt-1 text-indigo-600 dark:text-indigo-400">0 item</div>
+            <div id="kpiTargetNote" class="text-[11px] text-slate-400 mt-0.5">Target 20 konten</div>
+          </div>
+          <div class="card !p-3.5">
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Selesai / Siap</div>
+            <div id="kpiDone" class="text-base sm:text-lg font-bold mt-1 text-emerald-600 dark:text-emerald-400">0 item</div>
+            <div id="kpiDonePct" class="text-[11px] text-emerald-600/80 dark:text-emerald-400/80 mt-0.5">0% progres</div>
+          </div>
+          <div class="card !p-3.5">
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Bank Skrip CS</div>
+            <div id="kpiCsCount" class="text-base sm:text-lg font-bold mt-1">0 skrip</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Siap salin WA/DM</div>
+          </div>
+        </div>
+
+        <!-- Funnel Distribution Card -->
+        <div id="funnelBox" class="card !p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div>
+              <h2 class="text-sm font-bold">Distribusi Funnel Konten</h2>
+              <p class="text-[11px] text-slate-500">Rasio ideal: TOFU 40% • MOFU 35% • BOFU 25%</p>
+            </div>
+            <div id="funnelLegend" class="text-xs font-medium text-slate-600 dark:text-slate-300"></div>
+          </div>
+          <div id="funnelBar" class="flex h-3.5 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800"></div>
+          <div id="funnelWarn" class="hidden mt-2.5 text-xs px-3 py-2 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800"></div>
+        </div>
+
+        <!-- Content Calendar Card -->
+        <div class="card space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3.5">
+            <div>
+              <h2 class="text-base font-bold">Kalender &amp; Produksi Konten</h2>
+              <p class="text-xs text-slate-500">Klik status untuk menandai siap tayang, atau klik Edit untuk merevisi.</p>
+            </div>
+            <button id="btnOpenNewContent" type="button" class="no-print btn-primary !py-2 !px-3.5 !text-xs sm:!text-sm">
+              <span>＋</span><span>Tambah Konten</span>
+            </button>
+          </div>
+
+          <!-- Search & Filter Bar -->
+          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="funnelFilters">
+              <button type="button" data-filter="ALL" class="chip bg-indigo-600 text-white">Semua</button>
+              <button type="button" data-filter="TOFU" class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">TOFU</button>
+              <button type="button" data-filter="MOFU" class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">MOFU</button>
+              <button type="button" data-filter="BOFU" class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">BOFU</button>
+              <button type="button" data-filter="READY" class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">✓ Siap</button>
+              <button type="button" data-filter="DRAFT" class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Draf</button>
+            </div>
+            <div class="relative sm:w-56">
+              <input id="contentSearch" type="search" class="inp !py-1.5 !pl-8 !text-xs" placeholder="Cari hook, angle, jadwal...">
+              <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">🔍</span>
+            </div>
+          </div>
+
+          <!-- Desktop Table View (hidden on mobile unless printing) -->
+          <div class="hidden md:block print:block overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-800/70 text-xs font-semibold text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th class="text-left px-3.5 py-2.5">Jadwal &amp; Format</th>
+                  <th class="text-left px-3.5 py-2.5">Funnel &amp; Angle</th>
+                  <th class="text-left px-3.5 py-2.5">Hook Utama &amp; Arahan</th>
+                  <th class="text-center px-3.5 py-2.5">Status</th>
+                  <th class="no-print text-right px-3.5 py-2.5">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="contentTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Card List View -->
+          <div id="contentMobileList" class="md:hidden print:hidden space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: CS BANK, URGENCY & LIVE SELLING -->
+      <section id="view-cs" class="view-panel print-section hidden lg:block space-y-5">
+
+        <div class="card space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3.5">
+            <div>
+              <h2 class="text-base font-bold">SOP &amp; Bank Balasan Cepat CS</h2>
+              <p class="text-xs text-slate-500">Satu ketuk salin untuk WhatsApp &amp; DM. Klik Edit untuk menyesuaikan nada bahasa.</p>
+            </div>
+            <div class="no-print flex flex-wrap items-center gap-2">
+              <button id="btnOpenNewCs" type="button" class="btn-primary !py-2 !px-3.5 !text-xs">＋ Tambah Skrip CS</button>
+            </div>
+          </div>
+
+          <!-- CS Preset Loaders & Filter -->
+          <div class="no-print flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnPresetObj" type="button" class="chip bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">+ 6 Objection Handling</button>
+              <button id="btnPresetFu" type="button" class="chip bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">+ Follow-up (H+0 s/d H+7)</button>
+            </div>
+            <input id="csSearch" type="search" class="inp !py-1.5 !text-xs sm:w-52" placeholder="Cari situasi / balasan...">
+          </div>
+
+          <div id="csListContainer" class="space-y-4"></div>
+
+          <!-- Print Signature Area -->
+          <div class="print-only-block mt-8 pt-4 border-t border-slate-300">
+            <div class="grid grid-cols-2 gap-8 text-xs">
+              <div>
+                <p class="font-semibold mb-12">Disusun Oleh (AI &amp; Content Partner),</p>
+                <p class="border-t border-slate-400 pt-1">( ________________________ )</p>
+              </div>
+              <div>
+                <p class="font-semibold mb-12">Disetujui Oleh (Pemilik Usaha),</p>
+                <p class="border-t border-slate-400 pt-1">( ________________________ )</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Selling & Urgency Triggers Grid -->
+        <div class="no-print grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Live Selling Module -->
+          <div class="card space-y-3.5">
+            <div class="border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <h3 class="text-sm font-bold flex items-center gap-1.5"><span>🔴</span><span>Live Selling Script Generator</span></h3>
+              <p class="text-xs text-slate-500">Susun alur host TikTok / Shopee Live terstruktur.</p>
+            </div>
+            <div>
+              <label class="lbl" for="liveProduct">Produk Utama Live</label>
+              <input id="liveProduct" class="inp" placeholder="Rice Bowl Ayam Teriyaki">
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="lbl" for="livePromo">Promo Live</label>
+                <input id="livePromo" class="inp" placeholder="Beli 2 gratis ongkir">
+              </div>
+              <div>
+                <label class="lbl" for="liveDuration">Durasi</label>
+                <input id="liveDuration" class="inp" value="60 min">
+              </div>
+            </div>
+            <button id="btnLive" type="button" class="btn w-full bg-rose-600 hover:bg-rose-700 text-white !text-xs">Buat &amp; Buka Prompt Live Script</button>
+          </div>
+
+          <!-- Urgency Triggers Bank -->
+          <div class="card space-y-3">
+            <div class="border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <h3 class="text-sm font-bold">⚡ Urgency Triggers (Jujur &amp; Realistis)</h3>
+              <p class="text-xs text-slate-500">Klik salin lalu sesuaikan angka/tanggal nyata klien.</p>
+            </div>
+            <div id="urgencyList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAVIGATION BAR -->
+<nav aria-label="Navigasi Bawah" class="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-2 py-1.5">
+  <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+    <button type="button" data-view="workspace" class="mob-nav flex flex-col items-center justify-center py-1.5 rounded-xl text-indigo-600 dark:text-indigo-400 font-semibold">
+      <span class="text-base leading-none">📅</span>
+      <span class="text-[11px] mt-1">Kalender</span>
+    </button>
+    <button type="button" data-view="brief" class="mob-nav flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium">
+      <span class="text-base leading-none">🏢</span>
+      <span class="text-[11px] mt-1">Brief</span>
+    </button>
+    <button type="button" id="btnMobPrompt" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-700 dark:text-slate-200 font-semibold">
+      <span class="w-7 h-7 -mt-2 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm shadow">✨</span>
+      <span class="text-[11px] mt-0.5 text-indigo-600 dark:text-indigo-400">Prompt</span>
+    </button>
+    <button type="button" data-view="cs" class="mob-nav flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium">
+      <span class="text-base leading-none">💬</span>
+      <span class="text-[11px] mt-1">CS &amp; Live</span>
+    </button>
+  </div>
+</nav>
+
+<!-- MODAL 1: ADD / EDIT CONTENT ITEM -->
+<div id="contentModal" role="dialog" aria-modal="true" aria-labelledby="contentModalTitle" class="no-print hidden fixed inset-0 z-50 items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
+  <div class="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-t-3xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 shrink-0">
+      <h3 id="contentModalTitle" class="text-base font-bold">Tambah Ide Konten</h3>
+      <button type="button" data-close-modal="contentModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer" aria-label="Tutup">✕</button>
+    </div>
+
+    <div class="p-5 overflow-y-auto space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="lbl" for="itemWeek">Minggu / Hari Tayang</label>
+          <input id="itemWeek" class="inp" value="Minggu 1">
+        </div>
+        <div>
+          <label class="lbl" for="itemPillar">Pilar Konten</label>
+          <select id="itemPillar" class="inp">
+            <option>Hook &amp; Masalah</option>
+            <option>Proses &amp; BTS</option>
+            <option>Bukti &amp; UGC</option>
+            <option>Promo &amp; CTA</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="lbl" for="itemFunnel">Tahap Funnel</label>
+          <select id="itemFunnel" class="inp">
+            <option>TOFU - Awareness</option>
+            <option>MOFU - Consideration</option>
+            <option>BOFU - Conversion</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="itemFormat">Format Utama</label>
+          <select id="itemFormat" class="inp">
+            <option>Short Video (TikTok/Reels)</option>
+            <option>Carousel / Foto</option>
+            <option>WA Status / Story</option>
+            <option>Live / Katalog</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="itemAngle">Angle Tren</label>
+          <select id="itemAngle" class="inp"></select>
+        </div>
+      </div>
+
+      <!-- Hook A + Hook Generator -->
+      <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <label class="lbl !mb-0" for="itemHook">Hook A — 3 Detik Pertama *</label>
+          <button id="btnHookIdeas" type="button" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">💡 Pilih Ide Hook</button>
+        </div>
+        <input id="itemHook" class="inp" placeholder="Jam 12 siang baru cari makan? Auto zonk antre.">
+        <div id="hookPanel" class="hidden max-h-44 overflow-y-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 divide-y divide-slate-100 dark:divide-slate-800"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="lbl text-[11px]" for="itemHookAltB">Hook B (Alternatif Pain/Curiosity)</label>
+            <input id="itemHookAltB" class="inp !text-xs" placeholder="Opsional untuk A/B test">
+          </div>
+          <div>
+            <label class="lbl text-[11px]" for="itemHookAltC">Hook C (Alternatif Bukti/Angka)</label>
+            <input id="itemHookAltC" class="inp !text-xs" placeholder="Opsional untuk A/B test">
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label class="lbl" for="itemNote">Shot List HP, Teks Layar &amp; CTA</label>
+        <textarea id="itemNote" rows="2" class="inp" placeholder="Shot packing + teks 'Ready 11.30' + CTA DM 'MAU'"></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="lbl" for="itemAudio">Tipe Audio / Sound</label>
+          <select id="itemAudio" class="inp">
+            <option>Trending Sound (naik chart)</option>
+            <option>Original Audio / Voiceover</option>
+            <option>Trending Comedic / Meme Audio</option>
+            <option>Aesthetic / ASMR / Calm</option>
+            <option>No Sound (text overlay only)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="itemAudioName">Nama Sound (opsional)</label>
+          <input id="itemAudioName" class="inp" placeholder="Judul sound jika sudah ditentukan">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="lbl" for="itemPostTime">Jam Posting</label>
+          <select id="itemPostTime" class="inp">
+            <option>07:00–09:00 (Morning)</option>
+            <option>11:30–13:00 (Lunch)</option>
+            <option>16:00–18:00 (Commute)</option>
+            <option>19:00–22:00 (Prime Time)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="itemMoment">Seasonal Moment</label>
+          <select id="itemMoment" class="inp">
+            <option>Tidak ada</option>
+            <option>Ramadan / Lebaran</option>
+            <option>Harbolnas (11.11 / 12.12)</option>
+            <option>Tahun Baru</option>
+            <option>Back to School</option>
+            <option>Payday (tgl 25-akhir bulan)</option>
+            <option>Weekend Family</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="itemTargetKPI">Target KPI</label>
+          <input id="itemTargetKPI" class="inp" placeholder="10k views / 30 DM">
+        </div>
+      </div>
+
+      <!-- Accessible Touch-Friendly Channel Checkboxes & Batching -->
+      <div class="space-y-2.5 pt-1">
+        <span class="lbl !mb-1">Distribusi Kanal (Cross-posting)</span>
+        <div id="itemChannels" class="flex flex-wrap gap-2">
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer"><input type="checkbox" value="TikTok" checked class="rounded text-indigo-600"> TikTok</label>
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer"><input type="checkbox" value="IG Reels" checked class="rounded text-indigo-600"> IG Reels</label>
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer"><input type="checkbox" value="YT Shorts" checked class="rounded text-indigo-600"> YT Shorts</label>
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer"><input type="checkbox" value="WA Status" checked class="rounded text-indigo-600"> WA Status</label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <label class="inline-flex items-center gap-2 py-1.5 text-xs font-medium cursor-pointer">
+            <input type="checkbox" id="itemBatch" class="rounded text-indigo-600">
+            <span>Bisa di-batch syuting dengan konten #</span>
+          </label>
+          <input id="itemBatchRef" inputmode="numeric" class="inp !w-20 !py-1.5 !text-xs" placeholder="No.">
+        </div>
+      </div>
+    </div>
+
+    <div class="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2.5 shrink-0">
+      <button type="button" data-close-modal="contentModal" class="btn-secondary">Batal</button>
+      <button id="btnSaveContent" type="button" class="btn-primary">Simpan Konten</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: ADD / EDIT CS TEMPLATE -->
+<div id="csModal" role="dialog" aria-modal="true" aria-labelledby="csModalTitle" class="no-print hidden fixed inset-0 z-50 items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
+  <div class="w-full max-w-lg rounded-t-3xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+      <h3 id="csModalTitle" class="text-base font-bold">Tambah Template CS</h3>
+      <button type="button" data-close-modal="csModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer" aria-label="Tutup">✕</button>
+    </div>
+    <div class="p-5 space-y-4">
+      <div>
+        <label class="lbl" for="csType">Kategori Balasan</label>
+        <select id="csType" class="inp"></select>
+      </div>
+      <div>
+        <label class="lbl" for="csTrigger">Situasi / Keberatan Pelanggan *</label>
+        <input id="csTrigger" class="inp" placeholder="Bilang harga kemahalan / tanya ongkir">
+      </div>
+      <div>
+        <label class="lbl" for="csReply">Template Balasan &amp; Arah Closing *</label>
+        <textarea id="csReply" rows="4" class="inp" placeholder="Jawaban empatik + 1 langkah mudah untuk order..."></textarea>
+      </div>
+    </div>
+    <div class="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2.5">
+      <button type="button" data-close-modal="csModal" class="btn-secondary">Batal</button>
+      <button id="btnSaveCs" type="button" class="btn-primary">Simpan Template</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: PROMPT DRAWER / PREVIEW MODAL -->
+<div id="promptModal" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle" class="no-print hidden fixed inset-0 z-50 items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
+  <div class="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-t-3xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 shrink-0">
+      <div>
+        <h3 id="promptModalTitle" class="text-base font-bold">✨ Prompt AI Siap Pakai</h3>
+        <p id="promptModalSub" class="text-xs text-slate-500">Otomatis dirakit dari Brand Brief &amp; kalender konten aktif.</p>
+      </div>
+      <button type="button" data-close-modal="promptModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer" aria-label="Tutup">✕</button>
+    </div>
+    <div class="px-5 pt-3 flex items-center gap-2 shrink-0">
+      <button type="button" id="tabPromptStrategy" class="chip bg-indigo-600 text-white">Strategi &amp; Kalender</button>
+      <button type="button" id="tabPromptLive" class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Skrip Live Selling</button>
+    </div>
+    <div class="p-5 overflow-y-auto">
+      <pre id="promptModalBody" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-mono whitespace-pre-wrap text-slate-700 dark:text-slate-300 leading-relaxed"></pre>
+    </div>
+    <div class="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+      <span class="text-xs text-slate-500 hidden sm:inline">Tempel langsung ke Gemini / ChatGPT</span>
+      <div class="flex items-center gap-2 ml-auto">
+        <button type="button" data-close-modal="promptModal" class="btn-secondary">Tutup</button>
+        <button type="button" id="btnCopyModalPrompt" class="btn-primary">📋 Salin Prompt</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 4: PRESET CONFIRMATION -->
+<div id="presetModal" role="dialog" aria-modal="true" aria-labelledby="presetModalTitle" class="no-print hidden fixed inset-0 z-50 items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+  <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-5 shadow-2xl">
+    <h3 id="presetModalTitle" class="text-base font-bold mb-1"></h3>
+    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4">Data klien kamu sudah terisi. Pilih cara menerapkan preset ini:</p>
+    <div class="space-y-2">
+      <button type="button" data-pm="append" class="btn w-full bg-emerald-600 hover:bg-emerald-700 text-white">Tambah ke Data Sekarang</button>
+      <button type="button" data-pm="replace" class="btn w-full bg-rose-600 hover:bg-rose-700 text-white">Ganti Semua Data</button>
+      <button type="button" id="pmCancel" data-pm="cancel" class="btn-secondary w-full">Batal</button>
+    </div>
+    <p class="text-[11px] text-slate-500 mt-3">"Tambah" mempertahankan Brand Brief &amp; hanya menambah item yang belum ada.</p>
+  </div>
+</div>
+
+<script>
+const THEME_KEY = 'umkm_agency_theme_v1';
+const STATE_KEY = 'umkm_agency_state_v4';
+const LEGACY_KEYS = ['umkm_agency_state_v3', 'umkm_agency_state_v2'];
+
+const ANGLES = [
+  'POV / Relatable', 'Before - After', 'Salah Kaprah / Mitos', 'Aksi Cepat / List',
+  'GRWM / Day in the Life', 'Storytime / Narrative Hook', 'Things I Wish I Knew',
+  'Red Flags / Green Flags', 'Expectation vs Reality', 'Silent Vlog / ASMR',
+  'Text Overlay Storytelling', 'Founder / Origin Story', 'Customer Reaction / UGC',
+  'Meme-jacking', 'Tier List / Ranking', 'Photo Dump Carousel'
+];
+const CS_TYPES = ['Objection Handling', 'Follow-up Sequence', 'Closing / Urgency', 'Info Dasar (ongkir/jam/lokasi)'];
+const CHANNELS = ['TikTok', 'IG Reels', 'YT Shorts', 'WA Status'];
+const FUNNELS = [
+  ['TOFU', 'TOFU - Awareness', 40, 'bg-sky-500', 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-800'],
+  ['MOFU', 'MOFU - Consideration', 35, 'bg-amber-500', 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800'],
+  ['BOFU', 'BOFU - Conversion', 25, 'bg-emerald-500', 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800']
+];
+const BRIEF = ['clientName', 'businessNiche', 'retainerFee', 'monthlyTargetPosts', 'mainProduct', 'targetAudience', 'conversionChannel', 'monthlyGoal', 'swipeFile', 'liveProduct', 'livePromo', 'liveDuration'];
+
+const OBJ = [
+  ['"Nanti dulu ya kak"', 'Siap kak, boleh tau kira-kira ditunda karena apa? Biar aku bantu carikan solusi/paket yang paling pas buat kakak 🙏'],
+  ['"Mahal ya"', 'Aku paham kak. Sebenarnya kalau dihitung per porsi/sekali pakai cuma Rp X, dan ini udah include [value]. Mau aku bantu pilihkan paket yang paling hemat buat kakak?'],
+  ['"Pikir-pikir dulu"', 'Boleh kak, santai. Sambil dipikir, aku info dulu ya: slot untuk [tanggal] tersisa 3. Kalau kakak mau amankan slot dulu, DP-nya cuma Rp X dan bisa refund.'],
+  ['"Tanya-tanya aja dulu"', 'Boleh banget kak! Nanya dulu itu bagus supaya nggak nyesel. Kakak paling butuh info bagian apa? Aku jelasin pelan-pelan.'],
+  ['"Ongkir mahal"', 'Iya kak, aku ngerti. 2 tips: (1) kalau order di atas Rp X ongkir kita subsidi, (2) area kakak masuk jadwal kirim hari [X] jadi bisa gabung. Mau aku cek alamatnya?'],
+  ['"Aku cari yang lain dulu"', 'Siap kak! Kalau nanti ketemu yang lebih cocok, kabarin ya. Kalau ternyata balik ke kita, aku bantu prioritas slotnya 🤝']
+].map(([trigger, reply]) => ({ type: CS_TYPES[0], trigger, reply }));
+
+const FU = [
+  ['H+0 — Setelah chat pertama', 'Terima kasih sudah chat kak 🙏 Ini ringkasan info & harga yang tadi kita bahas: [ringkasan]. Kalau ada yang mau ditanya, aku siap bantu ya.'],
+  ['H+1 — Cek ringan', 'Halo kak, aku cuma mau pastiin infonya kemarin sudah jelas ya. Ada bagian yang masih bikin ragu? Aku bantu jelasin 😊'],
+  ['H+3 — Bukti sosial', 'Kak, kemarin ada pelanggan yang baru order [produk] dan hasilnya [testimoni singkat]. Mau aku kirim contoh lengkapnya?'],
+  ['H+7 — Penawaran terakhir', 'Kak, slot/promo minggu ini ditutup [tanggal]. Kalau masih berminat, aku amankan dulu ya. Kalau belum cocok, tidak apa-apa, kabari kapan pun 🙏']
+].map(([trigger, reply]) => ({ type: CS_TYPES[1], trigger, reply }));
+
+const mk = (week, pillar, format, angle, funnel, hook, note, done, extra) => ({ week, pillar, format, angle, funnel, hook, note, done, ...(extra || {}) });
+const P = (clientName, businessNiche, retainerFee, mainProduct, targetAudience, conversionChannel, monthlyGoal, contentItems, csTemplates) => ({
+  clientName, businessNiche, retainerFee, monthlyTargetPosts: '20', mainProduct, targetAudience, conversionChannel, monthlyGoal, swipeFile: '', contentItems, csTemplates
+});
+
+const NICHE_PRESETS = {
+  fnb: {
+    label: 'Kuliner / F&B',
+    ...P('Dapur Rasa Nusantara', 'Kuliner & Rice Bowl Harian', '1750000', 'Rice Bowl & Paket Makan Siang mulai Rp22.000 (langganan mingguan)', 'Pekerja kantoran & mahasiswa, kehabisan waktu makan siang, gaya santai', 'TikTok & IG Reels -> WhatsApp Order -> Delivery & Langganan', 'Dorong repeat order lewat POV makan siang & proses masak segar', [
+      mk('Minggu 1 • Senin', 'Hook & Masalah', 'Short Video (TikTok/Reels)', 'POV / Relatable', 'TOFU - Awareness', 'POV: Jam 12.15 baru keluar kantor, antre panjang, saldo menipis.', 'Ekspresi lelah → bowl hangat siap antar + teks "Ready 11.30" + CTA WA di bio.', true, { audio: 'Trending Comedic / Meme Audio', hookAltB: 'Kenapa makan siang kantor selalu zonk?', hookAltC: '200+ porsi terkirim minggu ini', targetKPI: '10k views / 30 DM', postTime: '11:30–13:00 (Lunch)' }),
+      mk('Minggu 2 • Jumat', 'Bukti & UGC', 'Carousel / Foto', 'Customer Reaction / UGC', 'MOFU - Consideration', 'Kenapa 1 tim kantor langganan 4 minggu berturut-turut?', 'Slide chat order rutin + promo paket tim + CTA DM "LANGGANAN".', false, { postTime: '16:00–18:00 (Commute)', moment: 'Payday (tgl 25-akhir bulan)' }),
+      mk('Minggu 3 • Selasa', 'Promo & CTA', 'WA Status / Story', 'Aksi Cepat / List', 'BOFU - Conversion', 'Slot antar jam 11.30 tersisa 12 porsi terakhir.', 'Foto porsi siap kirim + balas WA untuk lock slot.', false, { audio: 'No Sound (text overlay only)', channels: ['WA Status'] })
+    ], [
+      { type: CS_TYPES[3], trigger: 'Tanya menu, harga & ongkir', reply: 'Halo Kak! Menu mulai Rp22.000/porsi (lauk utama + sayur). Ongkir menyesuaikan jarak.\n\nBoleh share kecamatan antarnya Kak?' },
+      { type: CS_TYPES[0], trigger: 'Harga agak mahal', reply: 'Wajar Kak kalau dihitung dulu. Bahan segar harian & porsi bikin kenyang sampai sore. Mau coba 1 porsi dulu?' }
+    ])
+  },
+  clinic: {
+    label: 'Klinik / Kecantikan',
+    ...P('Klinik Glow & Sehat', 'Klinik Estetika & Perawatan Kulit', '2500000', 'Facial, Skin Booster & Konsultasi Dokter mulai Rp149.000', 'Dewasa muda, khawatir kulit kusam/jerawat atau takut sakit, ramah & edukatif', 'IG Reels & TikTok -> DM/WA Reservasi -> Kunjungan', 'Bangun kepercayaan lewat edukasi mitos & before-after realistis', [
+      mk('Minggu 1 • Selasa', 'Hook & Masalah', 'Short Video (TikTok/Reels)', 'Salah Kaprah / Mitos', 'TOFU - Awareness', 'Sering gonta-ganti skincare justru bikin skin barrier rewel?', 'Bicara ke kamera + teks "Stop coba-coba sendiri" + CTA DM "KONSUL".', true, { audio: 'Original Audio / Voiceover', hookAltB: '3 kesalahan skincare yang bikin jerawat balik', targetKPI: '8k views / 20 DM' }),
+      mk('Minggu 1 • Kamis', 'Proses & BTS', 'Short Video (TikTok/Reels)', 'Silent Vlog / ASMR', 'MOFU - Consideration', 'Pertama kali facial tapi parno sakit—ternyata setenang ini.', 'Ruang bersih, alat steril, langkah lembut + CTA booking.', false, { audio: 'Aesthetic / ASMR / Calm', postTime: '19:00–22:00 (Prime Time)' }),
+      mk('Minggu 3 • Rabu', 'Promo & CTA', 'WA Status / Story', 'Aksi Cepat / List', 'BOFU - Conversion', 'Kuota promo minggu ini sisa 5 slot sore.', 'Highlight manfaat + balas WA "BOOKING".', false, { channels: ['WA Status', 'IG Reels'] })
+    ], [
+      { type: CS_TYPES[3], trigger: 'Tanya harga & kulit sensitif', reply: 'Halo Kak! Treatment dasar mulai Rp149.000, kulit dicek dulu supaya aman termasuk kulit sensitif.\n\nKeluhan utama Kakak apa (jerawat, kusam, bekas)?' },
+      { type: CS_TYPES[0], trigger: 'Takut sakit / hasil tidak sesuai', reply: 'Tenang Kak, wajar. Kami jelaskan estimasi hasil realistis sejak awal. Mau konsultasi ringan dulu? Hari apa yang luang?' }
+    ])
+  },
+  service: {
+    label: 'Jasa / Retail',
+    ...P('Ruang Rapi Home & Tech', 'Jasa Perawatan Rumah / Servis', '1500000', 'Paket Layanan mulai Rp95.000 (garansi & respon cepat)', 'Keluarga muda & pemilik rumah/toko, tak mau biaya tersembunyi, jelas & solutif', 'TikTok, IG & Google Maps -> WhatsApp -> Jadwal Kunjungan', 'Tingkatkan kepercayaan lewat bukti kerja & transparansi biaya', [
+      mk('Minggu 1 • Senin', 'Hook & Masalah', 'Short Video (TikTok/Reels)', 'Red Flags / Green Flags', 'TOFU - Awareness', 'Tanda kecil yang sering diabaikan lalu bikin biaya jauh lebih besar.', 'Close-up masalah + penjelasan 15 detik + CTA kirim foto via WA.', true, { audio: 'Trending Sound (naik chart)', targetKPI: '10k views / 15 DM' }),
+      mk('Minggu 1 • Kamis', 'Proses & BTS', 'Short Video (TikTok/Reels)', 'Before - After', 'MOFU - Consideration', 'Sebelum vs sesudah ditangani: rapi, terukur, dicek ulang.', 'Transisi sebelum-sesudah + poin garansi + CTA tanya estimasi.', false, {}),
+      mk('Minggu 3 • Selasa', 'Promo & CTA', 'WA Status / Story', 'Aksi Cepat / List', 'BOFU - Conversion', 'Jadwal minggu ini mulai penuh—amankan slot sebelum akhir pekan.', 'Info paket hemat + balas WA "SLOT" + area.', false, { channels: ['WA Status'] })
+    ], [
+      { type: CS_TYPES[0], trigger: 'Tanya estimasi sebelum lihat kondisi', reply: 'Halo Kak! Layanan mulai Rp95.000, estimasi pastinya menyesuaikan kondisi supaya tak ada biaya membengkak.\n\nBoleh kirim foto/video singkatnya?' },
+      { type: CS_TYPES[2], trigger: 'Minta jadwal kunjungan cepat', reply: 'Bisa Kak. Kirim nama, area, dan jadwal yang diinginkan—admin cek tim tercepat. Slot minggu ini terbatas ya.' }
+    ])
+  }
+};
+
+const HOOKS = [
+  ['Curiosity gap', 'Ada 1 kesalahan di {niche} yang bikin 90% orang rugi—dan kamu mungkin salah satunya.'],
+  ['Angka spesifik', '3 alasan kenapa pelanggan {brand} balik lagi minggu depan.'],
+  ['Kontroversi halus', 'Unpopular opinion: {produk} yang murah belum tentu hemat.'],
+  ['Relatable pain', 'Capek {pain}? Kamu nggak sendirian.'],
+  ['POV', 'POV: kamu akhirnya nemu {niche} yang nggak bikin kantong bolong.'],
+  ['Salah kaprah', 'Katanya {niche} itu ribet. Coba lihat ini dulu.'],
+  ['Before - After', 'Sebelum pakai {brand} vs sesudah—bedanya kerasa banget.'],
+  ['Social proof', '{angka} orang sudah coba. Ini yang mereka bilang.'],
+  ['Larangan', 'Jangan beli/order {produk} sebelum nonton ini.'],
+  ['Urgensi jujur', 'Slot minggu ini tinggal sedikit, ini cara amankan tempatmu.']
+];
+
+const URGENCY = [
+  'Sisa 3 slot untuk minggu ini, setelah itu buka lagi tanggal [X].',
+  'Harga naik besok jam 00.00, hari ini masih Rp X.',
+  'Promo ini berlaku sampai [tanggal] atau selama stok [X] porsi masih ada.',
+  'Pre-order ditutup Jumat jam 15.00, kirim Sabtu.',
+  'Bonus [item] hanya untuk 10 order pertama hari ini.',
+  'Slot jam sore tinggal 2, jam pagi sudah penuh.',
+  'Batch produksi berikutnya baru [tanggal], amankan sekarang kalau mau cepat.',
+  'Gratis ongkir khusus order sebelum jam [X] hari ini.',
+  'Kuota konsultasi/survei gratis bulan ini tersisa [X].',
+  'Paket hemat ini hanya sampai akhir bulan, setelah itu kembali ke harga normal.'
+];
+
+const blank = () => ({
+  clientName: '', businessNiche: '', retainerFee: '', monthlyTargetPosts: '20',
+  mainProduct: '', targetAudience: '', conversionChannel: '', monthlyGoal: '',
+  swipeFile: '', liveProduct: '', livePromo: '', liveDuration: '60 min',
+  contentItems: [], csTemplates: []
+});
+
+let state = blank();
+let activeView = 'workspace';
+let activeFunnelFilter = 'ALL';
+let searchQuery = '';
+let csSearchQuery = '';
+let editingContentIdx = null;
+let editingCsIdx = null;
+let pendingPreset = null;
+let activePromptMode = 'strategy';
+let resetArmed = false;
+let resetTimer = null;
+let lastTriggerEl = null;
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const digitsOnly = v => String(v ?? '').replace(/\D+/g, '');
+const num = v => { const d = digitsOnly(v); return d ? Number(d) : 0; };
+const formatThousands = v => { const d = digitsOnly(v); return d ? Number(d).toLocaleString('id-ID') : ''; };
+const rp = v => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number.isFinite(v) ? v : 0);
+const targetN = () => Math.max(1, Math.round(num(state.monthlyTargetPosts) || 20));
+
+function normItem(i) {
+  i = i || {};
+  return {
+    week: i.week || 'Minggu 1',
+    pillar: i.pillar || 'Hook & Masalah',
+    format: i.format || 'Short Video (TikTok/Reels)',
+    angle: i.angle || 'POV / Relatable',
+    funnel: i.funnel || 'TOFU - Awareness',
+    audio: i.audio || 'Original Audio / Voiceover',
+    audioName: i.audioName || '',
+    hook: i.hook || '',
+    hookAltB: i.hookAltB || '',
+    hookAltC: i.hookAltC || '',
+    note: i.note || '',
+    targetKPI: i.targetKPI || '',
+    postTime: i.postTime || '',
+    moment: i.moment || 'Tidak ada',
+    channels: Array.isArray(i.channels) ? i.channels : CHANNELS.slice(),
+    batch: !!i.batch,
+    batchRef: String(i.batchRef || ''),
+    done: !!i.done
+  };
+}
+
+const normCs = c => ({
+  type: CS_TYPES.includes(c && c.type) ? c.type : CS_TYPES[0],
+  trigger: (c && c.trigger) || '',
+  reply: (c && c.reply) || ''
+});
+
+function normState(p) {
+  const s = { ...blank(), ...(p && typeof p === 'object' ? p : {}) };
+  BRIEF.forEach(k => { if (typeof s[k] !== 'string') s[k] = s[k] == null ? '' : String(s[k]); });
+  s.contentItems = (Array.isArray(s.contentItems) ? s.contentItems : []).map(normItem);
+  s.csTemplates = (Array.isArray(s.csTemplates) ? s.csTemplates : []).map(normCs);
+  return s;
+}
+
+function migrateState() {
+  try {
+    let raw = localStorage.getItem(STATE_KEY);
+    if (!raw) {
+      for (const k of LEGACY_KEYS) {
+        raw = localStorage.getItem(k);
+        if (raw) break;
+      }
+    }
+    if (!raw) return;
+    state = normState(JSON.parse(raw));
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  } catch (e) {
+    state = blank();
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function showBanner(msg) {
+  const el = $('statusBanner');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(window.__bt);
+  window.__bt = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+function applyTheme(mode) {
+  const d = mode === 'dark';
+  document.documentElement.classList.toggle('dark', d);
+  $('themeIcon').textContent = d ? '☀️' : '🌙';
+  try { localStorage.setItem(THEME_KEY, d ? 'dark' : 'light'); } catch (e) {}
+}
+
+function syncInputs() {
+  BRIEF.forEach(k => {
+    if (k === 'retainerFee') {
+      $(k).value = formatThousands(state[k]);
+    } else {
+      $(k).value = state[k] || (k === 'monthlyTargetPosts' ? '20' : k === 'liveDuration' ? '60 min' : '');
+    }
+  });
+}
+
+function setActiveView(view) {
+  activeView = view;
+  const isDesktop = window.innerWidth >= 1024;
+  document.querySelectorAll('.view-panel').forEach(panel => {
+    const panelName = panel.id.replace('view-', '');
+    if (isDesktop) {
+      // On desktop: sidebar (brief) is always visible; main area switches between workspace and cs
+      if (panelName === 'brief') {
+        panel.classList.remove('hidden');
+      } else {
+        panel.classList.toggle('hidden', panelName !== (view === 'brief' ? 'workspace' : view));
+      }
+    } else {
+      panel.classList.toggle('hidden', panelName !== view);
+    }
+  });
+
+  // Update desktop tabs
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    const active = btn.dataset.view === view;
+    btn.classList.toggle('bg-white', active);
+    btn.classList.toggle('dark:bg-slate-900', active);
+    btn.classList.toggle('text-indigo-600', active);
+    btn.classList.toggle('dark:text-indigo-400', active);
+    btn.classList.toggle('shadow-sm', active);
+    btn.classList.toggle('text-slate-600', !active);
+    btn.classList.toggle('dark:text-slate-300', !active);
+  });
+
+  // Update mobile bottom bar
+  document.querySelectorAll('.mob-nav').forEach(btn => {
+    const active = btn.dataset.view === view;
+    btn.classList.toggle('text-indigo-600', active);
+    btn.classList.toggle('dark:text-indigo-400', active);
+    btn.classList.toggle('font-semibold', active);
+    btn.classList.toggle('text-slate-500', !active);
+    btn.classList.toggle('dark:text-slate-400', !active);
+  });
+}
+
+function openModal(id, triggerEl) {
+  lastTriggerEl = triggerEl || document.activeElement;
+  const m = $(id);
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+  const focusable = m.querySelectorAll('button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+  if (focusable.length) focusable[0].focus();
+}
+
+function closeModal(id) {
+  const m = $(id);
+  if (!m) return;
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+  document.body.style.overflow = '';
+  if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') lastTriggerEl.focus();
+}
+
+// Focus Trap for active modals
+document.addEventListener('keydown', e => {
+  const openModals = ['contentModal', 'csModal', 'promptModal', 'presetModal'].filter(id => !$(id).classList.contains('hidden'));
+  if (!openModals.length) return;
+  const topId = openModals[openModals.length - 1];
+  if (e.key === 'Escape') {
+    closeModal(topId);
+    return;
+  }
+  if (e.key === 'Tab') {
+    const focusable = [...$(topId).querySelectorAll('button, input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+function disarmReset() {
+  resetArmed = false;
+  clearTimeout(resetTimer);
+  const b = $('btnReset');
+  if (b) b.textContent = '🗑️ Reset Semua Data';
+}
+
+function stateIsEmpty() {
+  const defs = { monthlyTargetPosts: '20', liveDuration: '60 min' };
+  return BRIEF.every(k => {
+    const v = String(state[k] || '').trim();
+    return !v || v === defs[k];
+  }) && !state.contentItems.length && !state.csTemplates.length;
+}
+
+function applyPreset(key, mode = 'replace') {
+  const p = NICHE_PRESETS[key];
+  if (!p) return;
+  disarmReset();
+  if (mode === 'append') {
+    const norm = v => String(v || '').trim().toLowerCase();
+    const hooks = new Set(state.contentItems.map(i => norm(i.hook)));
+    const cs = new Set(state.csTemplates.map(c => norm(c.type) + '|' + norm(c.trigger)));
+    const ni = p.contentItems.filter(i => !hooks.has(norm(i.hook))).map(i => normItem({ ...i }));
+    const nc = p.csTemplates.map(normCs).filter(c => !cs.has(norm(c.type) + '|' + norm(c.trigger)));
+    state.contentItems.push(...ni);
+    state.csTemplates.push(...nc);
+    renderAll();
+    showBanner(`+${ni.length} konten & +${nc.length} CS dari "${p.label}" ditambahkan.`);
+    return;
+  }
+  state = normState({ ...p, contentItems: p.contentItems.map(i => ({ ...i })), csTemplates: p.csTemplates.map(c => ({ ...c })) });
+  syncInputs();
+  renderAll();
+  showBanner(`Preset "${p.label}" diterapkan.`);
+}
+
+function openPresetModal(key, trigger) {
+  const p = NICHE_PRESETS[key];
+  if (!p) return;
+  if (stateIsEmpty()) {
+    applyPreset(key, 'replace');
+    return;
+  }
+  pendingPreset = key;
+  $('presetModalTitle').textContent = `Preset: ${p.label}`;
+  openModal('presetModal', trigger);
+}
+
+async function copyText(t, ok, fail) {
+  try {
+    await navigator.clipboard.writeText(t);
+    showBanner(ok);
+  } catch (e) {
+    showBanner(fail || 'Gagal menyalin otomatis.');
+  }
+}
+
+function buildGeminiPrompt() {
+  const v = (k, d) => (state[k] || '').trim() || d;
+  const T = targetN();
+  const swipe = (state.swipeFile || '').split('\n').map(s => s.trim()).filter(Boolean);
+  const used = state.contentItems.map(i => `${i.angle} / ${i.funnel.split(' ')[0]}`);
+  return [
+    `Bertindaklah sebagai Performance Content Strategist & Short-Form Video Producer untuk UMKM Indonesia.`,
+    `Hindari bahasa iklan kaku. Gunakan gaya natural, tajam di 3 detik pertama, berorientasi retensi dan konversi nyata.`,
+    ``,
+    `BRIEF KLIEN:`,
+    `- Brand / Usaha: ${v('clientName', '[Nama Usaha UMKM]')} (${v('businessNiche', '[Bidang Usaha]')})`,
+    `- Produk Unggulan & Harga: ${v('mainProduct', '[Produk/Layanan & Harga]')}`,
+    `- Audiens, Pain Point & Tone: ${v('targetAudience', '[Target Pelanggan, Pain Point & Gaya Bahasa]')}`,
+    `- Kanal & Alur Konversi: ${v('conversionChannel', '[Kanal & Alur Konversi]')}`,
+    `- Fokus & Angle Tren Bulan Ini: ${v('monthlyGoal', '[Fokus Kampanye]')}`,
+    `- Target Jumlah Konten: ${T} konten`,
+    swipe.length ? `- Referensi / Swipe File (pelajari pola hook & format, jangan menjiplak):\n${swipe.map(s => '  • ' + s).join('\n')}` : null,
+    used.length ? `- Konten yang sudah ada (hindari duplikasi): ${used.slice(0, 12).join('; ')}` : null,
+    ``,
+    `HASIL YANG DIMINTA:`,
+    `1. Kalender ${T} ide konten dengan distribusi funnel TOFU 40% / MOFU 35% / BOFU 25%, memakai variasi angle (POV, Before-After, Mitos, List, GRWM, Storytime, Red/Green Flags, Expectation vs Reality, Meme-jacking, Tier List, dll) di pilar Hook & Masalah, Proses & BTS, Bukti & UGC, Promo & CTA.`,
+    `   Untuk setiap ide sertakan: (a) Hook 3 detik + teks layar, (b) 2 hook alternatif (A/B), (c) shot list HP, (d) poin narasi santai, (e) CTA spesifik, (f) tag funnel,`,
+    `   (g) rekomendasi trending audio/sound yang relevan, (h) 3-tier hashtag: 3 broad, 5 niche, 3 hyperlocal (kota/brand), (i) jam posting optimal, (j) target KPI.`,
+    `2. Tandai 3 konten dengan potensi viral tertinggi + alasannya.`,
+    `3. 6 skrip balasan cepat CS WhatsApp/DM (harga, keberatan harga/ongkir, lokasi/jam, ketersediaan/PO, cara order, follow-up) dengan pendekatan empatik + closing halus.`,
+    `4. 1 skrip follow-up WA (H+1, H+3, H+7) untuk nurture lead.`,
+    `5. 1 script Live TikTok/Shopee Live (opening, hook produk, push penawaran, closing) untuk soft-selling produk unggulan.`,
+    `6. Format rapi, padat, siap pakai tim produksi & CS.`
+  ].filter(x => x !== null).join('\n');
+}
+
+function buildLiveScriptPrompt() {
+  const g = (k, d) => (state[k] || '').trim() || d;
+  const dur = g('liveDuration', '60 min');
+  return [
+    `Bertindaklah sebagai Host Live Selling TikTok/Shopee Live profesional untuk UMKM Indonesia. Gaya santai, akrab, tidak memaksa, tetap mengarah ke closing.`,
+    ``,
+    `BRIEF:`,
+    `- Brand: ${g('clientName', '[Nama Usaha]')} (${g('businessNiche', '[Bidang Usaha]')})`,
+    `- Produk utama live: ${g('liveProduct', g('mainProduct', '[Produk]'))}`,
+    `- Promo / penawaran: ${g('livePromo', '[Promo khusus live]')}`,
+    `- Durasi live: ${dur}`,
+    `- Audiens & tone: ${g('targetAudience', '[Audiens, pain point & tone]')}`,
+    `- Alur konversi: ${g('conversionChannel', '[Kanal & konversi]')}`,
+    ``,
+    `HASIL YANG DIMINTA (dalam bentuk skrip yang bisa dibaca langsung oleh host):`,
+    `1. Opening 2 menit: sapaan, hook penahan penonton, janji manfaat live, dan ajakan follow/share.`,
+    `2. 3 sesi product push (bagi durasi ${dur} secara proporsional). Tiap sesi: demo/cerita produk, 1 pain point yang diselesaikan, bukti/testimoni, penawaran, dan CTA langkah order.`,
+    `3. Urgency trigger yang jujur (stok/slot/waktu nyata) untuk dipakai di tiap sesi, plus 5 contoh kalimat.`,
+    `4. Interaksi komentar: 8 balasan cepat untuk pertanyaan umum (harga, ongkir, cara order, ketersediaan, keberatan harga).`,
+    `5. Closing CTA 2 menit: rekap penawaran, hitung mundur, ajakan order, dan ucapan terima kasih.`,
+    `6. Jadwal ringkas per menit dan daftar properti/persiapan sebelum live.`
+  ].join('\n');
+}
+
+function openPromptDrawer(mode = 'strategy', trigger) {
+  activePromptMode = mode;
+  const isLive = mode === 'live';
+  $('tabPromptStrategy').className = `chip ${!isLive ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
+  $('tabPromptLive').className = `chip ${isLive ? 'bg-rose-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
+  $('promptModalBody').textContent = isLive ? buildLiveScriptPrompt() : buildGeminiPrompt();
+  openModal('promptModal', trigger);
+}
+
+const funnelDef = f => FUNNELS.find(x => x[1] === f) || FUNNELS[0];
+
+function renderFunnel() {
+  const items = state.contentItems, n = items.length;
+  const counts = FUNNELS.map(f => items.filter(i => i.funnel === f[1]).length);
+  if (!n) {
+    $('funnelBar').innerHTML = `<div class="w-full bg-slate-200 dark:bg-slate-800"></div>`;
+    $('funnelLegend').textContent = 'Belum ada data konten';
+    $('funnelWarn').classList.add('hidden');
+    return;
+  }
+  const pct = counts.map(c => Math.round(c / n * 100));
+  $('funnelBar').innerHTML = FUNNELS.map((f, i) => counts[i]
+    ? `<div class="${f[3]} transition-all duration-300" style="width:${counts[i] / n * 100}%" title="${f[0]}: ${pct[i]}%"></div>`
+    : ''
+  ).join('');
+  $('funnelLegend').innerHTML = FUNNELS.map((f, i) => `<span class="inline-flex items-center gap-1.5 mr-3"><span class="w-2 h-2 rounded-full ${f[3]}"></span>${f[0]} <strong>${pct[i]}%</strong> (${counts[i]})</span>`).join('');
+  const off = n >= 5 ? FUNNELS.map((f, i) => Math.abs(pct[i] - f[2]) > 15 ? `${f[0]} ${pct[i]}% (ideal ${f[2]}%)` : null).filter(Boolean) : [];
+  const w = $('funnelWarn');
+  w.classList.toggle('hidden', !off.length);
+  if (off.length) w.textContent = '⚠️ Distribusi funnel belum seimbang: ' + off.join(', ');
+}
+
+function getFilteredContent() {
+  const q = searchQuery.trim().toLowerCase();
+  return state.contentItems
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ item }) => {
+      if (activeFunnelFilter === 'TOFU' && !item.funnel.startsWith('TOFU')) return false;
+      if (activeFunnelFilter === 'MOFU' && !item.funnel.startsWith('MOFU')) return false;
+      if (activeFunnelFilter === 'BOFU' && !item.funnel.startsWith('BOFU')) return false;
+      if (activeFunnelFilter === 'READY' && !item.done) return false;
+      if (activeFunnelFilter === 'DRAFT' && item.done) return false;
+      if (!q) return true;
+      const hay = [item.week, item.pillar, item.format, item.angle, item.hook, item.note, item.channels.join(' ')].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+}
+
+function renderAll() {
+  const s = state;
+  const client = s.clientName.trim();
+  const subParts = [s.businessNiche, s.mainProduct, s.conversionChannel].map(x => x.trim()).filter(Boolean);
+  $('headerClientSub').textContent = client
+    ? `${client}${subParts.length ? ' • ' + subParts.join(' • ') : ''}`
+    : (subParts.length ? subParts.join(' • ') : 'Belum ada klien aktif • Pilih preset atau isi Brand Brief');
+
+  $('printTitle').textContent = client ? `Paket Kerja Bulanan: ${client}` : 'Paket Kerja Bulanan Klien UMKM';
+  $('printSub').textContent = subParts.join(' • ');
+
+  const T = targetN();
+  const done = s.contentItems.filter(i => i.done).length;
+  const fee = rp(Math.max(0, num(s.retainerFee)));
+
+  $('kpiFee').textContent = fee;
+  $('kpiPlanned').textContent = `${s.contentItems.length} item`;
+  $('kpiTargetNote').textContent = `Target ${T} konten`;
+  $('kpiDone').textContent = `${done} item`;
+  $('kpiDonePct').textContent = `${Math.round(done / T * 100)}% dari target`;
+  $('kpiCsCount').textContent = `${s.csTemplates.length} skrip`;
+
+  renderFunnel();
+
+  const rows = getFilteredContent();
+  const tb = $('contentTableBody');
+  const ml = $('contentMobileList');
+
+  if (!s.contentItems.length) {
+    const emptyHtml = `
+      <div class="py-10 px-4 text-center">
+        <div class="text-2xl mb-2">📅</div>
+        <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">Kalender konten masih kosong</h3>
+        <p class="text-xs text-slate-500 max-w-sm mx-auto mt-1 mb-4">Mulai dengan memuat contoh preset niche di atas, atau tambahkan ide konten pertamamu.</p>
+        <button type="button" onclick="openContentModal()" class="btn-primary !py-2 !px-4 !text-xs">＋ Buat Ide Pertama</button>
+      </div>`;
+    tb.innerHTML = `<tr><td colspan="5">${emptyHtml}</td></tr>`;
+    ml.innerHTML = emptyHtml;
+  } else if (!rows.length) {
+    const noMatch = `<div class="py-8 text-center text-xs text-slate-500">Tidak ada konten yang cocok dengan filter atau pencarian saat ini.</div>`;
+    tb.innerHTML = `<tr><td colspan="5">${noMatch}</td></tr>`;
+    ml.innerHTML = noMatch;
+  } else {
+    // Desktop Table Rows (Clean & Scannable)
+    tb.innerHTML = rows.map(({ item: it, idx }) => {
+      const f = funnelDef(it.funnel);
+      const activeChannels = it.channels.length ? it.channels.join(', ') : '-';
+      return `
+        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+          <td class="px-3.5 py-3 align-top">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">${esc(it.week)}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${esc(it.format)}</div>
+            <div class="text-[11px] text-slate-400 mt-1">${esc(activeChannels)}${it.postTime ? ' • ' + esc(it.postTime.split(' ')[0]) : ''}</div>
+          </td>
+          <td class="px-3.5 py-3 align-top">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border ${f[4]}">${esc(f[0])}</span>
+            <div class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-1.5">${esc(it.angle)}</div>
+            <div class="text-[11px] text-slate-400">${esc(it.pillar)}</div>
+          </td>
+          <td class="px-3.5 py-3 align-top max-w-md">
+            <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">${esc(it.hook)}</div>
+            ${it.note ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${esc(it.note)}</p>` : ''}
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[11px] text-slate-400">
+              <span>🎵 ${esc(it.audioName || it.audio)}</span>
+              ${it.targetKPI ? `<span>🎯 ${esc(it.targetKPI)}</span>` : ''}
+              ${it.batch ? `<span class="text-amber-600 dark:text-amber-400 font-medium">🔁 Batch${it.batchRef ? ' #' + esc(it.batchRef) : ''}</span>` : ''}
+            </div>
+          </td>
+          <td class="px-3.5 py-3 text-center align-top whitespace-nowrap">
+            <button type="button" data-toggle-idx="${idx}" class="px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition ${it.done ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200'}">
+              ${it.done ? '✓ Siap' : 'Draf'}
+            </button>
+          </td>
+          <td class="no-print px-3.5 py-3 text-right align-top whitespace-nowrap">
+            <div class="inline-flex items-center gap-2">
+              <button type="button" data-edit-content="${idx}" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">Edit</button>
+              <button type="button" data-del-content="${idx}" class="text-xs font-medium text-slate-400 hover:text-rose-600 cursor-pointer" title="Hapus">Hapus</button>
+            </div>
+          </td>
+        </tr>`;
+    }).join('');
+
+    // Mobile Card List
+    ml.innerHTML = rows.map(({ item: it, idx }) => {
+      const f = funnelDef(it.funnel);
+      return `
+        <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border ${f[4]}">${esc(f[0])}</span>
+              <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate">${esc(it.week)}</span>
+            </div>
+            <button type="button" data-toggle-idx="${idx}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer shrink-0 ${it.done ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}">
+              ${it.done ? '✓ Siap' : 'Draf'}
+            </button>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug">${esc(it.hook)}</div>
+            ${it.note ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${esc(it.note)}</p>` : ''}
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+            <span class="text-slate-500 truncate pr-2">${esc(it.angle)} • ${esc(it.format)}</span>
+            <div class="flex items-center gap-3 shrink-0">
+              <button type="button" data-edit-content="${idx}" class="font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer">Edit</button>
+              <button type="button" data-del-content="${idx}" class="text-slate-400 hover:text-rose-600 cursor-pointer">Hapus</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // Render CS Templates
+  const csq = csSearchQuery.trim().toLowerCase();
+  const filteredCs = s.csTemplates
+    .map((c, i) => ({ c, i }))
+    .filter(({ c }) => !csq || c.trigger.toLowerCase().includes(csq) || c.reply.toLowerCase().includes(csq) || c.type.toLowerCase().includes(csq));
+
+  const cc = $('csListContainer');
+  if (!s.csTemplates.length) {
+    cc.innerHTML = `<div class="py-8 text-center text-xs text-slate-500">Belum ada template CS. Tambahkan manual atau muat preset Objection / Follow-up di atas.</div>`;
+  } else if (!filteredCs.length) {
+    cc.innerHTML = `<div class="py-6 text-center text-xs text-slate-500">Tidak ada template CS yang sesuai pencarian.</div>`;
+  } else {
+    cc.innerHTML = CS_TYPES.map(t => {
+      const group = filteredCs.filter(x => x.c.type === t);
+      if (!group.length) return '';
+      return `
+        <div>
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">${esc(t)}</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${group.map(({ c, i }) => `
+              <div class="p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between gap-2.5">
+                <div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">${esc(c.trigger)}</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line mt-1.5 leading-relaxed">${esc(c.reply)}</p>
+                </div>
+                <div class="no-print flex items-center justify-between pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
+                  <button type="button" data-copy-cs="${i}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 cursor-pointer">📋 Salin</button>
+                  <div class="flex items-center gap-2.5">
+                    <button type="button" data-edit-cs="${i}" class="text-xs font-medium text-slate-500 hover:text-indigo-600 cursor-pointer">Edit</button>
+                    <button type="button" data-del-cs="${i}" class="text-xs font-medium text-slate-400 hover:text-rose-600 cursor-pointer">Hapus</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // Render Sidebar Quick CS (top 3)
+  const sideCs = $('sidebarCsQuick');
+  if (sideCs) {
+    if (!s.csTemplates.length) {
+      sideCs.innerHTML = `<p class="text-xs text-slate-400">Belum ada skrip CS tersimpan.</p>`;
+    } else {
+      sideCs.innerHTML = s.csTemplates.slice(0, 3).map((c, i) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+          <span class="text-xs font-medium truncate">${esc(c.trigger)}</span>
+          <button type="button" data-copy-cs="${i}" class="shrink-0 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer">Salin</button>
+        </div>
+      `).join('');
+    }
+  }
+
+  saveState();
+}
+
+function openContentModal(editIdx = null, trigger) {
+  editingContentIdx = editIdx;
+  $('hookPanel').classList.add('hidden');
+  if (editIdx !== null && state.contentItems[editIdx]) {
+    const it = state.contentItems[editIdx];
+    $('contentModalTitle').textContent = 'Edit Ide Konten';
+    $('btnSaveContent').textContent = 'Simpan Perubahan';
+    $('itemWeek').value = it.week;
+    $('itemPillar').value = it.pillar;
+    $('itemFormat').value = it.format;
+    $('itemAngle').value = it.angle;
+    $('itemFunnel').value = it.funnel;
+    $('itemAudio').value = it.audio;
+    $('itemAudioName').value = it.audioName;
+    $('itemHook').value = it.hook;
+    $('itemHookAltB').value = it.hookAltB;
+    $('itemHookAltC').value = it.hookAltC;
+    $('itemNote').value = it.note;
+    $('itemTargetKPI').value = it.targetKPI;
+    $('itemPostTime').value = it.postTime || '11:30–13:00 (Lunch)';
+    $('itemMoment').value = it.moment || 'Tidak ada';
+    $('itemBatch').checked = !!it.batch;
+    $('itemBatchRef').value = it.batchRef || '';
+    document.querySelectorAll('#itemChannels input').forEach(cb => {
+      cb.checked = it.channels.includes(cb.value);
+    });
+  } else {
+    $('contentModalTitle').textContent = 'Tambah Ide Konten';
+    $('btnSaveContent').textContent = 'Tambahkan ke Kalender';
+    $('itemWeek').value = `Minggu ${Math.min(4, Math.floor(state.contentItems.length / 5) + 1)}`;
+    $('itemHook').value = '';
+    $('itemHookAltB').value = '';
+    $('itemHookAltC').value = '';
+    $('itemNote').value = '';
+    $('itemAudioName').value = '';
+    $('itemTargetKPI').value = '';
+    $('itemMoment').value = 'Tidak ada';
+    $('itemBatch').checked = false;
+    $('itemBatchRef').value = '';
+    document.querySelectorAll('#itemChannels input').forEach(cb => { cb.checked = true; });
+  }
+  openModal('contentModal', trigger);
+}
+
+function openCsModal(editIdx = null, trigger) {
+  editingCsIdx = editIdx;
+  if (editIdx !== null && state.csTemplates[editIdx]) {
+    const c = state.csTemplates[editIdx];
+    $('csModalTitle').textContent = 'Edit Template CS';
+    $('btnSaveCs').textContent = 'Simpan Perubahan';
+    $('csType').value = c.type;
+    $('csTrigger').value = c.trigger;
+    $('csReply').value = c.reply;
+  } else {
+    $('csModalTitle').textContent = 'Tambah Template CS';
+    $('btnSaveCs').textContent = 'Simpan Template';
+    $('csTrigger').value = '';
+    $('csReply').value = '';
+  }
+  openModal('csModal', trigger);
+}
+
+function hookFill(t) {
+  const g = (k, d) => (state[k] || '').trim() || d;
+  const first = g('targetAudience', '').split(',')[1] || '';
+  return t
+    .replace(/{brand}/g, g('clientName', '[brand]'))
+    .replace(/{niche}/g, g('businessNiche', '[bidang usaha]').toLowerCase())
+    .replace(/{produk}/g, g('mainProduct', '[produk]').split(/ mulai | \(/)[0])
+    .replace(/{pain}/g, first.trim() || '[pain point]')
+    .replace(/{angka}/g, '[angka]');
+}
+
+function csvCell(v) {
+  const t = String(v ?? '');
+  return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+}
+
+function getSlugAndDate() {
+  const slug = (state.clientName.trim() || 'klien').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'klien';
+  const d = new Date();
+  const ymd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return { slug, ymd };
+}
+
+function triggerDownload(filename, content) {
+  const url = URL.createObjectURL(new Blob(['\ufeff' + content], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadCsv() {
+  const cols = ['week', 'pillar', 'format', 'angle', 'funnel', 'audio', 'audioName', 'hook', 'hookAltB', 'hookAltC', 'note', 'targetKPI', 'postTime', 'channels', 'moment', 'batch', 'batchRef', 'done'];
+  const rows = [cols.join(',')].concat(state.contentItems.map(i => cols.map(c => csvCell(
+    c === 'channels' ? i.channels.join('|') :
+    c === 'done' ? (i.done ? 'Siap' : 'Draf') :
+    c === 'batch' ? (i.batch ? 'Ya' : '') : i[c]
+  )).join(',')));
+  const { slug, ymd } = getSlugAndDate();
+  triggerDownload(`kalender-konten-${slug}-${ymd}.csv`, rows.join('\r\n'));
+  showBanner('CSV kalender konten diunduh.');
+}
+
+function downloadCsCsv() {
+  if (!state.csTemplates.length) {
+    showBanner('Belum ada template CS untuk diekspor.');
+    return;
+  }
+  const rows = ['type,trigger,reply'].concat(state.csTemplates.map(c => [c.type, c.trigger, c.reply].map(csvCell).join(',')));
+  const { slug, ymd } = getSlugAndDate();
+  triggerDownload(`cs-templates-${slug}-${ymd}.csv`, rows.join('\r\n'));
+  showBanner('CSV template CS diunduh.');
+}
+
+function copyWaPackage() {
+  const s = state, name = s.clientName.trim() || 'Klien UMKM';
+  const cl = s.contentItems.map((c, i) => {
+    const meta = [c.week, c.format, c.angle, c.funnel.split(' ')[0]].filter(Boolean).join(' • ');
+    return `${i + 1}. [${meta}] ${c.hook}${c.note ? ` — ${c.note}` : ''}`;
+  });
+  const cs = CS_TYPES.flatMap(t => {
+    const r = s.csTemplates.filter(c => c.type === t);
+    return r.length ? [`_${t}_`, ...r.map(c => `• *${c.trigger}*: ${c.reply}`)] : [];
+  });
+  const text = [
+    `*PAKET KONTEN & AI WORKFLOW — ${name.toUpperCase()}*`,
+    `Produk Utama: ${s.mainProduct || '-'}`,
+    `Kanal & Konversi: ${s.conversionChannel || '-'}`,
+    `Fokus Bulan Ini: ${s.monthlyGoal || '-'}`,
+    '',
+    `*Kalender Konten (${s.contentItems.length} item):*`,
+    ...(cl.length ? cl : ['-']),
+    '',
+    `*Bank Balasan Cepat CS (${s.csTemplates.length} skrip):*`,
+    ...(cs.length ? cs : ['-'])
+  ].join('\n');
+  copyText(text, 'Ringkasan paket klien disalin untuk WhatsApp.');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  $('itemAngle').innerHTML = ANGLES.map(a => `<option>${esc(a)}</option>`).join('');
+  $('csType').innerHTML = CS_TYPES.map(a => `<option>${esc(a)}</option>`).join('');
+
+  let th = 'light';
+  try { th = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+  applyTheme(th);
+
+  $('themeToggle').addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
+
+  migrateState();
+  syncInputs();
+  renderAll();
+  setActiveView('workspace');
+  window.addEventListener('resize', () => setActiveView(activeView));
+
+  // Navigation switching
+  document.querySelectorAll('[data-view]').forEach(btn => {
+    btn.addEventListener('click', () => setActiveView(btn.dataset.view));
+  });
+
+  // Brief live updates + currency formatting
+  BRIEF.forEach(id => {
+    $(id).addEventListener('input', e => {
+      if (id === 'retainerFee') {
+        const raw = digitsOnly(e.target.value);
+        state.retainerFee = raw;
+        e.target.value = formatThousands(raw);
+      } else {
+        state[id] = e.target.value;
+      }
+      renderAll();
+    });
+  });
+
+  // Preset buttons
+  document.querySelectorAll('[data-preset]').forEach(b => {
+    b.addEventListener('click', () => openPresetModal(b.dataset.preset, b));
+  });
+  $('presetModal').addEventListener('click', e => {
+    if (e.target === $('presetModal')) { closeModal('presetModal'); return; }
+    const b = e.target.closest('[data-pm]');
+    if (!b) return;
+    const mode = b.dataset.pm, key = pendingPreset;
+    closeModal('presetModal');
+    if (mode !== 'cancel' && key) applyPreset(key, mode);
+  });
+
+  // Modal close handlers
+  document.querySelectorAll('[data-close-modal]').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+  });
+  ['contentModal', 'csModal', 'promptModal'].forEach(id => {
+    $(id).addEventListener('click', e => {
+      if (e.target === $(id)) closeModal(id);
+    });
+  });
+
+  // Content Modal Open & Save
+  $('btnOpenNewContent').addEventListener('click', e => openContentModal(null, e.currentTarget));
+  $('btnSaveContent').addEventListener('click', () => {
+    const hook = $('itemHook').value.trim();
+    if (!hook) {
+      showBanner('Isi Hook A (3 detik pertama) terlebih dahulu.');
+      $('itemHook').focus();
+      return;
+    }
+    const existingDone = editingContentIdx !== null && state.contentItems[editingContentIdx] ? state.contentItems[editingContentIdx].done : false;
+    const payload = normItem({
+      week: $('itemWeek').value.trim(),
+      pillar: $('itemPillar').value,
+      format: $('itemFormat').value,
+      angle: $('itemAngle').value,
+      funnel: $('itemFunnel').value,
+      audio: $('itemAudio').value,
+      audioName: $('itemAudioName').value.trim(),
+      hook,
+      hookAltB: $('itemHookAltB').value.trim(),
+      hookAltC: $('itemHookAltC').value.trim(),
+      note: $('itemNote').value.trim(),
+      targetKPI: $('itemTargetKPI').value.trim(),
+      postTime: $('itemPostTime').value,
+      moment: $('itemMoment').value,
+      channels: [...document.querySelectorAll('#itemChannels input:checked')].map(c => c.value),
+      batch: $('itemBatch').checked,
+      batchRef: $('itemBatchRef').value.trim(),
+      done: existingDone
+    });
+    if (editingContentIdx !== null) {
+      state.contentItems[editingContentIdx] = payload;
+      showBanner('Perubahan konten disimpan.');
+    } else {
+      state.contentItems.push(payload);
+      showBanner('Ide konten ditambahkan ke kalender.');
+    }
+    closeModal('contentModal');
+    renderAll();
+  });
+
+  // Hook ideas picker inside Content Modal
+  $('btnHookIdeas').addEventListener('click', () => {
+    const hp = $('hookPanel');
+    if (hp.classList.contains('hidden')) {
+      hp.innerHTML = HOOKS.map((h, i) => `
+        <button type="button" data-hook="${i}" class="w-full text-left px-3 py-2 text-xs hover:bg-indigo-50/70 dark:hover:bg-slate-800 cursor-pointer">
+          <span class="font-bold text-indigo-600 dark:text-indigo-400">${esc(h[0])}</span>
+          <div class="text-slate-700 dark:text-slate-300 mt-0.5">${esc(hookFill(h[1]))}</div>
+        </button>
+      `).join('');
+    }
+    hp.classList.toggle('hidden');
+  });
+  $('hookPanel').addEventListener('click', e => {
+    const b = e.target.closest('[data-hook]');
+    if (!b) return;
+    $('itemHook').value = hookFill(HOOKS[Number(b.dataset.hook)][1]);
+    $('hookPanel').classList.add('hidden');
+    $('itemHook').focus();
+  });
+
+  // Content Table & Mobile List Delegated Actions
+  const handleContentClick = e => {
+    const tog = e.target.closest('[data-toggle-idx]');
+    if (tog) {
+      const i = Number(tog.dataset.toggleIdx);
+      if (state.contentItems[i]) {
+        state.contentItems[i].done = !state.contentItems[i].done;
+        renderAll();
+      }
+      return;
+    }
+    const ed = e.target.closest('[data-edit-content]');
+    if (ed) {
+      openContentModal(Number(ed.dataset.editContent), ed);
+      return;
+    }
+    const del = e.target.closest('[data-del-content]');
+    if (del) {
+      state.contentItems.splice(Number(del.dataset.delContent), 1);
+      renderAll();
+      showBanner('Item konten dihapus.');
+    }
+  };
+  $('contentTableBody').addEventListener('click', handleContentClick);
+  $('contentMobileList').addEventListener('click', handleContentClick);
+
+  // Content Filter & Search
+  $('funnelFilters').addEventListener('click', e => {
+    const b = e.target.closest('[data-filter]');
+    if (!b) return;
+    activeFunnelFilter = b.dataset.filter;
+    document.querySelectorAll('#funnelFilters [data-filter]').forEach(chip => {
+      const on = chip.dataset.filter === activeFunnelFilter;
+      chip.className = `chip ${on ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
+    });
+    renderAll();
+  });
+  $('contentSearch').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    renderAll();
+  });
+
+  // CS Modal Open & Save
+  $('btnOpenNewCs').addEventListener('click', e => openCsModal(null, e.currentTarget));
+  $('btnSaveCs').addEventListener('click', () => {
+    const trigger = $('csTrigger').value.trim();
+    const reply = $('csReply').value.trim();
+    if (!trigger || !reply) {
+      showBanner('Lengkapi situasi dan template balasan CS.');
+      return;
+    }
+    const payload = { type: $('csType').value, trigger, reply };
+    if (editingCsIdx !== null) {
+      state.csTemplates[editingCsIdx] = payload;
+      showBanner('Template CS diperbarui.');
+    } else {
+      state.csTemplates.push(payload);
+      showBanner('Template CS tersimpan.');
+    }
+    closeModal('csModal');
+    renderAll();
+  });
+
+  const loadCs = (arr, label) => {
+    const have = new Set(state.csTemplates.map(c => c.type + '|' + c.trigger));
+    const add = arr.filter(c => !have.has(c.type + '|' + c.trigger));
+    state.csTemplates.push(...add.map(c => ({ ...c })));
+    renderAll();
+    showBanner(add.length ? `${add.length} template ${label} dimuat.` : `Preset ${label} sudah ada.`);
+  };
+  $('btnPresetObj').addEventListener('click', () => loadCs(OBJ, 'Objection Handling'));
+  $('btnPresetFu').addEventListener('click', () => loadCs(FU, 'Follow-up'));
+  $('csSearch').addEventListener('input', e => {
+    csSearchQuery = e.target.value;
+    renderAll();
+  });
+
+  // CS Delegated Actions (Main & Sidebar)
+  const handleCsClick = e => {
+    const cp = e.target.closest('[data-copy-cs]');
+    if (cp) {
+      const it = state.csTemplates[Number(cp.dataset.copyCs)];
+      if (it) copyText(it.reply, 'Template balasan CS disalin!');
+      return;
+    }
+    const ed = e.target.closest('[data-edit-cs]');
+    if (ed) {
+      openCsModal(Number(ed.dataset.editCs), ed);
+      return;
+    }
+    const del = e.target.closest('[data-del-cs]');
+    if (del) {
+      state.csTemplates.splice(Number(del.dataset.delCs), 1);
+      renderAll();
+      showBanner('Template CS dihapus.');
+    }
+  };
+  $('csListContainer').addEventListener('click', handleCsClick);
+  $('sidebarCsQuick').addEventListener('click', handleCsClick);
+
+  // Urgency List
+  $('urgencyList').innerHTML = URGENCY.map((u, i) => `
+    <div class="flex items-start justify-between gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+      <span class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${esc(u)}</span>
+      <button type="button" data-urg="${i}" class="shrink-0 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">Salin</button>
+    </div>
+  `).join('');
+  $('urgencyList').addEventListener('click', e => {
+    const b = e.target.closest('[data-urg]');
+    if (b) copyText(URGENCY[Number(b.dataset.urg)], 'Urgency trigger disalin.');
+  });
+
+  // Prompt Modal Triggers
+  $('btnOpenPromptTop').addEventListener('click', e => openPromptDrawer('strategy', e.currentTarget));
+  $('btnMobPrompt').addEventListener('click', e => openPromptDrawer('strategy', e.currentTarget));
+  $('btnLive').addEventListener('click', e => openPromptDrawer('live', e.currentTarget));
+  $('tabPromptStrategy').addEventListener('click', () => openPromptDrawer('strategy'));
+  $('tabPromptLive').addEventListener('click', () => openPromptDrawer('live'));
+  $('btnCopyModalPrompt').addEventListener('click', () => {
+    copyText($('promptModalBody').textContent, activePromptMode === 'live' ? 'Prompt Live Script disalin!' : 'Prompt Gemini disalin!');
+  });
+
+  // Export Dropdown & Actions
+  const expBtn = $('btnExportMenu'), expDrop = $('exportDropdown');
+  expBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = expDrop.classList.toggle('hidden');
+    expBtn.setAttribute('aria-expanded', String(!open));
+  });
+  document.addEventListener('click', () => {
+    if (!expDrop.classList.contains('hidden')) {
+      expDrop.classList.add('hidden');
+      expBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  $('btnCopyReport').addEventListener('click', copyWaPackage);
+  $('btnCopyReportDrop').addEventListener('click', copyWaPackage);
+  $('btnCsv').addEventListener('click', downloadCsv);
+  $('btnCsvCs').addEventListener('click', downloadCsCsv);
+  $('btnPrint').addEventListener('click', () => {
+    $('printTimestamp').textContent = 'Dicetak pada: ' + new Intl.DateTimeFormat('id-ID', { dateStyle: 'full', timeStyle: 'short' }).format(new Date());
+    window.print();
+  });
+
+  $('btnReset').addEventListener('click', e => {
+    e.stopPropagation();
+    const b = $('btnReset');
+    if (!resetArmed) {
+      resetArmed = true;
+      b.textContent = '⚠️ Klik Lagi untuk Konfirmasi';
+      showBanner('Klik Reset sekali lagi dalam 4 detik untuk menghapus semua data.');
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(disarmReset, 4000);
+      return;
+    }
+    disarmReset();
+    try {
+      localStorage.removeItem(STATE_KEY);
+      LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
+    } catch (err) {}
+    state = blank();
+    syncInputs();
+    renderAll();
+    expDrop.classList.add('hidden');
+    showBanner('Semua data telah direset.');
+  });
+});
+</script>
+</body>
+</html>
